@@ -132,8 +132,9 @@
             position: relative;
         }
 
+        /* Curva di transizione cinetica fluida e progressiva */
         .mySwiper .swiper-wrapper {
-            transition-timing-function: linear !important;
+            transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1) !important;
         }
 
         .swiper-slide {
@@ -309,15 +310,16 @@
             gap: 5px;
         }
 
-        /* Lista Categorie / Momenti */
+        /* Lista Categorie / Momenti distribuita lungo lo schermo con pulsanti stretti e centrati */
         .categories-list {
             flex: 1;
             overflow-y: auto;
             padding: 24px 20px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            max-width: 600px;
+            justify-content: space-evenly; /* Distribuisce i pulsanti verticalmente lungo lo schermo */
+            align-items: center;
+            max-width: 420px; /* Rende i pulsanti più stretti e compatti */
             margin: 0 auto;
             width: 100%;
         }
@@ -325,10 +327,11 @@
         .category-card {
             background-color: #ffffff;
             border: 1px solid #EAE4DA;
-            border-radius: 20px; /* Tondeggiante come il pulsante principale */
-            padding: 16px 20px;
+            border-radius: 20px;
+            padding: 14px 24px;
+            width: 100%;
             display: flex;
-            justify-content: center; /* Testo centrato */
+            justify-content: center;
             align-items: center;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
@@ -341,7 +344,7 @@
         }
 
         .category-card h3 {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 500;
             color: #3A3532;
             letter-spacing: 1.5px;
@@ -569,7 +572,7 @@
         const iosGrid = document.getElementById("ios-grid");
         const overlayActionBtn = document.getElementById("overlay-action-btn");
 
-        let currentViewMode = "categories"; // "categories" o "grid"
+        let currentViewMode = "categories";
 
         function buildApp() {
             photos.forEach((src, index) => {
@@ -605,14 +608,15 @@
 
         buildApp();
 
-        // Configurazione Swiper Principale (inizialmente fermo, parte dopo l'animazione iniziale)
+        // Configurazione Swiper Principale: parte rigorosamente dalla prima foto (index 0)
         const swiper = new Swiper(".mySwiper", {
+            initialSlide: 0,
             slidesPerView: 1,
             spaceBetween: 30,
             centeredSlides: true,
             grabCursor: true,
             loop: true,
-            speed: 7000, // Velocità lenta e fluida
+            speed: 6500, // Durata della transizione per un effetto cinetico fluido
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
@@ -628,10 +632,10 @@
             }
         });
 
-        // Ferma l'autoplay all'avvio affinché rispetti l'animazione a cascata iniziale
+        // Ferma l'autoplay all'avvio per sincronizzarlo con l'animazione a cascata
         swiper.autoplay.stop();
 
-        // Avvia lo slideshow pulito dalla prima foto (slide 0) dopo 12.2 secondi (fine animazioni)
+        // Avvia lo slideshow esattamente sulla prima foto (slide 0) dopo il completamento delle animazioni iniziali
         setTimeout(() => {
             swiper.slideToLoop(0, 0);
             swiper.autoplay.start();
