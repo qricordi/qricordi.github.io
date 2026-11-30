@@ -111,7 +111,7 @@
             animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 7.25s forwards;
         }
 
-        /* --- 3. GALLERIA FOTOGRAFICA --- */
+        /* --- 3. GALLERIA FOTOGRAFICA PRINCIPALE --- */
         .gallery-container {
             flex: 1;
             display: flex;
@@ -128,11 +128,10 @@
             width: 100%;
             height: 100%;
             max-height: 60dvh;
-            padding: 0 48px;
+            padding: 0 24px;
             position: relative;
         }
 
-        /* Curva di transizione lineare e continua per evitare scatti */
         .mySwiper .swiper-wrapper {
             transition-timing-function: linear !important;
         }
@@ -154,7 +153,7 @@
             max-width: 100%;
             max-height: 100%;
             margin: auto;
-            cursor: zoom-in;
+            cursor: default; /* Non cliccabile */
             opacity: 0;
             transform: translate3d(0, 10px, 0) scale(0.988);
             animation: photoFluidIn 2.6s cubic-bezier(0.22, 1, 0.36, 1) 7.95s forwards;
@@ -175,30 +174,6 @@
             100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
 
-        /* Frecce direzionali */
-        .mySwiper .swiper-button-next,
-        .mySwiper .swiper-button-prev {
-            color: #4A443D;
-            background-color: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(215, 208, 196, 0.8);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-            border-radius: 50%;
-            width: 34px;
-            height: 34px;
-            margin-top: -17px;
-            z-index: 20;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            animation: fluidRiseInteractive 1.9s cubic-bezier(0.22, 1, 0.36, 1) 8.95s forwards;
-        }
-
-        .mySwiper .swiper-button-prev { left: 8px; }
-        .mySwiper .swiper-button-next { right: 8px; }
-        .mySwiper .swiper-button-next::after,
-        .mySwiper .swiper-button-prev::after { font-size: 14px; font-weight: 600; }
-        .mySwiper .swiper-button-disabled { opacity: 0.3 !important; }
-
         /* --- 4. SEZIONE INFERIORE --- */
         .bottom-area {
             display: flex;
@@ -210,7 +185,6 @@
             flex-shrink: 0;
         }
 
-        /* Pulsante "Esplora i momenti" ingrandito e più evidente */
         .grid-btn {
             background-color: rgba(255, 255, 255, 0.95);
             border: 1px solid #E2DBD0;
@@ -283,15 +257,17 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 18px;
+            padding: 14px 18px;
             border-bottom: 1px solid #EAE4DA;
             background-color: rgba(251, 249, 245, 0.95);
         }
 
-        .grid-header span {
-            font-family: 'Alex Brush', cursive;
-            font-size: 1.9rem;
-            color: #3A3532;
+        .grid-header .menu-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #6E685F;
+            font-weight: 500;
         }
 
         .close-grid-btn {
@@ -299,19 +275,19 @@
             border: 1px solid #E2DCD2;
             color: #3A3532;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 500;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
-            padding: 7px 14px;
+            padding: 6px 14px;
             border-radius: 20px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
 
-        /* Lista Categorie / Momenti con pulsanti più grandi, eleganti e ben proporzionati */
         .categories-list {
             flex: 1;
             overflow-y: auto;
@@ -331,7 +307,7 @@
             border: 1px solid #EAE4DA;
             border-radius: 26px;
             padding: 18px 32px;
-            width: 300px; /* Più larghi e importanti */
+            width: 300px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -340,7 +316,6 @@
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        /* Stacco speciale per il pulsante del film in basso */
         .category-card.film-card {
             margin-top: 28px;
         }
@@ -360,7 +335,6 @@
             white-space: nowrap;
         }
 
-        /* Griglia Foto interna alla categoria */
         .ios-grid {
             flex: 1;
             overflow-y: auto;
@@ -482,12 +456,10 @@
         <p>12 Settembre 2026</p>
     </header>
 
-    <!-- Galleria Fotografica Principale -->
+    <!-- Galleria Fotografica Principale (Non Interagibile) -->
     <div class="gallery-container">
         <div class="swiper mySwiper">
             <div class="swiper-wrapper" id="main-swiper-wrapper"></div>
-            <div class="swiper-button-next"></div>
-            <div class="swiper-button-prev"></div>
         </div>
     </div>
 
@@ -510,7 +482,7 @@
     <!-- Overlay Sezione Momenti & Griglia -->
     <div id="grid-overlay">
         <div class="grid-header">
-            <span>Andrea &amp; Alberta</span>
+            <span class="menu-title" id="menu-header-title">I Momenti</span>
             <button class="close-grid-btn" id="overlay-action-btn" onclick="handleOverlayAction()">
                 HOME
             </button>
@@ -521,12 +493,13 @@
         <div class="ios-grid" id="ios-grid"></div>
     </div>
 
-    <!-- Vista a Schermo Intero -->
+    <!-- Vista a Schermo Intero con pulsante di chiusura "X" -->
     <div id="fullscreen-overlay">
         <div class="fullscreen-top-bar">
-            <button class="back-icon-btn" onclick="closeFullscreen()" aria-label="Torna alla galleria">
+            <button class="back-icon-btn" onclick="closeFullscreen()" aria-label="Chiudi">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
             </button>
             <div class="fullscreen-top-right">
@@ -580,6 +553,7 @@
         const categoriesList = document.getElementById("categories-list");
         const iosGrid = document.getElementById("ios-grid");
         const overlayActionBtn = document.getElementById("overlay-action-btn");
+        const menuHeaderTitle = document.getElementById("menu-header-title");
 
         let currentViewMode = "categories";
 
@@ -587,15 +561,17 @@
             photos.forEach((src, index) => {
                 const loadMode = index === 0 ? "eager" : "lazy";
 
+                // Slide principale senza interazione / click
                 const mainSlide = document.createElement("div");
                 mainSlide.className = "swiper-slide";
                 mainSlide.innerHTML = `
-                    <div class="photo-card" onclick="openFullscreen(${index})">
+                    <div class="photo-card">
                         <img src="${src}" alt="Foto ${index + 1}" loading="${loadMode}" decoding="async">
                     </div>
                 `;
                 mainWrapper.appendChild(mainSlide);
 
+                // Slide fullscreen (interagibile per scorrere tra le foto)
                 const fsSlide = document.createElement("div");
                 fsSlide.className = "swiper-slide";
                 fsSlide.innerHTML = `
@@ -617,22 +593,18 @@
 
         buildApp();
 
-        // Configurazione Swiper Principale: partenza rigorosa su foto1 (index 0) e avvio fluido
+        // Configurazione Swiper Principale: non interagibile (allowTouchMove: false), senza frecce
         const swiper = new Swiper(".mySwiper", {
             initialSlide: 0,
             slidesPerView: 1,
-            spaceBetween: 30,
-            centeredSlides: true,
-            grabCursor: true,
+            spaceBetween: 0,
+            centeredSlides: false,
+            allowTouchMove: false, // Blocca lo swipe manuale
             loop: true,
-            speed: 8000, // Transizione estremamente lenta, fluida e cinematografica
+            speed: 8000,
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
-            },
-            navigation: {
-                nextEl: ".mySwiper .swiper-button-next",
-                prevEl: ".mySwiper .swiper-button-prev",
             },
             on: {
                 init: function () {
@@ -644,10 +616,8 @@
             }
         });
 
-        // Ferma l'autoplay all'avvio per sincronizzarlo con l'animazione a cascata
         swiper.autoplay.stop();
 
-        // Avvia lo slideshow esattamente sulla prima foto dopo le animazioni iniziali
         setTimeout(() => {
             swiper.slideToLoop(0, 0);
             swiper.autoplay.start();
@@ -662,7 +632,6 @@
             on: {
                 slideChange: function () {
                     updateCounter(this.activeIndex);
-                    swiper.slideToLoop(this.activeIndex, 0);
                     preloadPhoto(this.activeIndex + 1);
                 }
             }
@@ -681,6 +650,7 @@
 
         function openMomentsMenu() {
             currentViewMode = "categories";
+            menuHeaderTitle.textContent = "I Momenti";
             overlayActionBtn.textContent = "HOME";
             categoriesList.style.display = "flex";
             iosGrid.classList.remove("active");
@@ -689,6 +659,7 @@
 
         function openCategoryGrid(moment) {
             currentViewMode = "grid";
+            menuHeaderTitle.textContent = moment.title;
             overlayActionBtn.textContent = "INDIETRO";
             categoriesList.style.display = "none";
             
@@ -704,7 +675,7 @@
                 fragment.appendChild(item);
             });
 
-            iosGrid.appendChild(fragment);
+     iosGrid.appendChild(fragment);
             iosGrid.classList.add("active");
         }
 
@@ -722,7 +693,6 @@
 
         function selectFromGrid(globalIndex) {
             closeMomentsOverlay();
-            swiper.slideToLoop(globalIndex, 0);
             openFullscreen(globalIndex);
         }
 
