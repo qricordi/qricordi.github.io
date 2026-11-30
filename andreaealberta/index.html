@@ -132,9 +132,9 @@
             position: relative;
         }
 
-        /* Curva di transizione cinetica fluida e progressiva senza scatti */
+        /* Curva di transizione lineare e continua per evitare scatti */
         .mySwiper .swiper-wrapper {
-            transition-timing-function: cubic-bezier(0.37, 0, 0.63, 1) !important;
+            transition-timing-function: linear !important;
         }
 
         .swiper-slide {
@@ -210,29 +210,30 @@
             flex-shrink: 0;
         }
 
+        /* Pulsante "Esplora i momenti" ingrandito e più evidente */
         .grid-btn {
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             border: 1px solid #E2DBD0;
             color: #5C554C;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.82rem;
             font-weight: 500;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            padding: 7px 16px;
-            border-radius: 20px;
+            padding: 11px 22px;
+            border-radius: 24px;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             opacity: 0;
             visibility: hidden;
             animation: fluidRiseInteractive 1.9s cubic-bezier(0.22, 1, 0.36, 1) 9.55s forwards;
         }
 
         .grid-btn:active { transform: scale(0.96); background-color: #F2EDE4; }
-        .grid-btn svg { width: 13px; height: 13px; stroke: #5C554C; }
+        .grid-btn svg { width: 15px; height: 15px; stroke: #5C554C; }
 
         footer {
             text-align: center;
@@ -310,7 +311,7 @@
             gap: 5px;
         }
 
-        /* Lista Categorie / Momenti con pulsanti stretti, centrati e uguali, con stacco per il film */
+        /* Lista Categorie / Momenti con pulsanti più grandi, eleganti e ben proporzionati */
         .categories-list {
             flex: 1;
             overflow-y: auto;
@@ -319,8 +320,8 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 16px;
-            max-width: 420px;
+            gap: 18px;
+            max-width: 450px;
             margin: 0 auto;
             width: 100%;
         }
@@ -328,20 +329,20 @@
         .category-card {
             background-color: #ffffff;
             border: 1px solid #EAE4DA;
-            border-radius: 20px;
-            padding: 14px 28px;
-            width: 260px; /* Larghezza fissa e stretta come da esempio */
+            border-radius: 26px;
+            padding: 18px 32px;
+            width: 300px; /* Più larghi e importanti */
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
         /* Stacco speciale per il pulsante del film in basso */
         .category-card.film-card {
-            margin-top: 24px;
+            margin-top: 28px;
         }
 
         .category-card:active {
@@ -350,10 +351,10 @@
         }
 
         .category-card h3 {
-            font-size: 0.82rem;
+            font-size: 0.9rem;
             font-weight: 500;
             color: #3A3532;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.8px;
             text-transform: uppercase;
             text-align: center;
             white-space: nowrap;
@@ -616,7 +617,7 @@
 
         buildApp();
 
-        // Configurazione Swiper Principale: partenza immediata e pulita su foto1 (index 0)
+        // Configurazione Swiper Principale: partenza rigorosa su foto1 (index 0) e avvio fluido
         const swiper = new Swiper(".mySwiper", {
             initialSlide: 0,
             slidesPerView: 1,
@@ -624,7 +625,7 @@
             centeredSlides: true,
             grabCursor: true,
             loop: true,
-            speed: 7000, // Transizione fluida e cinematografica
+            speed: 8000, // Transizione estremamente lenta, fluida e cinematografica
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
@@ -634,6 +635,9 @@
                 prevEl: ".mySwiper .swiper-button-prev",
             },
             on: {
+                init: function () {
+                    this.slideToLoop(0, 0);
+                },
                 slideChange: function () {
                     preloadPhoto(this.realIndex + 1);
                 }
@@ -643,7 +647,7 @@
         // Ferma l'autoplay all'avvio per sincronizzarlo con l'animazione a cascata
         swiper.autoplay.stop();
 
-        // Avvia lo slideshow esattamente sulla prima foto (slide 0) dopo il completamento delle animazioni iniziali
+        // Avvia lo slideshow esattamente sulla prima foto dopo le animazioni iniziali
         setTimeout(() => {
             swiper.slideToLoop(0, 0);
             swiper.autoplay.start();
