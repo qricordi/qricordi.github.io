@@ -132,9 +132,9 @@
             position: relative;
         }
 
-        /* Transizione Swiper estremamente fluida e graduale all'avvio */
+        /* Curva di transizione per un avvio morbidissimo e graduale da fermo */
         .mySwiper .swiper-wrapper {
-            transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1) !important;
+            transition-timing-function: cubic-bezier(0.1, 0.7, 0.1, 1) !important;
         }
 
         .swiper-slide {
@@ -265,6 +265,7 @@
             align-items: center;
             padding: 22px 18px 12px;
             background-color: rgba(251, 249, 245, 0.95);
+            position: relative;
         }
 
         .grid-header .menu-title {
@@ -273,8 +274,10 @@
             letter-spacing: 3px;
             color: #3A3532;
             font-weight: 500;
-            text-align: center;
-            flex: 1;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
         }
 
         .header-back-btn {
@@ -290,6 +293,7 @@
             background-color: #ffffff;
             border: 1px solid #E2DCD2;
             box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            z-index: 2;
             display: none;
         }
         .header-back-btn svg { width: 16px; height: 16px; stroke: #4A443D; }
@@ -314,11 +318,11 @@
             width: 100%;
         }
 
-        /* Animazione a rimbalzo lenta, morbida e regolare (attraverso classi dinamiche) */
-        @keyframes softBounceIn {
-            0% { opacity: 0; transform: translateY(-25px) scale(0.96); }
-            60% { opacity: 1; transform: translateY(6px) scale(1.01); }
-            80% { transform: translateY(-2px) scale(0.995); }
+        /* Animazione a rimbalzo (bounce) fluida, lenta e perfettamente sequenziale */
+        @keyframes smoothBounceCascade {
+            0% { opacity: 0; transform: translateY(-35px) scale(0.95); }
+            70% { opacity: 1; transform: translateY(8px) scale(1.01); }
+            88% { transform: translateY(-3px) scale(0.998); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
@@ -336,12 +340,12 @@
             opacity: 0;
         }
 
-        /* Classe attivata via JavaScript per riprodurre l'animazione ogni volta che il menu si apre */
-        .animate-bounce .category-card:nth-child(1) { animation: softBounceIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.08s forwards; }
-        .animate-bounce .category-card:nth-child(2) { animation: softBounceIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.16s forwards; }
-        .animate-bounce .category-card:nth-child(3) { animation: softBounceIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.24s forwards; }
-        .animate-bounce .category-card:nth-child(4) { animation: softBounceIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.32s forwards; }
-        .animate-bounce .category-card:nth-child(5) { animation: softBounceIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.40s forwards; }
+        /* Ritardi progressivi per ciascun pulsante affinché scendano uno dopo l'altro */
+        .animate-bounce .category-card:nth-child(1) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s forwards; }
+        .animate-bounce .category-card:nth-child(2) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s forwards; }
+        .animate-bounce .category-card:nth-child(3) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.30s forwards; }
+        .animate-bounce .category-card:nth-child(4) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.42s forwards; }
+        .animate-bounce .category-card:nth-child(5) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.54s forwards; }
 
         .category-card.film-card {
             margin-top: 20px;
@@ -374,7 +378,7 @@
         }
 
         .animate-bounce .menu-bottom-bar {
-            animation: softBounceIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.48s forwards;
+            animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.66s forwards;
         }
 
         .home-action-btn {
@@ -555,7 +559,6 @@
                 </svg>
             </button>
             <span class="menu-title" id="menu-header-title">I MOMENTI</span>
-            <div style="width: 36px;" id="header-spacer"></div>
         </div>
         <div class="menu-content-wrapper" id="menu-content-wrapper">
             <!-- Lista dei capitoli della giornata -->
@@ -631,7 +634,6 @@
         const menuHeaderTitle = document.getElementById("menu-header-title");
         const menuBottomBar = document.getElementById("menu-bottom-bar");
         const headerBackBtn = document.getElementById("header-back-btn");
-        const headerSpacer = document.getElementById("header-spacer");
         const menuContentWrapper = document.getElementById("menu-content-wrapper");
 
         let currentViewMode = "categories";
@@ -673,9 +675,9 @@
 
         /* 
            Configurazione Swiper Principale:
-           - speed impostato a 12000 (molto lento e cinematografico)
-           - delay: 0 per garantire un flusso continuo senza pause
-           - transizione lineare graduale all'avvio 
+           - speed impostato a 14000 per un movimento lentissimo e cinematografico
+           - delay: 0 per un flusso continuo
+           - Partenza perfettamente sincronizzata alla fine della scritta QRicordi (8.4s)
         */
         const swiper = new Swiper(".mySwiper", {
             initialSlide: 0,
@@ -684,7 +686,7 @@
             centeredSlides: false,
             allowTouchMove: false,
             loop: true,
-            speed: 12000,
+            speed: 14000,
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
@@ -692,10 +694,6 @@
             on: {
                 init: function () {
                     this.slideToLoop(0, 0);
-                    // Rallenta ulteriormente l'impulso iniziale dello Swiper per un effetto a partenza da fermo naturale
-                    if (this.el && this.el.swiper) {
-                        this.el.style.transitionTimingFunction = "cubic-bezier(0.37, 0, 0.63, 1)";
-                    }
                 },
                 slideChange: function () {
                     preloadPhoto(this.realIndex + 1);
@@ -705,8 +703,6 @@
 
         swiper.autoplay.stop();
 
-        /* Sincronizzazione esatta: la prima foto inizia a muoversi esattamente 
-           quando termina l'apparizione della scritta QRicordi (al millisecondo 8.4s) */
         setTimeout(() => {
             swiper.slideToLoop(0, 0);
             swiper.autoplay.start();
@@ -739,7 +735,7 @@
 
         function triggerMenuAnimation() {
             menuContentWrapper.classList.remove("animate-bounce");
-            void menuContentWrapper.offsetWidth; // Trigger reflow per riavviare l'animazione CSS
+            void menuContentWrapper.offsetWidth; // Trigger reflow per riavviare l'animazione ad ogni apertura
             menuContentWrapper.classList.add("animate-bounce");
         }
 
@@ -748,7 +744,6 @@
             activeCategoryMoment = null;
             menuHeaderTitle.textContent = "I MOMENTI";
             headerBackBtn.style.display = "none";
-            headerSpacer.style.display = "block";
             menuContentWrapper.style.display = "flex";
             categoriesList.style.display = "flex";
             menuBottomBar.style.display = "flex";
@@ -763,7 +758,6 @@
             activeCategoryMoment = moment;
             menuHeaderTitle.textContent = moment.title;
             headerBackBtn.style.display = "flex";
-            headerSpacer.style.display = "none";
             menuContentWrapper.style.display = "none";
             
             iosGrid.innerHTML = "";
