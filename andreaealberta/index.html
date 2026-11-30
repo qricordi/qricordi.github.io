@@ -132,7 +132,6 @@
             position: relative;
         }
 
-        /* Transizione lineare per lo scorrimento continuo */
         .mySwiper .swiper-wrapper {
             transition-timing-function: linear !important;
         }
@@ -310,7 +309,7 @@
             gap: 5px;
         }
 
-        /* Vista Lista Categorie (Menu iniziale della sezione Momenti) */
+        /* Lista Categorie / Momenti */
         .categories-list {
             flex: 1;
             overflow-y: auto;
@@ -326,10 +325,10 @@
         .category-card {
             background-color: #ffffff;
             border: 1px solid #EAE4DA;
-            border-radius: 12px;
-            padding: 20px;
+            border-radius: 20px; /* Tondeggiante come il pulsante principale */
+            padding: 16px 20px;
             display: flex;
-            justify-content: space-between;
+            justify-content: center; /* Testo centrato */
             align-items: center;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
@@ -342,17 +341,12 @@
         }
 
         .category-card h3 {
-            font-size: 1rem;
+            font-size: 0.85rem;
             font-weight: 500;
             color: #3A3532;
-            letter-spacing: 1px;
-        }
-
-        .category-card span {
-            font-size: 0.75rem;
-            color: #8C857B;
-            letter-spacing: 0.5px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
+            text-align: center;
         }
 
         /* Griglia Foto interna alla categoria */
@@ -364,7 +358,7 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 4px;
             align-content: start;
-            display: none; /* Nascosto di default finché non si seleziona una categoria */
+            display: none;
         }
 
         .ios-grid.active {
@@ -488,14 +482,14 @@
 
     <!-- Parte inferiore -->
     <div class="bottom-area">
-        <button class="grid-btn" onclick="openMomentsMenu()" aria-label="Visualizza i momenti della giornata">
+        <button class="grid-btn" onclick="openMomentsMenu()" aria-label="Visualizza tutte le foto">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7"></rect>
                 <rect x="14" y="3" width="7" height="7"></rect>
                 <rect x="14" y="14" width="7" height="7"></rect>
                 <rect x="3" y="14" width="7" height="7"></rect>
             </svg>
-            I Momenti
+            Tutte le foto
         </button>
         <footer>
             QRicordi
@@ -505,9 +499,9 @@
     <!-- Overlay Sezione Momenti & Griglia -->
     <div id="grid-overlay">
         <div class="grid-header">
-            <span id="overlay-title">I Momenti</span>
-            <button class="close-grid-btn" id="overlay-back-btn" onclick="handleOverlayBack()">
-                Chiudi
+            <span>Andrea &amp; Alberta</span>
+            <button class="close-grid-btn" id="overlay-action-btn" onclick="handleOverlayAction()">
+                Home
             </button>
         </div>
         <!-- Lista dei capitoli della giornata -->
@@ -544,7 +538,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        // Struttura delle foto suddivisa per momenti della giornata
         const momentsData = [
             {
                 title: "L'attesa",
@@ -568,20 +561,17 @@
             }
         ];
 
-        // Array piatto di tutte le foto (per compatibilità con swiper principale e fullscreen)
         const photos = momentsData.flatMap(m => m.photos);
 
         const mainWrapper = document.getElementById("main-swiper-wrapper");
         const fsWrapper = document.getElementById("fs-swiper-wrapper");
         const categoriesList = document.getElementById("categories-list");
         const iosGrid = document.getElementById("ios-grid");
-        const overlayTitle = document.getElementById("overlay-title");
-        const overlayBackBtn = document.getElementById("overlay-back-btn");
+        const overlayActionBtn = document.getElementById("overlay-action-btn");
 
         let currentViewMode = "categories"; // "categories" o "grid"
 
         function buildApp() {
-            // 1. Popola Swiper principale e Fullscreen
             photos.forEach((src, index) => {
                 const loadMode = index === 0 ? "eager" : "lazy";
 
@@ -602,14 +592,12 @@
                 fsWrapper.appendChild(fsSlide);
             });
 
-            // 2. Popola la lista delle categorie
-            momentsData.forEach((moment, catIndex) => {
+            momentsData.forEach((moment) => {
                 const card = document.createElement("div");
                 card.className = "category-card";
                 card.onclick = () => openCategoryGrid(moment);
                 card.innerHTML = `
                     <h3>${moment.title}</h3>
-                    <span>${moment.photos.length} foto</span>
                 `;
                 categoriesList.appendChild(card);
             });
@@ -617,17 +605,17 @@
 
         buildApp();
 
-        // Configurazione Swiper Principale con scorrimento continuo e lento
+        // Configurazione Swiper Principale (inizialmente fermo, parte dopo l'animazione iniziale)
         const swiper = new Swiper(".mySwiper", {
             slidesPerView: 1,
             spaceBetween: 30,
             centeredSlides: true,
             grabCursor: true,
             loop: true,
-            speed: 5000, // Velocità della transizione (più è alto, più è lento e morbido)
+            speed: 7000, // Velocità lenta e fluida
             autoplay: {
-                delay: 0, // Senza pausa fissa: scorrimento continuo
-                disableOnInteraction: false, // Riprende dopo il tocco manuale
+                delay: 0,
+                disableOnInteraction: false,
             },
             navigation: {
                 nextEl: ".mySwiper .swiper-button-next",
@@ -639,6 +627,15 @@
                 }
             }
         });
+
+        // Ferma l'autoplay all'avvio affinché rispetti l'animazione a cascata iniziale
+        swiper.autoplay.stop();
+
+        // Avvia lo slideshow pulito dalla prima foto (slide 0) dopo 12.2 secondi (fine animazioni)
+        setTimeout(() => {
+            swiper.slideToLoop(0, 0);
+            swiper.autoplay.start();
+        }, 12200);
 
         const fsSwiper = new Swiper("#fsSwiper", {
             slidesPerView: 1,
@@ -666,11 +663,9 @@
             img.src = photos[targetIndex];
         }
 
-        // Gestione Menu Momenti e Griglia
         function openMomentsMenu() {
             currentViewMode = "categories";
-            overlayTitle.textContent = "I Momenti";
-            overlayBackBtn.textContent = "Chiudi";
+            overlayActionBtn.textContent = "Home";
             categoriesList.style.display = "flex";
             iosGrid.classList.remove("active");
             document.getElementById('grid-overlay').classList.add('active');
@@ -678,11 +673,9 @@
 
         function openCategoryGrid(moment) {
             currentViewMode = "grid";
-            overlayTitle.textContent = moment.title;
-            overlayBackBtn.textContent = "Indietro";
+            overlayActionBtn.textContent = "Indietro";
             categoriesList.style.display = "none";
             
-            // Popola la griglia con le foto della categoria
             iosGrid.innerHTML = "";
             const fragment = document.createDocumentFragment();
 
@@ -699,7 +692,7 @@
             iosGrid.classList.add("active");
         }
 
-        function handleOverlayBack() {
+        function handleOverlayAction() {
             if (currentViewMode === "grid") {
                 openMomentsMenu();
             } else {
