@@ -132,9 +132,9 @@
             position: relative;
         }
 
-        /* Curva di transizione cinetica fluida e progressiva */
+        /* Curva di transizione cinetica fluida e progressiva senza scatti */
         .mySwiper .swiper-wrapper {
-            transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1) !important;
+            transition-timing-function: cubic-bezier(0.37, 0, 0.63, 1) !important;
         }
 
         .swiper-slide {
@@ -310,16 +310,17 @@
             gap: 5px;
         }
 
-        /* Lista Categorie / Momenti distribuita lungo lo schermo con pulsanti stretti e centrati */
+        /* Lista Categorie / Momenti con pulsanti stretti, centrati e uguali, con stacco per il film */
         .categories-list {
             flex: 1;
             overflow-y: auto;
             padding: 24px 20px;
             display: flex;
             flex-direction: column;
-            justify-content: space-evenly; /* Distribuisce i pulsanti verticalmente lungo lo schermo */
+            justify-content: center;
             align-items: center;
-            max-width: 420px; /* Rende i pulsanti più stretti e compatti */
+            gap: 16px;
+            max-width: 420px;
             margin: 0 auto;
             width: 100%;
         }
@@ -328,14 +329,19 @@
             background-color: #ffffff;
             border: 1px solid #EAE4DA;
             border-radius: 20px;
-            padding: 14px 24px;
-            width: 100%;
+            padding: 14px 28px;
+            width: 260px; /* Larghezza fissa e stretta come da esempio */
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
             transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        /* Stacco speciale per il pulsante del film in basso */
+        .category-card.film-card {
+            margin-top: 24px;
         }
 
         .category-card:active {
@@ -350,6 +356,7 @@
             letter-spacing: 1.5px;
             text-transform: uppercase;
             text-align: center;
+            white-space: nowrap;
         }
 
         /* Griglia Foto interna alla categoria */
@@ -485,14 +492,14 @@
 
     <!-- Parte inferiore -->
     <div class="bottom-area">
-        <button class="grid-btn" onclick="openMomentsMenu()" aria-label="Visualizza tutte le foto">
+        <button class="grid-btn" onclick="openMomentsMenu()" aria-label="Esplora i momenti">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7"></rect>
                 <rect x="14" y="3" width="7" height="7"></rect>
                 <rect x="14" y="14" width="7" height="7"></rect>
                 <rect x="3" y="14" width="7" height="7"></rect>
             </svg>
-            Tutte le foto
+            Esplora i momenti
         </button>
         <footer>
             QRicordi
@@ -504,7 +511,7 @@
         <div class="grid-header">
             <span>Andrea &amp; Alberta</span>
             <button class="close-grid-btn" id="overlay-action-btn" onclick="handleOverlayAction()">
-                Home
+                HOME
             </button>
         </div>
         <!-- Lista dei capitoli della giornata -->
@@ -543,24 +550,25 @@
     <script>
         const momentsData = [
             {
-                title: "L'attesa",
+                title: "L'ATTESA",
                 photos: ["foto1.jpg", "foto2.jpg"]
             },
             {
-                title: "Il Sì",
+                title: "IL SÌ",
                 photos: ["foto3.jpg", "foto4.jpg"]
             },
             {
-                title: "Calici & sorrisi",
+                title: "CALICI & SORRISI",
                 photos: ["foto5.jpg"]
             },
             {
-                title: "Il taglio della torta",
+                title: "IL TAGLIO DELLA TORTA",
                 photos: ["foto6.jpg"]
             },
             {
-                title: "Il nostro film",
-                photos: ["foto7.jpg"]
+                title: "IL NOSTRO FILM",
+                photos: ["foto7.jpg"],
+                isFilm: true
             }
         ];
 
@@ -597,7 +605,7 @@
 
             momentsData.forEach((moment) => {
                 const card = document.createElement("div");
-                card.className = "category-card";
+                card.className = moment.isFilm ? "category-card film-card" : "category-card";
                 card.onclick = () => openCategoryGrid(moment);
                 card.innerHTML = `
                     <h3>${moment.title}</h3>
@@ -608,7 +616,7 @@
 
         buildApp();
 
-        // Configurazione Swiper Principale: parte rigorosamente dalla prima foto (index 0)
+        // Configurazione Swiper Principale: partenza immediata e pulita su foto1 (index 0)
         const swiper = new Swiper(".mySwiper", {
             initialSlide: 0,
             slidesPerView: 1,
@@ -616,7 +624,7 @@
             centeredSlides: true,
             grabCursor: true,
             loop: true,
-            speed: 6500, // Durata della transizione per un effetto cinetico fluido
+            speed: 7000, // Transizione fluida e cinematografica
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
@@ -669,7 +677,7 @@
 
         function openMomentsMenu() {
             currentViewMode = "categories";
-            overlayActionBtn.textContent = "Home";
+            overlayActionBtn.textContent = "HOME";
             categoriesList.style.display = "flex";
             iosGrid.classList.remove("active");
             document.getElementById('grid-overlay').classList.add('active');
@@ -677,7 +685,7 @@
 
         function openCategoryGrid(moment) {
             currentViewMode = "grid";
-            overlayActionBtn.textContent = "Indietro";
+            overlayActionBtn.textContent = "INDIETRO";
             categoriesList.style.display = "none";
             
             iosGrid.innerHTML = "";
