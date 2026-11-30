@@ -25,7 +25,7 @@
         }
 
         body {
-            background-color: #FBF9F5; /* Sfondo bianco panna */
+            background-color: #FBF9F5;
             color: #2C2C2C;
             font-family: 'Montserrat', sans-serif;
             overflow: hidden;
@@ -61,46 +61,19 @@
         }
 
         @keyframes logoLinearZoom {
-            0% {
-                opacity: 0;
-                filter: blur(22px);
-                transform: scale(0.92);
-            }
-            25% {
-                opacity: 1;
-                filter: blur(0px);
-                transform: scale(0.97);
-            }
-            75% {
-                opacity: 1;
-                filter: blur(0px);
-                transform: scale(1.05);
-            }
-            90% {
-                opacity: 0.35;
-                filter: blur(12px);
-                transform: scale(1.085);
-            }
-            100% {
-                opacity: 0;
-                filter: blur(24px);
-                transform: scale(1.10);
-            }
+            0% { opacity: 0; filter: blur(22px); transform: scale(0.92); }
+            25% { opacity: 1; filter: blur(0px); transform: scale(0.97); }
+            75% { opacity: 1; filter: blur(0px); transform: scale(1.05); }
+            90% { opacity: 0.35; filter: blur(12px); transform: scale(1.085); }
+            100% { opacity: 0; filter: blur(24px); transform: scale(1.10); }
         }
 
         @keyframes splashFadeOut {
-            0% {
-                opacity: 1;
-                visibility: visible;
-            }
-            100% {
-                opacity: 0;
-                visibility: hidden;
-                pointer-events: none;
-            }
+            0% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; pointer-events: none; }
         }
 
-        /* --- 2. INTESTAZIONE: CASCATA LENTA E MORBIDA --- */
+        /* --- 2. INTESTAZIONE --- */
         header {
             text-align: center;
             padding: 34px 6px 4px;
@@ -123,16 +96,8 @@
         }
 
         @keyframes titleFluidIn {
-            0% {
-                opacity: 0;
-                filter: blur(8px);
-                transform: translate3d(0, 8px, 0) scale(0.985);
-            }
-            100% {
-                opacity: 1;
-                filter: blur(0px);
-                transform: translate3d(0, 0, 0) scale(1);
-            }
+            0% { opacity: 0; filter: blur(8px); transform: translate3d(0, 8px, 0) scale(0.985); }
+            100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
         }
 
         header p {
@@ -143,7 +108,6 @@
             margin-top: 6px;
             opacity: 0;
             transform: translate3d(0, 8px, 0);
-            will-change: opacity, transform;
             animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 7.25s forwards;
         }
 
@@ -168,13 +132,17 @@
             position: relative;
         }
 
+        /* Transizione lineare per lo scorrimento continuo */
+        .mySwiper .swiper-wrapper {
+            transition-timing-function: linear !important;
+        }
+
         .swiper-slide {
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        /* Cornice bianca uniforme su tutti e 4 i lati */
         .photo-card {
             background-color: #ffffff;
             padding: 10px;
@@ -187,15 +155,9 @@
             max-height: 100%;
             margin: auto;
             cursor: zoom-in;
-            transition: transform 0.2s ease;
             opacity: 0;
             transform: translate3d(0, 10px, 0) scale(0.988);
-            will-change: opacity, transform;
             animation: photoFluidIn 2.6s cubic-bezier(0.22, 1, 0.36, 1) 7.95s forwards;
-        }
-
-        .photo-card:active {
-            transform: scale(0.985);
         }
 
         .photo-card img {
@@ -209,14 +171,8 @@
         }
 
         @keyframes photoFluidIn {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, 10px, 0) scale(0.988);
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1);
-            }
+            0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.988); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
 
         /* Frecce direzionali */
@@ -234,31 +190,16 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transform: translate3d(0, 8px, 0);
-            will-change: opacity, transform;
-            transition: transform 0.2s ease, background-color 0.2s ease;
             animation: fluidRiseInteractive 1.9s cubic-bezier(0.22, 1, 0.36, 1) 8.95s forwards;
         }
 
-        .mySwiper .swiper-button-prev {
-            left: 8px;
-        }
-
-        .mySwiper .swiper-button-next {
-            right: 8px;
-        }
-
+        .mySwiper .swiper-button-prev { left: 8px; }
+        .mySwiper .swiper-button-next { right: 8px; }
         .mySwiper .swiper-button-next::after,
-        .mySwiper .swiper-button-prev::after {
-            font-size: 14px;
-            font-weight: 600;
-        }
+        .mySwiper .swiper-button-prev::after { font-size: 14px; font-weight: 600; }
+        .mySwiper .swiper-button-disabled { opacity: 0.3 !important; }
 
-        .mySwiper .swiper-button-disabled {
-            opacity: 0.3 !important;
-        }
-
-        /* --- 4. SEZIONE INFERIORE: TASTO "TUTTE LE FOTO" + FOOTER --- */
+        /* --- 4. SEZIONE INFERIORE --- */
         .bottom-area {
             display: flex;
             flex-direction: column;
@@ -285,24 +226,13 @@
             gap: 6px;
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            transition: all 0.25s ease;
             opacity: 0;
             visibility: hidden;
-            transform: translate3d(0, 8px, 0);
-            will-change: opacity, transform;
             animation: fluidRiseInteractive 1.9s cubic-bezier(0.22, 1, 0.36, 1) 9.55s forwards;
         }
 
-        .grid-btn:active {
-            transform: scale(0.96);
-            background-color: #F2EDE4;
-        }
-
-        .grid-btn svg {
-            width: 13px;
-            height: 13px;
-            stroke: #5C554C;
-        }
+        .grid-btn:active { transform: scale(0.96); background-color: #F2EDE4; }
+        .grid-btn svg { width: 13px; height: 13px; stroke: #5C554C; }
 
         footer {
             text-align: center;
@@ -313,38 +243,20 @@
             margin-top: 8px;
             opacity: 0;
             visibility: hidden;
-            transform: translate3d(0, 8px, 0);
-            will-change: opacity, transform;
             animation: fluidRiseInteractive 1.9s cubic-bezier(0.22, 1, 0.36, 1) 10.15s forwards;
         }
 
         @keyframes fluidRise {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, 8px, 0);
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0);
-            }
+            0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
         @keyframes fluidRiseInteractive {
-            0% {
-                opacity: 0;
-                visibility: visible;
-                transform: translate3d(0, 8px, 0);
-                pointer-events: none;
-            }
-            100% {
-                opacity: 1;
-                visibility: visible;
-                transform: translate3d(0, 0, 0);
-                pointer-events: auto;
-            }
+            0% { opacity: 0; visibility: visible; transform: translate3d(0, 8px, 0); pointer-events: none; }
+            100% { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); pointer-events: auto; }
         }
 
-        /* --- 5. VISTA GRIGLIA STILE GALLERIA iOS --- */
+        /* --- 5. OVERLAY MENU MOMENTI E GRIGLIA --- */
         #grid-overlay {
             position: fixed;
             inset: 0;
@@ -398,6 +310,52 @@
             gap: 5px;
         }
 
+        /* Vista Lista Categorie (Menu iniziale della sezione Momenti) */
+        .categories-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .category-card {
+            background-color: #ffffff;
+            border: 1px solid #EAE4DA;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .category-card:active {
+            transform: scale(0.98);
+            background-color: #F7F4EE;
+        }
+
+        .category-card h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #3A3532;
+            letter-spacing: 1px;
+        }
+
+        .category-card span {
+            font-size: 0.75rem;
+            color: #8C857B;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Griglia Foto interna alla categoria */
         .ios-grid {
             flex: 1;
             overflow-y: auto;
@@ -406,6 +364,11 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 4px;
             align-content: start;
+            display: none; /* Nascosto di default finché non si seleziona una categoria */
+        }
+
+        .ios-grid.active {
+            display: grid;
         }
 
         .ios-grid-item {
@@ -425,11 +388,9 @@
             transition: transform 0.25s ease;
         }
 
-        .ios-grid-item:active img {
-            transform: scale(0.95);
-        }
+        .ios-grid-item:active img { transform: scale(0.95); }
 
-        /* --- 6. VISTA A SCHERMO INTERO SU SFONDO BIANCO PANNA --- */
+        /* --- 6. VISTA A SCHERMO INTERO --- */
         #fullscreen-overlay {
             position: fixed;
             inset: 0;
@@ -446,10 +407,7 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
 
-        #fullscreen-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
+        #fullscreen-overlay.active { opacity: 1; visibility: visible; }
 
         .fullscreen-top-bar {
             position: absolute;
@@ -463,75 +421,24 @@
             z-index: 60010;
         }
 
-        .fullscreen-top-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .fullscreen-top-right { display: flex; align-items: center; gap: 10px; }
 
-        .back-icon-btn {
+        .back-icon-btn, .share-btn {
             background-color: rgba(255, 255, 255, 0.9);
             border: 1px solid rgba(215, 208, 196, 0.8);
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
             color: #4A443D;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
+            border-radius: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        .back-icon-btn:active {
-            transform: scale(0.92);
-            background-color: #ffffff;
-        }
+        .back-icon-btn { width: 36px; height: 36px; border-radius: 50%; }
+        .share-btn { height: 36px; padding: 0 14px; font-size: 0.72rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; gap: 6px; }
 
-        .back-icon-btn svg {
-            width: 16px;
-            height: 16px;
-            stroke: #4A443D;
-        }
-
-        .share-btn {
-            background-color: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(215, 208, 196, 0.85);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-            color: #4A443D;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            height: 36px;
-            padding: 0 14px;
-            border-radius: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .share-btn:active {
-            transform: scale(0.95);
-            background-color: #F2EDE4;
-        }
-
-        .share-btn svg {
-            width: 14px;
-            height: 14px;
-            stroke: #4A443D;
-        }
-
-        .fullscreen-counter {
-            color: #6E685F;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-        }
+        .fullscreen-counter { color: #6E685F; font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; }
 
         .share-toast {
             position: fixed;
@@ -550,32 +457,11 @@
             z-index: 60020;
             white-space: nowrap;
         }
+        .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        .share-toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .fullscreen-swiper {
-            width: 100vw;
-            height: 100%;
-        }
-
-        .fullscreen-swiper .swiper-slide {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100vw;
-            padding: 54px 0 16px;
-        }
-
-        .fullscreen-swiper img {
-            width: 100vw;
-            height: auto;
-            max-height: 86dvh;
-            object-fit: contain;
-            display: block;
-        }
+        .fullscreen-swiper { width: 100vw; height: 100%; }
+        .fullscreen-swiper .swiper-slide { display: flex; justify-content: center; align-items: center; width: 100vw; padding: 54px 0 16px; }
+        .fullscreen-swiper img { width: 100vw; height: auto; max-height: 86dvh; object-fit: contain; display: block; }
     </style>
 </head>
 <body>
@@ -585,7 +471,7 @@
         <img src="logo.png" alt="Logo Studio Fotografico">
     </div>
 
-    <!-- Intestazione con scrittura a mano -->
+    <!-- Intestazione -->
     <header>
         <h1>Andrea &amp; Alberta</h1>
         <p>12 Settembre 2026</p>
@@ -600,34 +486,37 @@
         </div>
     </div>
 
-    <!-- Parte inferiore: Tasto Tutte le foto + QRicordi -->
+    <!-- Parte inferiore -->
     <div class="bottom-area">
-        <button class="grid-btn" onclick="openGridView()" aria-label="Visualizza tutte le foto">
+        <button class="grid-btn" onclick="openMomentsMenu()" aria-label="Visualizza i momenti della giornata">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7"></rect>
                 <rect x="14" y="3" width="7" height="7"></rect>
                 <rect x="14" y="14" width="7" height="7"></rect>
                 <rect x="3" y="14" width="7" height="7"></rect>
             </svg>
-            Tutte le foto
+            I Momenti
         </button>
         <footer>
             QRicordi
         </footer>
     </div>
 
-    <!-- Vista Griglia stile Galleria iPhone -->
+    <!-- Overlay Sezione Momenti & Griglia -->
     <div id="grid-overlay">
         <div class="grid-header">
-            <span>Andrea &amp; Alberta</span>
-            <button class="close-grid-btn" onclick="closeGridView()">
-                Galleria
+            <span id="overlay-title">I Momenti</span>
+            <button class="close-grid-btn" id="overlay-back-btn" onclick="handleOverlayBack()">
+                Chiudi
             </button>
         </div>
+        <!-- Lista dei capitoli della giornata -->
+        <div class="categories-list" id="categories-list"></div>
+        <!-- Griglia foto filtrata per categoria -->
         <div class="ios-grid" id="ios-grid"></div>
     </div>
 
-    <!-- Vista a Schermo Intero su Sfondo Bianco Panna -->
+    <!-- Vista a Schermo Intero -->
     <div id="fullscreen-overlay">
         <div class="fullscreen-top-bar">
             <button class="back-icon-btn" onclick="closeFullscreen()" aria-label="Torna alla galleria">
@@ -655,25 +544,44 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        // Aggiungi qui in futuro tutti i file delle foto (es. "foto8.jpg", ..., "foto150.jpg")
-        const photos = [
-            "foto1.jpg",
-            "foto2.jpg",
-            "foto3.jpg",
-            "foto4.jpg",
-            "foto5.jpg",
-            "foto6.jpg",
-            "foto7.jpg"
+        // Struttura delle foto suddivisa per momenti della giornata
+        const momentsData = [
+            {
+                title: "L'attesa",
+                photos: ["foto1.jpg", "foto2.jpg"]
+            },
+            {
+                title: "Il Sì",
+                photos: ["foto3.jpg", "foto4.jpg"]
+            },
+            {
+                title: "Calici & sorrisi",
+                photos: ["foto5.jpg"]
+            },
+            {
+                title: "Il taglio della torta",
+                photos: ["foto6.jpg"]
+            },
+            {
+                title: "Il nostro film",
+                photos: ["foto7.jpg"]
+            }
         ];
 
-        const GRID_BATCH_SIZE = 24;
-        let renderedGridCount = 0;
+        // Array piatto di tutte le foto (per compatibilità con swiper principale e fullscreen)
+        const photos = momentsData.flatMap(m => m.photos);
 
         const mainWrapper = document.getElementById("main-swiper-wrapper");
         const fsWrapper = document.getElementById("fs-swiper-wrapper");
+        const categoriesList = document.getElementById("categories-list");
         const iosGrid = document.getElementById("ios-grid");
+        const overlayTitle = document.getElementById("overlay-title");
+        const overlayBackBtn = document.getElementById("overlay-back-btn");
 
-        function buildSwipers() {
+        let currentViewMode = "categories"; // "categories" o "grid"
+
+        function buildApp() {
+            // 1. Popola Swiper principale e Fullscreen
             photos.forEach((src, index) => {
                 const loadMode = index === 0 ? "eager" : "lazy";
 
@@ -693,22 +601,41 @@
                 `;
                 fsWrapper.appendChild(fsSlide);
             });
+
+            // 2. Popola la lista delle categorie
+            momentsData.forEach((moment, catIndex) => {
+                const card = document.createElement("div");
+                card.className = "category-card";
+                card.onclick = () => openCategoryGrid(moment);
+                card.innerHTML = `
+                    <h3>${moment.title}</h3>
+                    <span>${moment.photos.length} foto</span>
+                `;
+                categoriesList.appendChild(card);
+            });
         }
 
-        buildSwipers();
+        buildApp();
 
+        // Configurazione Swiper Principale con scorrimento continuo e lento
         const swiper = new Swiper(".mySwiper", {
             slidesPerView: 1,
             spaceBetween: 30,
             centeredSlides: true,
             grabCursor: true,
+            loop: true,
+            speed: 5000, // Velocità della transizione (più è alto, più è lento e morbido)
+            autoplay: {
+                delay: 0, // Senza pausa fissa: scorrimento continuo
+                disableOnInteraction: false, // Riprende dopo il tocco manuale
+            },
             navigation: {
                 nextEl: ".mySwiper .swiper-button-next",
                 prevEl: ".mySwiper .swiper-button-prev",
             },
             on: {
                 slideChange: function () {
-                    preloadPhoto(this.activeIndex + 1);
+                    preloadPhoto(this.realIndex + 1);
                 }
             }
         });
@@ -722,7 +649,7 @@
             on: {
                 slideChange: function () {
                     updateCounter(this.activeIndex);
-                    swiper.slideTo(this.activeIndex, 0);
+                    swiper.slideToLoop(this.activeIndex, 0);
                     preloadPhoto(this.activeIndex + 1);
                 }
             }
@@ -733,53 +660,61 @@
         }
 
         function preloadPhoto(index) {
-            if (index >= 0 && index < photos.length) {
-                const img = new Image();
-                img.decoding = "async";
-                img.src = photos[index];
-            }
+            const targetIndex = index % photos.length;
+            const img = new Image();
+            img.decoding = "async";
+            img.src = photos[targetIndex];
         }
 
-        function appendGridBatch(batchSize = GRID_BATCH_SIZE) {
-            if (renderedGridCount >= photos.length) return;
-
-            const end = Math.min(renderedGridCount + batchSize, photos.length);
-            const fragment = document.createDocumentFragment();
-
-            for (let i = renderedGridCount; i < end; i++) {
-                const item = document.createElement("div");
-                item.className = "ios-grid-item";
-                item.onclick = () => selectFromGrid(i);
-                item.innerHTML = `<img src="${photos[i]}" alt="Foto ${i + 1}" loading="lazy" decoding="async">`;
-                fragment.appendChild(item);
-            }
-
-            iosGrid.appendChild(fragment);
-            renderedGridCount = end;
-        }
-
-        iosGrid.addEventListener("scroll", () => {
-            const nearBottom = iosGrid.scrollTop + iosGrid.clientHeight >= iosGrid.scrollHeight - 250;
-            if (nearBottom) {
-                appendGridBatch(GRID_BATCH_SIZE);
-            }
-        }, { passive: true });
-
-        function openGridView() {
-            if (renderedGridCount === 0) {
-                appendGridBatch(GRID_BATCH_SIZE);
-            }
+        // Gestione Menu Momenti e Griglia
+        function openMomentsMenu() {
+            currentViewMode = "categories";
+            overlayTitle.textContent = "I Momenti";
+            overlayBackBtn.textContent = "Chiudi";
+            categoriesList.style.display = "flex";
+            iosGrid.classList.remove("active");
             document.getElementById('grid-overlay').classList.add('active');
         }
 
-        function closeGridView() {
+        function openCategoryGrid(moment) {
+            currentViewMode = "grid";
+            overlayTitle.textContent = moment.title;
+            overlayBackBtn.textContent = "Indietro";
+            categoriesList.style.display = "none";
+            
+            // Popola la griglia con le foto della categoria
+            iosGrid.innerHTML = "";
+            const fragment = document.createDocumentFragment();
+
+            moment.photos.forEach(src => {
+                const globalIndex = photos.indexOf(src);
+                const item = document.createElement("div");
+                item.className = "ios-grid-item";
+                item.onclick = () => selectFromGrid(globalIndex);
+                item.innerHTML = `<img src="${src}" alt="Foto" loading="lazy" decoding="async">`;
+                fragment.appendChild(item);
+            });
+
+            iosGrid.appendChild(fragment);
+            iosGrid.classList.add("active");
+        }
+
+        function handleOverlayBack() {
+            if (currentViewMode === "grid") {
+                openMomentsMenu();
+            } else {
+                closeMomentsOverlay();
+            }
+        }
+
+        function closeMomentsOverlay() {
             document.getElementById('grid-overlay').classList.remove('active');
         }
 
-        function selectFromGrid(index) {
-            closeGridView();
-            swiper.slideTo(index, 0);
-            openFullscreen(index);
+        function selectFromGrid(globalIndex) {
+            closeMomentsOverlay();
+            swiper.slideToLoop(globalIndex, 0);
+            openFullscreen(globalIndex);
         }
 
         function openFullscreen(index) {
