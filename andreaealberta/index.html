@@ -6,7 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <meta name="theme-color" content="#FBF9F5" id="theme-meta">
+    <meta name="theme-color" content="#F8F5F0" id="theme-meta">
     <title>Andrea & Alberta - Galleria Matrimonio</title>
     <!-- Google Fonts: Alex Brush e Montserrat -->
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -42,13 +42,13 @@
             position: relative;
         }
 
-        /* --- SFONDO ANIMATO CON ONDE / ALONI DI LUCE SOFFUSA --- */
+        /* --- SFONDO ANIMATO CON ONDE E ALONI DI LUCE SOFFUSA --- */
         .ambient-background {
             position: fixed;
             inset: 0;
             z-index: -1;
             overflow: hidden;
-            background: linear-gradient(135deg, #FAF7F2 0%, #F4EFE6 50%, #FAF5EE 100%);
+            background: linear-gradient(135deg, #FAF7F2 0%, #F3EDE3 50%, #FAF5EE 100%);
         }
 
         .ambient-wave {
@@ -57,23 +57,24 @@
             height: 200vh;
             top: -50vh;
             left: -50vw;
-            background: radial-gradient(circle, rgba(255, 253, 249, 0.8) 0%, rgba(238, 230, 218, 0.3) 50%, transparent 70%);
-            animation: waveFloat 18s ease-in-out infinite alternate;
-            opacity: 0.7;
+            background: radial-gradient(circle, rgba(255, 253, 249, 0.9) 0%, rgba(235, 226, 214, 0.4) 45%, transparent 70%);
+            animation: waveFloat 22s ease-in-out infinite alternate;
+            opacity: 0.8;
+            will-change: transform;
         }
 
         .ambient-wave:nth-child(2) {
-            animation-duration: 24s;
+            animation-duration: 30s;
             animation-direction: alternate-reverse;
             top: -30vh;
             left: -30vw;
-            background: radial-gradient(circle, rgba(250, 244, 235, 0.6) 0%, rgba(242, 234, 222, 0.4) 60%, transparent 80%);
+            background: radial-gradient(circle, rgba(252, 246, 238, 0.7) 0%, rgba(240, 231, 219, 0.5) 55%, transparent 80%);
         }
 
         @keyframes waveFloat {
             0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(5%, 8%) scale(1.08); }
-            100% { transform: translate(-5%, -5%) scale(0.95); }
+            50% { transform: translate(6%, 7%) scale(1.06); }
+            100% { transform: translate(-5%, -6%) scale(0.96); }
         }
 
         /* --- 1. SCHERMATA CHIARA E LOGO --- */
@@ -173,7 +174,7 @@
         }
 
         .mySwiper .swiper-wrapper.ramp-up {
-            transition-timing-function: cubic-bezier(0.45, 0, 1, 1) !important;
+            transition-timing-function: cubic-bezier(0.35, 0, 0.9, 1) !important;
         }
 
         .mySwiper .swiper-wrapper.steady-cruise {
@@ -187,12 +188,12 @@
         }
 
         .photo-card {
-            background-color: rgba(255, 255, 255, 0.85);
+            background-color: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(8px);
             padding: 10px;
             border-radius: 10px;
             box-shadow: 0 12px 32px rgba(60, 50, 40, 0.08);
-            border: 1px solid rgba(230, 222, 210, 0.6);
+            border: 1px solid rgba(230, 222, 210, 0.7);
             display: inline-flex;
             justify-content: center;
             align-items: center;
@@ -288,7 +289,7 @@
             flex-direction: column;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s;
+            transition: opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.45s;
             padding-top: env(safe-area-inset-top);
             padding-bottom: env(safe-area-inset-bottom);
         }
@@ -302,21 +303,22 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 36px 18px 14px;
+            /* Padding superiore aumentato per posizionare il titolo più in basso */
+            padding: 46px 18px 14px;
             background-color: transparent;
             position: relative;
-            min-height: 85px;
+            min-height: 95px;
         }
 
-        /* TITOLO "I MOMENTI" CON IL FONT DEGLI SPOSI (Alex Brush) E PIÙ GRANDE */
+        /* TITOLO "I MOMENTI" CON IL FONT DEGLI SPOSI (Alex Brush), PIÙ GRANDE E PIÙ IN BASSO */
         .grid-header .menu-title {
             font-family: 'Alex Brush', cursive;
-            font-size: clamp(2.6rem, 9vw, 3.6rem);
+            font-size: clamp(2.8rem, 10vw, 3.8rem);
             color: #3A3532;
             font-weight: normal;
             position: absolute;
             left: 50%;
-            transform: translate3d(-50%, 14px, 0);
+            transform: translate3d(-50%, 18px, 0);
             white-space: nowrap;
             opacity: 0;
             letter-spacing: 1px;
@@ -370,36 +372,38 @@
             width: 100%;
         }
 
-        @keyframes titleCascadeSmooth {
-            0% { opacity: 0; transform: translate3d(-50%, 14px, 0); }
-            100% { opacity: 1; transform: translate3d(-50%, 0, 0); }
+        /* Animazione a cascata MOLTO più lenta, morbida, soffice e graduale (senza scatti) */
+        @keyframes titleCascadeSoft {
+            0% { opacity: 0; filter: blur(6px); transform: translate3d(-50%, 22px, 0); }
+            100% { opacity: 1; filter: blur(0px); transform: translate3d(-50%, 0, 0); }
         }
 
-        @keyframes itemCascadeSmooth {
-            0% { opacity: 0; transform: translate3d(0, 14px, 0); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        @keyframes itemCascadeSoft {
+            0% { opacity: 0; filter: blur(6px); transform: translate3d(0, 22px, 0); }
+            100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0); }
         }
 
+        /* Tempistiche ampie e distanziate per una cascata setosa e rilassata */
         #grid-overlay.animate-cascade .menu-title {
-            animation: titleCascadeSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.10s forwards;
+            animation: titleCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
         }
         #grid-overlay.animate-cascade .category-card:nth-child(1) {
-            animation: itemCascadeSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.30s forwards;
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
         }
         #grid-overlay.animate-cascade .category-card:nth-child(2) {
-            animation: itemCascadeSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.50s forwards;
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
         }
         #grid-overlay.animate-cascade .category-card:nth-child(3) {
-            animation: itemCascadeSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.70s forwards;
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
         }
         #grid-overlay.animate-cascade .category-card:nth-child(4) {
-            animation: itemCascadeSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.90s forwards;
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
         }
         #grid-overlay.animate-cascade .category-card:nth-child(5) {
-            animation: itemCascadeSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.10s forwards;
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
         }
         #grid-overlay.animate-cascade .menu-bottom-bar {
-            animation: itemCascadeSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.30s forwards;
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
         }
 
         .category-card {
@@ -415,7 +419,7 @@
             cursor: pointer;
             box-shadow: 0 6px 20px rgba(60, 50, 40, 0.04);
             opacity: 0;
-            will-change: opacity, transform;
+            will-change: opacity, transform, filter;
             transition: all 0.25s ease;
         }
 
@@ -447,7 +451,7 @@
             display: flex;
             justify-content: center;
             opacity: 0;
-            will-change: opacity, transform;
+            will-change: opacity, transform, filter;
         }
 
         .home-action-btn {
@@ -584,7 +588,7 @@
 </head>
 <body>
 
-    <!-- Sfondo Animato con onde di luce soffusa -->
+    <!-- Sfondo Animato Dinamico con onde di luce -->
     <div class="ambient-background">
         <div class="ambient-wave"></div>
         <div class="ambient-wave"></div>
@@ -771,8 +775,9 @@
 
         swiper.autoplay.stop();
 
+        // Accelerazione iniziale leggermente più rapida ma sempre fluida (12.5s)
         setTimeout(() => {
-            swiper.slideToLoop(1, 17500);
+            swiper.slideToLoop(1, 12500);
         }, 8600);
 
         const fsSwiper = new Swiper("#fsSwiper", {
