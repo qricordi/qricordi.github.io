@@ -42,7 +42,7 @@
             position: relative;
         }
 
-        /* --- 1. SCHERMATA CHIARA E LOGO CON ANIMAZIONE CINEMATICA --- */
+        /* --- 1. SCHERMATA CHIARA E LOGO CON ANIMAZIONE CONTINUA E UNIFICATA --- */
         #splash-screen {
             position: fixed;
             inset: 0;
@@ -54,7 +54,7 @@
             align-items: center;
             z-index: 99999;
             will-change: opacity;
-            animation: splashFadeOut 1.8s cubic-bezier(0.25, 1, 0.5, 1) 5.0s forwards;
+            animation: splashFadeOut 1.5s cubic-bezier(0.25, 1, 0.5, 1) 5.3s forwards;
         }
 
         #splash-screen img {
@@ -63,14 +63,30 @@
             object-fit: contain;
             opacity: 0;
             will-change: opacity, transform, filter;
-            animation: logoCinematic 5.5s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s forwards;
+            animation: logoUnifiedFlow 5.5s cubic-bezier(0.3, 0, 0.2, 1) 0.2s forwards;
         }
 
-        @keyframes logoCinematic {
-            0% { opacity: 0; filter: blur(12px); transform: scale(0.96); }
-            20% { opacity: 1; filter: blur(0px); transform: scale(0.99); }
-            80% { opacity: 1; filter: blur(0px); transform: scale(1.04); }
-            100% { opacity: 0; filter: blur(12px); transform: scale(1.07); }
+        @keyframes logoUnifiedFlow {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: scale(0.95);
+            }
+            35% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1.00);
+            }
+            75% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1.04);
+            }
+            100% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: scale(1.08);
+            }
         }
 
         @keyframes splashFadeOut {
@@ -134,7 +150,7 @@
             width: 100%;
             height: 100%;
             max-height: 60dvh;
-            padding: 0 24px;
+            padding: 0 16px;
             position: relative;
         }
 
@@ -150,7 +166,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 0 12px; /* Spaziatura laterale extra per evitare che foto orizzontali vicine si tocchino */
+            padding: 0 8px;
         }
 
         .photo-card {
@@ -158,11 +174,13 @@
             padding: 10px;
             border-radius: 8px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
-            display: inline-flex;
+            display: flex;
             justify-content: center;
             align-items: center;
+            width: auto;
             max-width: 100%;
-            max-height: 100%;
+            height: 100%;
+            max-height: 57dvh;
             margin: auto;
             cursor: default;
             opacity: 0;
@@ -175,13 +193,13 @@
             width: auto;
             max-width: 100%;
             height: auto;
-            max-height: 55dvh;
+            max-height: 53dvh;
             object-fit: contain;
             border-radius: 4px;
             display: block;
         }
 
-        /* --- 4. SEZIONE INFERIORE HOME (Pulsante ingrandito e QRicordi spostato in alto) --- */
+        /* --- 4. SEZIONE INFERIORE HOME --- */
         .bottom-area {
             display: flex;
             flex-direction: column;
@@ -197,11 +215,11 @@
             border: 1px solid #E2DBD0;
             color: #5C554C;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.86rem; /* Leggermente più grande */
+            font-size: 0.86rem;
             font-weight: 500;
             letter-spacing: 1.6px;
             text-transform: uppercase;
-            padding: 13px 26px; /* Leggermente più ampio */
+            padding: 13px 26px;
             border-radius: 28px;
             display: inline-flex;
             align-items: center;
@@ -220,11 +238,11 @@
 
         footer {
             text-align: center;
-            font-size: 0.92rem; /* Leggermente più grande */
+            font-size: 0.92rem;
             font-weight: 500;
             color: #7A7268;
             letter-spacing: 2.5px;
-            margin-top: 2px; /* Spostato più in alto rispetto a prima */
+            margin-top: 2px;
             opacity: 0;
             visibility: hidden;
             will-change: opacity, transform;
@@ -446,7 +464,6 @@
             white-space: nowrap;
         }
 
-        /* LINEA SOPRA IL PULSANTE HOME RIMOSSA COMPLETAMENTE */
         .menu-bottom-bar {
             width: 100%;
             max-width: 450px;
