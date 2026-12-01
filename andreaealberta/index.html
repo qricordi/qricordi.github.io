@@ -240,7 +240,7 @@
             100% { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); pointer-events: auto; }
         }
 
-        /* --- 5. OVERLAY MENU MOMENTI (CON ONDE PIÙ DINAMICHE) --- */
+        /* --- 5. OVERLAY MENU MOMENTI (CON ONDE DINAMICHE) --- */
         #grid-overlay {
             position: fixed;
             inset: 0;
@@ -261,7 +261,7 @@
             visibility: visible;
         }
 
-        /* Onde vettoriali più dinamiche e fluide */
+        /* Onde vettoriali animate */
         .menu-waves-bg {
             position: absolute;
             inset: 0;
@@ -432,7 +432,7 @@
 
         .category-card:active {
             transform: scale(0.98);
-            background-color: #F2EDE4;
+            background-color: #F2ECE4;
         }
 
         .category-card h3 {
@@ -445,13 +445,13 @@
             white-space: nowrap;
         }
 
-        /* LINEA RIDOTTA SOPRA IL PULSANTE HOME (ora contenuta e pulita) */
+        /* LINEA SOPRA IL PULSANTE HOME RIMOSSA COMPLETAMENTE */
         .menu-bottom-bar {
             width: 100%;
-            max-width: 260px;
+            max-width: 450px;
             margin: 0 auto 8px;
             padding-top: 16px;
-            border-top: 1px solid rgba(220, 212, 200, 0.9);
+            border-top: none;
             display: flex;
             justify-content: center;
             opacity: 0;
@@ -648,12 +648,12 @@
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
             </button>
-            <span class="menu-title" id="menu-header-title">I Momenti</span>
+            <span class="menu-title" id="menu-header-title">I nostri momenti</span>
         </div>
         <div class="menu-content-wrapper" id="menu-content-wrapper">
             <!-- Lista dei capitoli della giornata -->
             <div class="categories-list" id="categories-list"></div>
-            <!-- Tasto Home in basso con linea ridotta -->
+            <!-- Tasto Home in basso senza linea -->
             <div class="menu-bottom-bar" id="menu-bottom-bar">
                 <button class="home-action-btn" id="overlay-action-btn" onclick="closeMomentsOverlay()">TORNA ALLA HOME</button>
             </div>
@@ -834,7 +834,7 @@
 
         function openMomentsMenu() {
             activeCategoryMoment = null;
-            menuHeaderTitle.textContent = "I Momenti";
+            menuHeaderTitle.textContent = "I nostri momenti";
             headerBackBtn.style.display = "none";
             menuContentWrapper.style.display = "flex";
             categoriesList.style.display = "flex";
