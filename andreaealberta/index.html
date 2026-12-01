@@ -22,13 +22,12 @@
         }
 
         html {
-            background-color: #F8F5F0;
             height: 100%;
             width: 100%;
         }
 
         body {
-            background-color: #F8F5F0;
+            background: transparent;
             color: #2C2C2C;
             font-family: 'Montserrat', sans-serif;
             overflow: hidden;
@@ -46,35 +45,35 @@
         .ambient-background {
             position: fixed;
             inset: 0;
-            z-index: -1;
+            z-index: -10;
             overflow: hidden;
-            background: linear-gradient(135deg, #FAF7F2 0%, #F3EDE3 50%, #FAF5EE 100%);
+            background: linear-gradient(135deg, #FBF8F3 0%, #F2ECE1 50%, #F9F3EC 100%);
         }
 
         .ambient-wave {
             position: absolute;
-            width: 200vw;
-            height: 200vh;
-            top: -50vh;
-            left: -50vw;
-            background: radial-gradient(circle, rgba(255, 253, 249, 0.9) 0%, rgba(235, 226, 214, 0.4) 45%, transparent 70%);
-            animation: waveFloat 22s ease-in-out infinite alternate;
-            opacity: 0.8;
+            width: 220vw;
+            height: 220vh;
+            top: -60vh;
+            left: -60vw;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(226, 214, 198, 0.5) 45%, transparent 72%);
+            animation: waveFloat 20s ease-in-out infinite alternate;
+            opacity: 0.9;
             will-change: transform;
         }
 
         .ambient-wave:nth-child(2) {
-            animation-duration: 30s;
+            animation-duration: 28s;
             animation-direction: alternate-reverse;
-            top: -30vh;
-            left: -30vw;
-            background: radial-gradient(circle, rgba(252, 246, 238, 0.7) 0%, rgba(240, 231, 219, 0.5) 55%, transparent 80%);
+            top: -40vh;
+            left: -40vw;
+            background: radial-gradient(circle, rgba(255, 250, 242, 0.8) 0%, rgba(238, 227, 212, 0.6) 55%, transparent 80%);
         }
 
         @keyframes waveFloat {
             0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(6%, 7%) scale(1.06); }
-            100% { transform: translate(-5%, -6%) scale(0.96); }
+            50% { transform: translate(7%, 8%) scale(1.08); }
+            100% { transform: translate(-6%, -7%) scale(0.95); }
         }
 
         /* --- 1. SCHERMATA CHIARA E LOGO --- */
@@ -282,7 +281,7 @@
         #grid-overlay {
             position: fixed;
             inset: 0;
-            background-color: rgba(248, 245, 240, 0.96);
+            background-color: rgba(248, 245, 240, 0.95);
             backdrop-filter: blur(12px);
             z-index: 50000;
             display: flex;
@@ -303,7 +302,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            /* Padding superiore aumentato per posizionare il titolo più in basso */
             padding: 46px 18px 14px;
             background-color: transparent;
             position: relative;
@@ -372,7 +370,7 @@
             width: 100%;
         }
 
-        /* Animazione a cascata MOLTO più lenta, morbida, soffice e graduale (senza scatti) */
+        /* Animazione a cascata morbida, soffice e graduale */
         @keyframes titleCascadeSoft {
             0% { opacity: 0; filter: blur(6px); transform: translate3d(-50%, 22px, 0); }
             100% { opacity: 1; filter: blur(0px); transform: translate3d(-50%, 0, 0); }
@@ -383,7 +381,6 @@
             100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0); }
         }
 
-        /* Tempistiche ampie e distanziate per una cascata setosa e rilassata */
         #grid-overlay.animate-cascade .menu-title {
             animation: titleCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
         }
@@ -775,7 +772,7 @@
 
         swiper.autoplay.stop();
 
-        // Accelerazione iniziale leggermente più rapida ma sempre fluida (12.5s)
+        // Accelerazione iniziale calibrata e più rapida
         setTimeout(() => {
             swiper.slideToLoop(1, 12500);
         }, 8600);
@@ -854,7 +851,7 @@
                 fragment.appendChild(item);
             });
 
-            iosGrid.appendChild(fragment);
+    iosGrid.appendChild(fragment);
             iosGrid.classList.add("active");
         }
 
