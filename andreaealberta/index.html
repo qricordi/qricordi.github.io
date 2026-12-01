@@ -42,7 +42,7 @@
             position: relative;
         }
 
-        /* --- 1. SCHERMATA CHIARA E LOGO CON ANIMAZIONE CINEMATICA --- */
+        /* --- 1. SCHERMATA CHIARA E LOGO CON ANIMAZIONE --- */
         #splash-screen {
             position: fixed;
             inset: 0;
@@ -54,7 +54,7 @@
             align-items: center;
             z-index: 99999;
             will-change: opacity;
-            animation: splashFadeOut 1.8s cubic-bezier(0.25, 1, 0.5, 1) 5.0s forwards;
+            animation: splashFadeOut 1.8s cubic-bezier(0.4, 0, 0.2, 1) 5.2s forwards;
         }
 
         #splash-screen img {
@@ -63,19 +63,47 @@
             object-fit: contain;
             opacity: 0;
             will-change: opacity, transform, filter;
-            animation: logoCinematic 5.5s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s forwards;
+            animation: logoLinearZoom 6.2s linear 0.4s forwards;
         }
 
-        @keyframes logoCinematic {
-            0% { opacity: 0; filter: blur(12px); transform: scale(0.96); }
-            20% { opacity: 1; filter: blur(0px); transform: scale(0.99); }
-            80% { opacity: 1; filter: blur(0px); transform: scale(1.04); }
-            100% { opacity: 0; filter: blur(12px); transform: scale(1.07); }
+        @keyframes logoLinearZoom {
+            0% {
+                opacity: 0;
+                filter: blur(22px);
+                transform: scale(0.92);
+            }
+            25% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(0.97);
+            }
+            75% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1.05);
+            }
+            90% {
+                opacity: 0.35;
+                filter: blur(12px);
+                transform: scale(1.085);
+            }
+            100% {
+                opacity: 0;
+                filter: blur(24px);
+                transform: scale(1.10);
+            }
         }
 
         @keyframes splashFadeOut {
-            0% { opacity: 1; visibility: visible; }
-            100% { opacity: 0; visibility: hidden; pointer-events: none; }
+            0% {
+                opacity: 1;
+                visibility: visible;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
         }
 
         /* --- 2. INTESTAZIONE HOME --- */
@@ -150,7 +178,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 0 12px; /* Spaziatura laterale extra per evitare che foto orizzontali vicine si tocchino */
+            padding: 0 12px;
         }
 
         .photo-card {
@@ -181,7 +209,7 @@
             display: block;
         }
 
-        /* --- 4. SEZIONE INFERIORE HOME (Pulsante ingrandito e QRicordi spostato in alto) --- */
+        /* --- 4. SEZIONE INFERIORE HOME --- */
         .bottom-area {
             display: flex;
             flex-direction: column;
@@ -197,11 +225,11 @@
             border: 1px solid #E2DBD0;
             color: #5C554C;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.86rem; /* Leggermente più grande */
+            font-size: 0.86rem;
             font-weight: 500;
             letter-spacing: 1.6px;
             text-transform: uppercase;
-            padding: 13px 26px; /* Leggermente più ampio */
+            padding: 13px 26px;
             border-radius: 28px;
             display: inline-flex;
             align-items: center;
@@ -220,11 +248,11 @@
 
         footer {
             text-align: center;
-            font-size: 0.92rem; /* Leggermente più grande */
+            font-size: 0.92rem;
             font-weight: 500;
             color: #7A7268;
             letter-spacing: 2.5px;
-            margin-top: 2px; /* Spostato più in alto rispetto a prima */
+            margin-top: 2px;
             opacity: 0;
             visibility: hidden;
             will-change: opacity, transform;
@@ -241,7 +269,7 @@
             100% { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); pointer-events: auto; }
         }
 
-        /* --- 5. OVERLAY MENU MOMENTI (CON ONDE DINAMICHE) --- */
+        /* --- 5. OVERLAY MENU MOMENTI --- */
         #grid-overlay {
             position: fixed;
             inset: 0;
@@ -262,7 +290,6 @@
             visibility: visible;
         }
 
-        /* Onde vettoriali animate */
         .menu-waves-bg {
             position: absolute;
             inset: 0;
@@ -446,7 +473,6 @@
             white-space: nowrap;
         }
 
-        /* LINEA SOPRA IL PULSANTE HOME RIMOSSA COMPLETAMENTE */
         .menu-bottom-bar {
             width: 100%;
             max-width: 450px;
@@ -480,7 +506,6 @@
             background-color: #EFE8DE;
         }
 
-        /* Griglia Foto interna alla categoria */
         .ios-grid {
             flex: 1;
             overflow-y: auto;
@@ -652,14 +677,11 @@
             <span class="menu-title" id="menu-header-title">I nostri momenti</span>
         </div>
         <div class="menu-content-wrapper" id="menu-content-wrapper">
-            <!-- Lista dei capitoli della giornata -->
             <div class="categories-list" id="categories-list"></div>
-            <!-- Tasto Home in basso senza linea -->
             <div class="menu-bottom-bar" id="menu-bottom-bar">
                 <button class="home-action-btn" id="overlay-action-btn" onclick="closeMomentsOverlay()">TORNA ALLA HOME</button>
             </div>
         </div>
-        <!-- Griglia foto filtrata per categoria -->
         <div class="ios-grid" id="ios-grid"></div>
     </div>
 
