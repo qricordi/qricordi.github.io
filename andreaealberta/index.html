@@ -132,12 +132,11 @@
             position: relative;
         }
 
-        /* Transizione iniziale con ease-in per partire da fermo e accelerare gradualmente */
+        /* Curva ease-in accentuata per far partire la prima foto da fermo e accelerare dolcemente */
         .mySwiper .swiper-wrapper.starting-ease {
-            transition-timing-function: cubic-bezier(0.4, 0, 1, 1) !important;
+            transition-timing-function: cubic-bezier(0.6, 0.04, 0.98, 0.33) !important;
         }
 
-        /* Transizione a velocità costante e lineare per il resto dello slideshow */
         .mySwiper .swiper-wrapper.steady-linear {
             transition-timing-function: linear !important;
         }
@@ -268,7 +267,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 22px 18px 12px;
+            /* Spostato leggermente più in basso aumentando il padding superiore */
+            padding: 32px 18px 12px;
             background-color: rgba(251, 249, 245, 0.95);
             position: relative;
         }
@@ -283,6 +283,7 @@
             left: 50%;
             transform: translateX(-50%);
             white-space: nowrap;
+            opacity: 0; /* Parte nascosto per la cascata */
         }
 
         .header-back-btn {
@@ -309,7 +310,8 @@
             flex-direction: column;
             justify-content: space-between;
             overflow-y: auto;
-            padding: 10px 20px 24px;
+            /* Ottimizzato per avvicinare leggermente in alto il tasto home inferiore */
+            padding: 4px 20px 36px;
         }
 
         .categories-list {
@@ -323,11 +325,20 @@
             width: 100%;
         }
 
-        /* Animazione a cascata fluida (identica alla home, senza rimbalzo) */
-        @keyframes menuCascadeFadeIn {
-            0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+        /* Animazione a cascata lenta, morbida e graduale */
+        @keyframes menuCascadeSlowFade {
+            0% { opacity: 0; transform: translate3d(0, 14px, 0); }
             100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
+
+        /* Sequenza temporale della cascata che include anche il titolo I MOMENTI */
+        .animate-cascade .menu-title { animation: menuCascadeSlowFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+        .animate-cascade .category-card:nth-child(1) { animation: menuCascadeSlowFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
+        .animate-cascade .category-card:nth-child(2) { animation: menuCascadeSlowFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+        .animate-cascade .category-card:nth-child(3) { animation: menuCascadeSlowFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
+        .animate-cascade .category-card:nth-child(4) { animation: menuCascadeSlowFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards; }
+        .animate-cascade .category-card:nth-child(5) { animation: menuCascadeSlowFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
+        .animate-cascade .menu-bottom-bar { animation: menuCascadeSlowFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards; }
 
         .category-card {
             background-color: #ffffff;
@@ -342,13 +353,6 @@
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
             opacity: 0;
         }
-
-        /* Ritardi progressivi per la cascata sequenziale pulita senza bounce */
-        .animate-cascade .category-card:nth-child(1) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
-        .animate-cascade .category-card:nth-child(2) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
-        .animate-cascade .category-card:nth-child(3) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
-        .animate-cascade .category-card:nth-child(4) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
-        .animate-cascade .category-card:nth-child(5) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards; }
 
         .category-card.film-card {
             margin-top: 20px;
@@ -373,15 +377,11 @@
             width: 100%;
             max-width: 450px;
             margin: 0 auto;
-            padding-top: 16px;
+            padding-top: 12px;
             border-top: 1px solid #EAE4DA;
             display: flex;
             justify-content: center;
             opacity: 0;
-        }
-
-        .animate-cascade .menu-bottom-bar {
-            animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
         }
 
         .home-action-btn {
@@ -672,7 +672,7 @@
 
         /* 
            Configurazione Swiper Principale:
-           - Parte da ferma con easing iniziale, poi passa a velocità costante lineare.
+           - Partenza da fermo con easing graduale, transizione a velocità costante e lineare successivamente.
         */
         const swiper = new Swiper(".mySwiper", {
             initialSlide: 0,
@@ -681,7 +681,7 @@
             centeredSlides: false,
             allowTouchMove: false,
             loop: true,
-            speed: 15000,
+            speed: 16000,
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
@@ -691,7 +691,6 @@
                     this.slideToLoop(0, 0);
                 },
                 transitionEnd: function () {
-                    // Dopo la prima transizione di avvio, passa a velocità costante lineare
                     const wrapper = document.getElementById("main-swiper-wrapper");
                     if (wrapper && wrapper.classList.contains("starting-ease")) {
                         wrapper.classList.remove("starting-ease");
@@ -706,7 +705,7 @@
 
         swiper.autoplay.stop();
 
-        // Sincronizzato esattamente al termine della scritta QRicordi (8.4s)
+        // Sincronizzato al termine della scritta QRicordi (8.4s)
         setTimeout(() => {
             swiper.slideToLoop(0, 0);
             swiper.autoplay.start();
@@ -796,7 +795,6 @@
         function openFullscreen(moment, indexWithinAlbum) {
             currentAlbumPhotos = moment.photos;
             
-            // Popola il swiper fullscreen solo con le foto di questo album
             fsWrapper.innerHTML = "";
             moment.photos.forEach((src, idx) => {
                 const fsSlide = document.createElement("div");
