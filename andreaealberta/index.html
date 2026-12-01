@@ -132,9 +132,14 @@
             position: relative;
         }
 
-        /* Curva di transizione per un avvio morbidissimo e graduale da fermo */
-        .mySwiper .swiper-wrapper {
-            transition-timing-function: cubic-bezier(0.1, 0.7, 0.1, 1) !important;
+        /* Transizione iniziale con ease-in per partire da fermo e accelerare gradualmente */
+        .mySwiper .swiper-wrapper.starting-ease {
+            transition-timing-function: cubic-bezier(0.4, 0, 1, 1) !important;
+        }
+
+        /* Transizione a velocità costante e lineare per il resto dello slideshow */
+        .mySwiper .swiper-wrapper.steady-linear {
+            transition-timing-function: linear !important;
         }
 
         .swiper-slide {
@@ -318,12 +323,10 @@
             width: 100%;
         }
 
-        /* Animazione a rimbalzo (bounce) fluida, lenta e perfettamente sequenziale */
-        @keyframes smoothBounceCascade {
-            0% { opacity: 0; transform: translateY(-35px) scale(0.95); }
-            70% { opacity: 1; transform: translateY(8px) scale(1.01); }
-            88% { transform: translateY(-3px) scale(0.998); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+        /* Animazione a cascata fluida (identica alla home, senza rimbalzo) */
+        @keyframes menuCascadeFadeIn {
+            0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
         .category-card {
@@ -340,12 +343,12 @@
             opacity: 0;
         }
 
-        /* Ritardi progressivi per ciascun pulsante affinché scendano uno dopo l'altro */
-        .animate-bounce .category-card:nth-child(1) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s forwards; }
-        .animate-bounce .category-card:nth-child(2) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s forwards; }
-        .animate-bounce .category-card:nth-child(3) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.30s forwards; }
-        .animate-bounce .category-card:nth-child(4) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.42s forwards; }
-        .animate-bounce .category-card:nth-child(5) { animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.54s forwards; }
+        /* Ritardi progressivi per la cascata sequenziale pulita senza bounce */
+        .animate-cascade .category-card:nth-child(1) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+        .animate-cascade .category-card:nth-child(2) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
+        .animate-cascade .category-card:nth-child(3) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+        .animate-cascade .category-card:nth-child(4) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
+        .animate-cascade .category-card:nth-child(5) { animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards; }
 
         .category-card.film-card {
             margin-top: 20px;
@@ -377,8 +380,8 @@
             opacity: 0;
         }
 
-        .animate-bounce .menu-bottom-bar {
-            animation: smoothBounceCascade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.66s forwards;
+        .animate-cascade .menu-bottom-bar {
+            animation: menuCascadeFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
         }
 
         .home-action-btn {
@@ -530,7 +533,7 @@
     <!-- Galleria Fotografica Principale -->
     <div class="gallery-container">
         <div class="swiper mySwiper">
-            <div class="swiper-wrapper" id="main-swiper-wrapper"></div>
+            <div class="swiper-wrapper starting-ease" id="main-swiper-wrapper"></div>
         </div>
     </div>
 
@@ -582,7 +585,7 @@
                 </svg>
             </button>
             <div class="fullscreen-top-right">
-                <span class="fullscreen-counter" id="fs-counter">1 / 7</span>
+                <span class="fullscreen-counter" id="fs-counter">1 / 1</span>
                 <button class="share-btn" onclick="shareCurrentPhoto()" aria-label="Condividi foto">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
@@ -638,6 +641,7 @@
 
         let currentViewMode = "categories";
         let activeCategoryMoment = null;
+        let currentAlbumPhotos = [];
 
         function buildApp() {
             photos.forEach((src, index) => {
@@ -651,13 +655,6 @@
                     </div>
                 `;
                 mainWrapper.appendChild(mainSlide);
-
-                const fsSlide = document.createElement("div");
-                fsSlide.className = "swiper-slide";
-                fsSlide.innerHTML = `
-                    <img src="${src}" alt="Foto ${index + 1}" loading="lazy" decoding="async">
-                `;
-                fsWrapper.appendChild(fsSlide);
             });
 
             momentsData.forEach((moment) => {
@@ -675,9 +672,7 @@
 
         /* 
            Configurazione Swiper Principale:
-           - speed impostato a 14000 per un movimento lentissimo e cinematografico
-           - delay: 0 per un flusso continuo
-           - Partenza perfettamente sincronizzata alla fine della scritta QRicordi (8.4s)
+           - Parte da ferma con easing iniziale, poi passa a velocità costante lineare.
         */
         const swiper = new Swiper(".mySwiper", {
             initialSlide: 0,
@@ -686,7 +681,7 @@
             centeredSlides: false,
             allowTouchMove: false,
             loop: true,
-            speed: 14000,
+            speed: 15000,
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
@@ -694,6 +689,14 @@
             on: {
                 init: function () {
                     this.slideToLoop(0, 0);
+                },
+                transitionEnd: function () {
+                    // Dopo la prima transizione di avvio, passa a velocità costante lineare
+                    const wrapper = document.getElementById("main-swiper-wrapper");
+                    if (wrapper && wrapper.classList.contains("starting-ease")) {
+                        wrapper.classList.remove("starting-ease");
+                        wrapper.classList.add("steady-linear");
+                    }
                 },
                 slideChange: function () {
                     preloadPhoto(this.realIndex + 1);
@@ -703,6 +706,7 @@
 
         swiper.autoplay.stop();
 
+        // Sincronizzato esattamente al termine della scritta QRicordi (8.4s)
         setTimeout(() => {
             swiper.slideToLoop(0, 0);
             swiper.autoplay.start();
@@ -717,13 +721,16 @@
             on: {
                 slideChange: function () {
                     updateCounter(this.activeIndex);
-                    preloadPhoto(this.activeIndex + 1);
+                    if (currentAlbumPhotos.length > 0) {
+                        preloadPhotoUrl(currentAlbumPhotos[(this.activeIndex + 1) % currentAlbumPhotos.length]);
+                    }
                 }
             }
         });
 
         function updateCounter(index) {
-            document.getElementById('fs-counter').textContent = (index + 1) + ' / ' + photos.length;
+            const total = currentAlbumPhotos.length > 0 ? currentAlbumPhotos.length : photos.length;
+            document.getElementById('fs-counter').textContent = (index + 1) + ' / ' + total;
         }
 
         function preloadPhoto(index) {
@@ -733,10 +740,16 @@
             img.src = photos[targetIndex];
         }
 
+        function preloadPhotoUrl(url) {
+            const img = new Image();
+            img.decoding = "async";
+            img.src = url;
+        }
+
         function triggerMenuAnimation() {
-            menuContentWrapper.classList.remove("animate-bounce");
-            void menuContentWrapper.offsetWidth; // Trigger reflow per riavviare l'animazione ad ogni apertura
-            menuContentWrapper.classList.add("animate-bounce");
+            menuContentWrapper.classList.remove("animate-cascade");
+            void menuContentWrapper.offsetWidth; // Trigger reflow
+            menuContentWrapper.classList.add("animate-cascade");
         }
 
         function openMomentsMenu() {
@@ -756,6 +769,7 @@
         function openCategoryGrid(moment) {
             currentViewMode = "grid";
             activeCategoryMoment = moment;
+            currentAlbumPhotos = moment.photos;
             menuHeaderTitle.textContent = moment.title;
             headerBackBtn.style.display = "flex";
             menuContentWrapper.style.display = "none";
@@ -763,11 +777,10 @@
             iosGrid.innerHTML = "";
             const fragment = document.createDocumentFragment();
 
-            moment.photos.forEach(src => {
-                const globalIndex = photos.indexOf(src);
+            moment.photos.forEach((src, idx) => {
                 const item = document.createElement("div");
                 item.className = "ios-grid-item";
-                item.onclick = () => openFullscreen(globalIndex);
+                item.onclick = () => openFullscreen(moment, idx);
                 item.innerHTML = `<img src="${src}" alt="Foto" loading="lazy" decoding="async">`;
                 fragment.appendChild(item);
             });
@@ -780,14 +793,23 @@
             document.getElementById('grid-overlay').classList.remove('active');
         }
 
-        function openFullscreen(index) {
-            preloadPhoto(index);
-            preloadPhoto(index + 1);
+        function openFullscreen(moment, indexWithinAlbum) {
+            currentAlbumPhotos = moment.photos;
+            
+            // Popola il swiper fullscreen solo con le foto di questo album
+            fsWrapper.innerHTML = "";
+            moment.photos.forEach((src, idx) => {
+                const fsSlide = document.createElement("div");
+                fsSlide.className = "swiper-slide";
+                fsSlide.innerHTML = `<img src="${src}" alt="Foto ${idx + 1}" loading="lazy" decoding="async">`;
+                fsWrapper.appendChild(fsSlide);
+            });
+
             const overlay = document.getElementById('fullscreen-overlay');
             overlay.classList.add('active');
             fsSwiper.update();
-            fsSwiper.slideTo(index, 0);
-            updateCounter(index);
+            fsSwiper.slideTo(indexWithinAlbum, 0);
+            updateCounter(indexWithinAlbum);
         }
 
         function closeFullscreen() {
@@ -809,7 +831,7 @@
 
         async function shareCurrentPhoto() {
             const index = fsSwiper.activeIndex || 0;
-            const fileName = photos[index];
+            const fileName = currentAlbumPhotos[index] || photos[0];
             const photoUrl = new URL(fileName, window.location.href).href;
             const shareTitle = "Andrea & Alberta - Foto " + (index + 1);
 
