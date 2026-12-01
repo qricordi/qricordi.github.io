@@ -22,13 +22,13 @@
         }
 
         html {
-            background-color: #FBF9F5;
+            background-color: #F8F5F0;
             height: 100%;
             width: 100%;
         }
 
         body {
-            background-color: #FBF9F5;
+            background-color: #F8F5F0;
             color: #2C2C2C;
             font-family: 'Montserrat', sans-serif;
             overflow: hidden;
@@ -39,6 +39,41 @@
             justify-content: space-between;
             padding-top: env(safe-area-inset-top);
             padding-bottom: env(safe-area-inset-bottom);
+            position: relative;
+        }
+
+        /* --- SFONDO ANIMATO CON ONDE / ALONI DI LUCE SOFFUSA --- */
+        .ambient-background {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FAF7F2 0%, #F4EFE6 50%, #FAF5EE 100%);
+        }
+
+        .ambient-wave {
+            position: absolute;
+            width: 200vw;
+            height: 200vh;
+            top: -50vh;
+            left: -50vw;
+            background: radial-gradient(circle, rgba(255, 253, 249, 0.8) 0%, rgba(238, 230, 218, 0.3) 50%, transparent 70%);
+            animation: waveFloat 18s ease-in-out infinite alternate;
+            opacity: 0.7;
+        }
+
+        .ambient-wave:nth-child(2) {
+            animation-duration: 24s;
+            animation-direction: alternate-reverse;
+            top: -30vh;
+            left: -30vw;
+            background: radial-gradient(circle, rgba(250, 244, 235, 0.6) 0%, rgba(242, 234, 222, 0.4) 60%, transparent 80%);
+        }
+
+        @keyframes waveFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 8%) scale(1.08); }
+            100% { transform: translate(-5%, -5%) scale(0.95); }
         }
 
         /* --- 1. SCHERMATA CHIARA E LOGO --- */
@@ -47,7 +82,7 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background-color: #FBF9F5;
+            background-color: #F8F5F0;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -137,12 +172,10 @@
             position: relative;
         }
 
-        /* Curva di accelerazione dolce da velocità 0 per la prima foto */
         .mySwiper .swiper-wrapper.ramp-up {
             transition-timing-function: cubic-bezier(0.45, 0, 1, 1) !important;
         }
 
-        /* Velocità di crociera costante e lineare dopo l'accelerazione iniziale */
         .mySwiper .swiper-wrapper.steady-cruise {
             transition-timing-function: linear !important;
         }
@@ -154,10 +187,12 @@
         }
 
         .photo-card {
-            background-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
             padding: 10px;
-            border-radius: 8px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(60, 50, 40, 0.08);
+            border: 1px solid rgba(230, 222, 210, 0.6);
             display: inline-flex;
             justify-content: center;
             align-items: center;
@@ -177,7 +212,7 @@
             height: auto;
             max-height: 55dvh;
             object-fit: contain;
-            border-radius: 4px;
+            border-radius: 6px;
             display: block;
         }
 
@@ -193,35 +228,37 @@
         }
 
         .grid-btn {
-            background-color: rgba(255, 255, 255, 0.95);
-            border: 1px solid #E2DBD0;
-            color: #5C554C;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(220, 212, 200, 0.8);
+            color: #4A433D;
             font-family: 'Montserrat', sans-serif;
             font-size: 0.82rem;
             font-weight: 500;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            padding: 11px 22px;
-            border-radius: 24px;
+            padding: 12px 24px;
+            border-radius: 26px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 14px rgba(60, 50, 40, 0.05);
             opacity: 0;
             visibility: hidden;
             will-change: opacity, transform;
             animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 7.7s forwards;
+            transition: all 0.25s ease;
         }
 
-        .grid-btn:active { transform: scale(0.96); background-color: #F2EDE4; }
-        .grid-btn svg { width: 15px; height: 15px; stroke: #5C554C; }
+        .grid-btn:active { transform: scale(0.96); background-color: #F0EAE1; }
+        .grid-btn svg { width: 15px; height: 15px; stroke: #4A433D; }
 
         footer {
             text-align: center;
             font-size: 0.88rem;
             font-weight: 500;
-            color: #7A7268;
+            color: #8C8378;
             letter-spacing: 2.5px;
             margin-top: 8px;
             opacity: 0;
@@ -244,7 +281,8 @@
         #grid-overlay {
             position: fixed;
             inset: 0;
-            background-color: #FBF9F5;
+            background-color: rgba(248, 245, 240, 0.96);
+            backdrop-filter: blur(12px);
             z-index: 50000;
             display: flex;
             flex-direction: column;
@@ -265,26 +303,31 @@
             justify-content: space-between;
             align-items: center;
             padding: 36px 18px 14px;
-            background-color: rgba(251, 249, 245, 0.95);
+            background-color: transparent;
             position: relative;
-            min-height: 76px;
+            min-height: 85px;
         }
 
+        /* TITOLO "I MOMENTI" CON IL FONT DEGLI SPOSI (Alex Brush) E PIÙ GRANDE */
         .grid-header .menu-title {
-            font-size: 1.15rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.6rem, 9vw, 3.6rem);
             color: #3A3532;
-            font-weight: 500;
+            font-weight: normal;
             position: absolute;
             left: 50%;
             transform: translate3d(-50%, 14px, 0);
             white-space: nowrap;
             opacity: 0;
+            letter-spacing: 1px;
+            line-height: 1;
         }
 
-        /* Titolo visibile subito quando si entra dentro un singolo album */
         #grid-overlay.album-mode .grid-header .menu-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
             opacity: 1;
             transform: translate3d(-50%, 0, 0);
             animation: none;
@@ -294,18 +337,18 @@
             background: none;
             border: none;
             cursor: pointer;
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             display: none;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            background-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.9);
             border: 1px solid #E2DCD2;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            box-shadow: 0 2px 8px rgba(60,50,40,0.04);
             z-index: 2;
         }
-        .header-back-btn svg { width: 16px; height: 16px; stroke: #4A443D; }
+        .header-back-btn svg { width: 16px; height: 16px; stroke: #4A433D; }
 
         .menu-content-wrapper {
             flex: 1;
@@ -313,7 +356,7 @@
             flex-direction: column;
             justify-content: space-between;
             overflow-y: auto;
-            padding: 0 20px 44px;
+            padding: 0 20px 36px;
         }
 
         .categories-list {
@@ -327,7 +370,6 @@
             width: 100%;
         }
 
-        /* Animazione a cascata lenta e morbida (con centramento preservato per il titolo) */
         @keyframes titleCascadeSmooth {
             0% { opacity: 0; transform: translate3d(-50%, 14px, 0); }
             100% { opacity: 1; transform: translate3d(-50%, 0, 0); }
@@ -338,7 +380,6 @@
             100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
-        /* Cascata lenta (1.3s di durata, 0.22s tra un elemento e l'altro) */
         #grid-overlay.animate-cascade .menu-title {
             animation: titleCascadeSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.10s forwards;
         }
@@ -362,34 +403,36 @@
         }
 
         .category-card {
-            background-color: #ffffff;
-            border: 1px solid #EAE4DA;
-            border-radius: 26px;
-            padding: 17px 32px;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(230, 222, 212, 0.8);
+            border-radius: 28px;
+            padding: 18px 32px;
             width: 300px;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 6px 20px rgba(60, 50, 40, 0.04);
             opacity: 0;
             will-change: opacity, transform;
+            transition: all 0.25s ease;
         }
 
         .category-card.film-card {
-            margin-top: 18px;
+            margin-top: 15px;
         }
 
         .category-card:active {
             transform: scale(0.98);
-            background-color: #F7F4EE;
+            background-color: #F2ECE4;
         }
 
         .category-card h3 {
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             font-weight: 500;
             color: #3A3532;
-            letter-spacing: 1.8px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             text-align: center;
             white-space: nowrap;
@@ -398,9 +441,9 @@
         .menu-bottom-bar {
             width: 100%;
             max-width: 450px;
-            margin: 0 auto 12px;
+            margin: 0 auto 8px;
             padding-top: 16px;
-            border-top: 1px solid #EAE4DA;
+            border-top: 1px solid rgba(225, 218, 208, 0.8);
             display: flex;
             justify-content: center;
             opacity: 0;
@@ -408,8 +451,8 @@
         }
 
         .home-action-btn {
-            background-color: #ffffff;
-            border: 1px solid #E2DCD2;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(220, 212, 200, 0.9);
             color: #3A3532;
             font-family: 'Montserrat', sans-serif;
             font-size: 0.78rem;
@@ -419,13 +462,13 @@
             padding: 11px 26px;
             border-radius: 24px;
             cursor: pointer;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.03);
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            box-shadow: 0 3px 10px rgba(60,50,40,0.03);
+            transition: all 0.2s ease;
         }
 
         .home-action-btn:active {
             transform: scale(0.96);
-            background-color: #F2EDE4;
+            background-color: #EFE8DE;
         }
 
         /* Griglia Foto interna alla categoria */
@@ -446,7 +489,7 @@
         .ios-grid-item {
             aspect-ratio: 1 / 1;
             overflow: hidden;
-            border-radius: 4px;
+            border-radius: 6px;
             background-color: #EFECE6;
             cursor: pointer;
             position: relative;
@@ -466,7 +509,7 @@
         #fullscreen-overlay {
             position: fixed;
             inset: 0;
-            background-color: #FBF9F5;
+            background-color: #F8F5F0;
             z-index: 60000;
             display: flex;
             flex-direction: column;
@@ -498,8 +541,8 @@
         .back-icon-btn, .share-btn {
             background-color: rgba(255, 255, 255, 0.95);
             border: 1px solid rgba(215, 208, 196, 0.85);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-            color: #4A443D;
+            box-shadow: 0 3px 10px rgba(60, 50, 40, 0.05);
+            color: #4A433D;
             border-radius: 20px;
             display: flex;
             justify-content: center;
@@ -508,12 +551,12 @@
         }
 
         .back-icon-btn { width: 38px; height: 38px; border-radius: 50%; }
-        .back-icon-btn svg { width: 18px; height: 18px; stroke: #4A443D; }
+        .back-icon-btn svg { width: 18px; height: 18px; stroke: #4A433D; }
 
         .share-btn { height: 36px; padding: 0 14px; font-size: 0.72rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; gap: 6px; }
-        .share-btn svg { width: 14px; height: 14px; stroke: #4A443D; }
+        .share-btn svg { width: 14px; height: 14px; stroke: #4A433D; }
 
-        .fullscreen-counter { color: #6E685F; font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; }
+        .fullscreen-counter { color: #7A7268; font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; }
 
         .share-toast {
             position: fixed;
@@ -521,7 +564,7 @@
             left: 50%;
             transform: translateX(-50%) translateY(10px);
             background-color: rgba(58, 53, 50, 0.92);
-            color: #FBF9F5;
+            color: #F8F5F0;
             font-size: 0.78rem;
             letter-spacing: 1px;
             padding: 8px 16px;
@@ -540,6 +583,12 @@
     </style>
 </head>
 <body>
+
+    <!-- Sfondo Animato con onde di luce soffusa -->
+    <div class="ambient-background">
+        <div class="ambient-wave"></div>
+        <div class="ambient-wave"></div>
+    </div>
 
     <!-- Schermata Iniziale Chiara con Logo -->
     <div id="splash-screen">
@@ -583,7 +632,7 @@
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
             </button>
-            <span class="menu-title" id="menu-header-title">I MOMENTI</span>
+            <span class="menu-title" id="menu-header-title">I Momenti</span>
         </div>
         <div class="menu-content-wrapper" id="menu-content-wrapper">
             <!-- Lista dei capitoli della giornata -->
@@ -601,7 +650,7 @@
     <div id="fullscreen-overlay">
         <div class="fullscreen-top-bar">
             <button class="back-icon-btn" onclick="closeFullscreen()" aria-label="Chiudi">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#4A443D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4A433D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
@@ -690,13 +739,6 @@
 
         buildApp();
 
-        /* 
-           Swiper Principale:
-           1. Parte completamente fermo.
-           2. Al termine della comparsa di QRicordi (8.6s), esegue una prima transizione lenta (16s) con curva ease-in (ramp-up),
-              partendo da velocità 0 e accelerando dolcemente fino alla velocità di crociera.
-           3. Completato il primo passaggio, attiva l'autoplay continuo lineare senza alcuna pausa.
-        */
         const swiper = new Swiper(".mySwiper", {
             initialSlide: 0,
             slidesPerView: 1,
@@ -729,7 +771,6 @@
 
         swiper.autoplay.stop();
 
-        // Avvio dolce da fermo sincronizzato con la fine di QRicordi (8.6s)
         setTimeout(() => {
             swiper.slideToLoop(1, 17500);
         }, 8600);
@@ -771,13 +812,13 @@
         function triggerMenuAnimation() {
             gridOverlay.classList.remove("album-mode");
             gridOverlay.classList.remove("animate-cascade");
-            void gridOverlay.offsetWidth; // Forza il ricalcolo per riavviare l'animazione a cascata
+            void gridOverlay.offsetWidth;
             gridOverlay.classList.add("animate-cascade");
         }
 
         function openMomentsMenu() {
             activeCategoryMoment = null;
-            menuHeaderTitle.textContent = "I MOMENTI";
+            menuHeaderTitle.textContent = "I Momenti";
             headerBackBtn.style.display = "none";
             menuContentWrapper.style.display = "flex";
             categoriesList.style.display = "flex";
