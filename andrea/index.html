@@ -125,7 +125,7 @@
         /* --- 2. INTESTAZIONE HOME --- */
         header {
             text-align: center;
-            padding: 30px 12px 4px;
+            padding: 26px 12px 4px;
             flex-shrink: 0;
             position: relative;
             z-index: 2;
@@ -134,19 +134,15 @@
             align-items: center;
         }
 
-        header h1,
-        .hero-name {
+        header h1 {
             font-family: 'Alex Brush', cursive;
-            font-size: clamp(2.6rem, 10.5vw, 4.4rem);
+            font-size: clamp(2.5rem, 10vw, 4.2rem);
             white-space: nowrap;
             color: #3A3532;
             font-weight: normal;
             line-height: 1.1;
             padding: 0 8px;
             text-align: center;
-        }
-
-        header h1 {
             opacity: 0;
             filter: blur(6px);
             transform: translate3d(0, 12px, 0);
@@ -160,7 +156,14 @@
         }
 
         .hero-name {
-            color: #262220;
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(3.1rem, 13vw, 5.4rem);
+            white-space: nowrap;
+            color: #24201E;
+            font-weight: normal;
+            line-height: 1.05;
+            padding: 0 8px;
+            text-align: center;
             margin-top: 2px;
             opacity: 0;
             filter: blur(6px);
@@ -170,10 +173,11 @@
         }
 
         header p.hero-year {
-            font-size: 0.86rem;
+            font-size: 0.98rem;
+            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 3.5px;
-            color: #8C857B;
+            letter-spacing: 4.5px;
+            color: #7A7268;
             text-align: center;
             margin-top: 12px;
             opacity: 0;
@@ -199,7 +203,7 @@
         .swiper.mySwiper {
             width: 100%;
             height: 100%;
-            max-height: 58dvh;
+            max-height: 56dvh;
             padding: 0 24px;
             position: relative;
             z-index: 2;
@@ -242,7 +246,7 @@
             width: auto;
             max-width: 100%;
             height: auto;
-            max-height: 53dvh;
+            max-height: 51dvh;
             object-fit: contain;
             border-radius: 4px;
             display: block;
@@ -376,10 +380,10 @@
         .ios-grid {
             flex: 1;
             overflow-y: auto;
-            padding: 12px;
+            padding: 12px 14px 24px;
             display: none;
             grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            gap: 9px;
             align-content: start;
             position: relative;
             z-index: 2;
@@ -393,7 +397,9 @@
             aspect-ratio: 1 / 1;
             overflow: hidden;
             border-radius: 6px;
-            background-color: #EFECE6;
+            background-color: #ffffff;
+            padding: 4px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
             cursor: pointer;
             position: relative;
         }
@@ -402,6 +408,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius: 3px;
             display: block;
             transition: transform 0.25s ease;
         }
@@ -567,7 +574,14 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        const photos = Array.from({ length: 17 }, (_, i) => `foto${i + 1}.jpg`);
+        const rawPhotos = Array.from({ length: 17 }, (_, i) => `foto${i + 1}.jpg`);
+
+        // Ordinamento numerico rigoroso: foto1.jpg, foto2.jpg ... foto17.jpg
+        const photos = [...rawPhotos].sort((a, b) => {
+            const numA = parseInt((a.match(/\d+/) || ["0"])[0], 10);
+            const numB = parseInt((b.match(/\d+/) || ["0"])[0], 10);
+            return numA - numB;
+        });
 
         const mainWrapper = document.getElementById("main-swiper-wrapper");
         const fsWrapper = document.getElementById("fs-swiper-wrapper");
@@ -594,7 +608,7 @@
                 const item = document.createElement("div");
                 item.className = "ios-grid-item";
                 item.onclick = () => openFullscreen(idx);
-                item.innerHTML = `<img src="${src}" alt="Foto ${idx + 1}" loading="lazy" decoding="async">`;
+                item.innerHTML = `<img src="${src}" alt="Foto ${idx + 1}" loading="eager" decoding="async">`;
                 fragment.appendChild(item);
             });
             iosGrid.appendChild(fragment);
