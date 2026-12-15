@@ -7,7 +7,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="theme-color" content="#FBF9F5" id="theme-meta">
-    <title>Andrea - Natale 2026</title>
+    <title>Il mio primo Natale - Andrea (2026)</title>
     <!-- Google Fonts: Alex Brush e Montserrat -->
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <!-- Libreria Swiper per la galleria -->
@@ -106,18 +106,37 @@
             }
         }
 
+        /* --- NEVICATA A SCHERMO INTERO --- */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        #snow-canvas.active {
+            opacity: 1;
+        }
+
         /* --- 2. INTESTAZIONE HOME --- */
         header {
             text-align: center;
-            padding: 34px 6px 4px;
+            padding: 34px 12px 4px;
             flex-shrink: 0;
             position: relative;
             z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         header h1 {
             font-family: 'Alex Brush', cursive;
-            font-size: clamp(2.8rem, 11.5vw, 4.5rem);
+            font-size: clamp(2.6rem, 10.5vw, 4.4rem);
             white-space: nowrap;
             color: #3A3532;
             font-weight: normal;
@@ -135,19 +154,35 @@
             100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0); }
         }
 
-        header p {
-            font-size: 0.88rem;
+        .hero-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #5C554C;
+            text-align: center;
+            margin-top: 6px;
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+            will-change: opacity, transform;
+            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.2s forwards;
+        }
+
+        header p.hero-year {
+            font-size: 0.86rem;
             text-transform: uppercase;
             letter-spacing: 3.5px;
             color: #8C857B;
-            margin-top: 6px;
+            text-align: center;
+            margin-top: 4px;
             opacity: 0;
             transform: translate3d(0, 12px, 0);
             will-change: opacity, transform;
             animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.5s forwards;
         }
 
-        /* --- 3. GALLERIA FOTOGRAFICA PRINCIPALE + NEVE --- */
+        /* --- 3. GALLERIA FOTOGRAFICA PRINCIPALE --- */
         .gallery-container {
             flex: 1;
             display: flex;
@@ -159,21 +194,6 @@
             padding: 4px 0;
             min-height: 0;
             position: relative;
-        }
-
-        #snow-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 5;
-            opacity: 0;
-            transition: opacity 1.5s ease;
-        }
-
-        #snow-canvas.active {
-            opacity: 1;
         }
 
         .swiper.mySwiper {
@@ -290,7 +310,7 @@
             100% { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); pointer-events: auto; }
         }
 
-        /* --- 5. OVERLAY MENU MOMENTI --- */
+        /* --- 5. OVERLAY GALLERIA FOTOGRAFICA --- */
         #grid-overlay {
             position: fixed;
             inset: 0;
@@ -311,80 +331,29 @@
             visibility: visible;
         }
 
-        .menu-waves-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-            transition: opacity 0.4s ease;
-        }
-
-        #grid-overlay.album-mode .menu-waves-bg {
-            opacity: 0;
-        }
-
-        .wave-svg {
-            position: absolute;
-            left: 0;
-            width: 220%;
-            height: 48vh;
-            will-change: transform;
-        }
-
-        .wave-svg.wave-top {
-            top: -6vh;
-            animation: waveSlideRight 16s ease-in-out infinite alternate;
-        }
-
-        .wave-svg.wave-bottom {
-            bottom: -6vh;
-            animation: waveSlideLeft 18s ease-in-out infinite alternate;
-        }
-
-        @keyframes waveSlideRight {
-            0% { transform: translate3d(-30%, 0, 0) scale(1); }
-            100% { transform: translate3d(-5%, 4%, 0) scale(1.04); }
-        }
-
-        @keyframes waveSlideLeft {
-            0% { transform: translate3d(-5%, 0, 0) scale(1.04); }
-            100% { transform: translate3d(-30%, -4%, 0) scale(1); }
-        }
-
         .grid-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 46px 18px 14px;
+            padding: 36px 18px 14px;
             background-color: transparent;
             position: relative;
-            min-height: 95px;
+            min-height: 82px;
             z-index: 2;
         }
 
         .grid-header .menu-title {
-            font-family: 'Alex Brush', cursive;
-            font-size: clamp(2.8rem, 10vw, 3.8rem);
-            color: #3A3532;
-            font-weight: normal;
-            position: absolute;
-            left: 50%;
-            transform: translate3d(-50%, 18px, 0);
-            white-space: nowrap;
-            opacity: 0;
-            letter-spacing: 1px;
-            line-height: 1;
-        }
-
-        #grid-overlay.album-mode .grid-header .menu-title {
             font-family: 'Montserrat', sans-serif;
             font-size: 1.15rem;
             text-transform: uppercase;
             letter-spacing: 3px;
-            opacity: 1;
-            transform: translate3d(-50%, 0, 0);
-            animation: none;
+            color: #3A3532;
+            font-weight: 500;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            line-height: 1;
         }
 
         .header-back-btn {
@@ -393,7 +362,7 @@
             cursor: pointer;
             width: 38px;
             height: 38px;
-            display: none;
+            display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
@@ -403,129 +372,6 @@
             z-index: 2;
         }
         .header-back-btn svg { width: 16px; height: 16px; stroke: #4A433D; }
-
-        .menu-content-wrapper {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow-y: auto;
-            padding: 0 20px 36px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .categories-list {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            max-width: 450px;
-            margin: auto auto;
-            width: 100%;
-        }
-
-        @keyframes titleCascadeSoft {
-            0% { opacity: 0; filter: blur(6px); transform: translate3d(-50%, 22px, 0); }
-            100% { opacity: 1; filter: blur(0px); transform: translate3d(-50%, 0, 0); }
-        }
-
-        @keyframes itemCascadeSoft {
-            0% { opacity: 0; filter: blur(6px); transform: translate3d(0, 22px, 0); }
-            100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0); }
-        }
-
-        #grid-overlay.animate-cascade .menu-title {
-            animation: titleCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-        }
-        #grid-overlay.animate-cascade .category-card:nth-child(1) {
-            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-        }
-        #grid-overlay.animate-cascade .category-card:nth-child(2) {
-            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
-        }
-        #grid-overlay.animate-cascade .category-card:nth-child(3) {
-            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
-        }
-        #grid-overlay.animate-cascade .category-card:nth-child(4) {
-            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
-        }
-        #grid-overlay.animate-cascade .category-card:nth-child(5) {
-            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
-        }
-        #grid-overlay.animate-cascade .menu-bottom-bar {
-            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
-        }
-
-        .category-card {
-            background-color: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(230, 222, 212, 0.85);
-            border-radius: 28px;
-            padding: 18px 32px;
-            width: 300px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(60, 50, 40, 0.04);
-            opacity: 0;
-            will-change: opacity, transform, filter;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .category-card.film-card {
-            margin-top: 15px;
-        }
-
-        .category-card:active {
-            transform: scale(0.98);
-            background-color: #F2ECE4;
-        }
-
-        .category-card h3 {
-            font-size: 0.86rem;
-            font-weight: 500;
-            color: #3A3532;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-align: center;
-            white-space: nowrap;
-        }
-
-        .menu-bottom-bar {
-            width: 100%;
-            max-width: 450px;
-            margin: 0 auto 8px;
-            padding-top: 16px;
-            border-top: none;
-            display: flex;
-            justify-content: center;
-            opacity: 0;
-            will-change: opacity, transform, filter;
-        }
-
-        .home-action-btn {
-            background-color: rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(220, 212, 200, 0.9);
-            color: #3A3532;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding: 11px 26px;
-            border-radius: 24px;
-            cursor: pointer;
-            box-shadow: 0 3px 10px rgba(60,50,40,0.03);
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .home-action-btn:active {
-            transform: scale(0.96);
-            background-color: #EFE8DE;
-        }
 
         .ios-grid {
             flex: 1;
@@ -646,15 +492,18 @@
         <img src="logo.png" alt="Logo Studio Fotografico">
     </div>
 
+    <!-- Fiocchi di Neve a Schermo Intero -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
     <!-- Intestazione Home -->
     <header>
-        <h1>Andrea</h1>
-        <p>NATALE 2026</p>
+        <h1>Il mio primo Natale</h1>
+        <div class="hero-name">Andrea</div>
+        <p class="hero-year">2026</p>
     </header>
 
     <!-- Galleria Fotografica Principale -->
     <div class="gallery-container">
-        <canvas id="snow-canvas" aria-hidden="true"></canvas>
         <div class="swiper mySwiper">
             <div class="swiper-wrapper ramp-up" id="main-swiper-wrapper"></div>
         </div>
@@ -662,7 +511,7 @@
 
     <!-- Parte inferiore Home -->
     <div class="bottom-area">
-        <button class="grid-btn" onclick="openMomentsMenu()" aria-label="Esplora le foto">
+        <button class="grid-btn" onclick="openPhotoGallery()" aria-label="Esplora le foto">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7"></rect>
                 <rect x="14" y="3" width="7" height="7"></rect>
@@ -676,33 +525,15 @@
         </footer>
     </div>
 
-    <!-- Overlay Sezione Momenti & Griglia -->
+    <!-- Overlay Galleria Fotografica Diretta -->
     <div id="grid-overlay">
-        <!-- Onde vettoriali animate presenti SOLO nella schermata del menu -->
-        <div class="menu-waves-bg" aria-hidden="true">
-            <svg class="wave-svg wave-top" viewBox="0 0 1440 320" preserveAspectRatio="none">
-                <path fill="#EFE9DF" fill-opacity="0.75" d="M0,128L80,144C160,160,320,192,480,186.7C640,181,800,139,960,133.3C1120,128,1280,160,1360,176L1440,192L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path>
-                <path fill="#E6DEC8" fill-opacity="0.45" d="M0,64L96,85.3C192,107,384,149,576,144C768,139,960,85,1152,74.7C1344,64,1440,96,1440,96L1440,0L0,0Z"></path>
-            </svg>
-            <svg class="wave-svg wave-bottom" viewBox="0 0 1440 320" preserveAspectRatio="none">
-                <path fill="#EFE9DF" fill-opacity="0.8" d="M0,192L80,176C160,160,320,128,480,138.7C640,149,800,203,960,208C1120,213,1280,171,1360,149.3L1440,128L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
-                <path fill="#E6DEC8" fill-opacity="0.48" d="M0,256L96,234.7C192,213,384,171,576,176C768,181,960,235,1152,245.3C1344,256,1440,224,1440,224L1440,320L0,320Z"></path>
-            </svg>
-        </div>
-
         <div class="grid-header">
-            <button class="header-back-btn" id="header-back-btn" onclick="openMomentsMenu()" aria-label="Torna ai momenti">
+            <button class="header-back-btn" id="header-back-btn" onclick="closePhotoGallery()" aria-label="Torna alla home">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
             </button>
-            <span class="menu-title" id="menu-header-title">I nostri momenti</span>
-        </div>
-        <div class="menu-content-wrapper" id="menu-content-wrapper">
-            <div class="categories-list" id="categories-list"></div>
-            <div class="menu-bottom-bar" id="menu-bottom-bar">
-                <button class="home-action-btn" id="overlay-action-btn" onclick="closeMomentsOverlay()">TORNA ALLA HOME</button>
-            </div>
+            <span class="menu-title" id="menu-header-title">Galleria</span>
         </div>
         <div class="ios-grid" id="ios-grid"></div>
     </div>
@@ -764,16 +595,9 @@
 
         const mainWrapper = document.getElementById("main-swiper-wrapper");
         const fsWrapper = document.getElementById("fs-swiper-wrapper");
-        const categoriesList = document.getElementById("categories-list");
         const iosGrid = document.getElementById("ios-grid");
         const gridOverlay = document.getElementById("grid-overlay");
-        const menuHeaderTitle = document.getElementById("menu-header-title");
-        const menuBottomBar = document.getElementById("menu-bottom-bar");
-        const headerBackBtn = document.getElementById("header-back-btn");
-        const menuContentWrapper = document.getElementById("menu-content-wrapper");
 
-        let activeCategoryMoment = null;
-        let currentAlbumPhotos = [];
         let hasCompletedRampUp = false;
 
         function buildApp() {
@@ -789,22 +613,23 @@
                 mainWrapper.appendChild(mainSlide);
             });
 
-            momentsData.forEach((moment) => {
-                const card = document.createElement("div");
-                card.className = moment.isFilm ? "category-card film-card" : "category-card";
-                card.onclick = () => openCategoryGrid(moment);
-                card.innerHTML = `<h3>${moment.title}</h3>`;
-                categoriesList.appendChild(card);
+            const fragment = document.createDocumentFragment();
+            photos.forEach((src, idx) => {
+                const item = document.createElement("div");
+                item.className = "ios-grid-item";
+                item.onclick = () => openFullscreen(idx);
+                item.innerHTML = `<img src="${src}" alt="Foto ${idx + 1}" loading="lazy" decoding="async">`;
+                fragment.appendChild(item);
             });
+            iosGrid.appendChild(fragment);
         }
 
         buildApp();
 
-        /* --- NEVICATA NELLA SCHERMATA PRINCIPALE --- */
-        (function initGallerySnow() {
+        /* --- NEVICATA A SCHERMO INTERO (PIÙ LENTA) --- */
+        (function initFullScreenSnow() {
             const canvas = document.getElementById("snow-canvas");
-            const container = document.querySelector(".gallery-container");
-            if (!canvas || !container) return;
+            if (!canvas) return;
 
             const ctx = canvas.getContext("2d");
             const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -814,24 +639,23 @@
             let animationId = null;
 
             function resizeCanvas() {
-                const rect = container.getBoundingClientRect();
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = Math.max(1, rect.width);
-                height = Math.max(1, rect.height);
+                width = Math.max(1, window.innerWidth);
+                height = Math.max(1, window.innerHeight);
                 canvas.width = Math.floor(width * dpr);
                 canvas.height = Math.floor(height * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
 
             function createFlakes() {
-                const count = Math.min(48, Math.max(22, Math.floor(width / 18)));
+                const count = Math.min(65, Math.max(30, Math.floor((width * height) / 14000)));
                 flakes = Array.from({ length: count }, () => ({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 1.4 + Math.random() * 2.8,
-                    speedY: 0.45 + Math.random() * 0.85,
-                    swayAmp: 0.35 + Math.random() * 0.75,
-                    swaySpeed: 0.008 + Math.random() * 0.015,
+                    r: 1.4 + Math.random() * 2.6,
+                    speedY: 0.22 + Math.random() * 0.42,
+                    swayAmp: 0.25 + Math.random() * 0.55,
+                    swaySpeed: 0.005 + Math.random() * 0.01,
                     phase: Math.random() * Math.PI * 2,
                     alpha: 0.45 + Math.random() * 0.45
                 }));
@@ -850,13 +674,13 @@
                         f.y = -f.r - 4;
                         f.x = Math.random() * width;
                     }
-                    if (f.x < -10) f.x = width + 10;
-                    if (f.x > width + 10) f.x = -10;
+                    if (f.x < -12) f.x = width + 12;
+                    if (f.x > width + 12) f.x = -12;
 
                     ctx.beginPath();
                     ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                     ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-                    ctx.shadowColor = "rgba(140, 133, 123, 0.25)";
+                    ctx.shadowColor = "rgba(140, 133, 123, 0.22)";
                     ctx.shadowBlur = 4;
                     ctx.fill();
                 }
@@ -925,16 +749,15 @@
             on: {
                 slideChange: function () {
                     updateCounter(this.activeIndex);
-                    if (currentAlbumPhotos.length > 0) {
-                        preloadPhotoUrl(currentAlbumPhotos[(this.activeIndex + 1) % currentAlbumPhotos.length]);
+                    if (photos.length > 0) {
+                        preloadPhotoUrl(photos[(this.activeIndex + 1) % photos.length]);
                     }
                 }
             }
         });
 
         function updateCounter(index) {
-            const total = currentAlbumPhotos.length > 0 ? currentAlbumPhotos.length : photos.length;
-            document.getElementById('fs-counter').textContent = (index + 1) + ' / ' + total;
+            document.getElementById('fs-counter').textContent = (index + 1) + ' / ' + photos.length;
         }
 
         function preloadPhoto(index) {
@@ -950,60 +773,18 @@
             img.src = url;
         }
 
-        function triggerMenuAnimation() {
-            gridOverlay.classList.remove("album-mode");
-            gridOverlay.classList.remove("animate-cascade");
-            void gridOverlay.offsetWidth;
-            gridOverlay.classList.add("animate-cascade");
-        }
-
-        function openMomentsMenu() {
-            activeCategoryMoment = null;
-            menuHeaderTitle.textContent = "I nostri momenti";
-            headerBackBtn.style.display = "none";
-            menuContentWrapper.style.display = "flex";
-            categoriesList.style.display = "flex";
-            menuBottomBar.style.display = "flex";
-            iosGrid.classList.remove("active");
-            
-            gridOverlay.classList.add("active");
-            triggerMenuAnimation();
-        }
-
-        function openCategoryGrid(moment) {
-            activeCategoryMoment = moment;
-            currentAlbumPhotos = moment.photos;
-            gridOverlay.classList.remove("animate-cascade");
-            gridOverlay.classList.add("album-mode");
-            menuHeaderTitle.textContent = moment.title;
-            headerBackBtn.style.display = "flex";
-            menuContentWrapper.style.display = "none";
-            
-            iosGrid.innerHTML = "";
-            const fragment = document.createDocumentFragment();
-
-            moment.photos.forEach((src, idx) => {
-                const item = document.createElement("div");
-                item.className = "ios-grid-item";
-                item.onclick = () => openFullscreen(moment, idx);
-                item.innerHTML = `<img src="${src}" alt="Foto" loading="lazy" decoding="async">`;
-                fragment.appendChild(item);
-            });
-
-            iosGrid.appendChild(fragment);
+        function openPhotoGallery() {
             iosGrid.classList.add("active");
+            gridOverlay.classList.add("active");
         }
 
-        function closeMomentsOverlay() {
+        function closePhotoGallery() {
             gridOverlay.classList.remove("active");
-            gridOverlay.classList.remove("animate-cascade");
         }
 
-        function openFullscreen(moment, indexWithinAlbum) {
-            currentAlbumPhotos = moment.photos;
-            
+        function openFullscreen(index) {
             fsWrapper.innerHTML = "";
-            moment.photos.forEach((src, idx) => {
+            photos.forEach((src, idx) => {
                 const fsSlide = document.createElement("div");
                 fsSlide.className = "swiper-slide";
                 fsSlide.innerHTML = `<img src="${src}" alt="Foto ${idx + 1}" loading="lazy" decoding="async">`;
@@ -1013,15 +794,12 @@
             const overlay = document.getElementById('fullscreen-overlay');
             overlay.classList.add('active');
             fsSwiper.update();
-            fsSwiper.slideTo(indexWithinAlbum, 0);
-            updateCounter(indexWithinAlbum);
+            fsSwiper.slideTo(index, 0);
+            updateCounter(index);
         }
 
         function closeFullscreen() {
             document.getElementById('fullscreen-overlay').classList.remove('active');
-            if (activeCategoryMoment) {
-                openCategoryGrid(activeCategoryMoment);
-            }
         }
 
         function showToast(message) {
@@ -1036,9 +814,9 @@
 
         async function shareCurrentPhoto() {
             const index = fsSwiper.activeIndex || 0;
-            const fileName = currentAlbumPhotos[index] || photos[0];
+            const fileName = photos[index] || photos[0];
             const photoUrl = new URL(fileName, window.location.href).href;
-            const shareTitle = "Andrea - Foto " + (index + 1);
+            const shareTitle = "Il mio primo Natale - Andrea - Foto " + (index + 1);
 
             if (navigator.share) {
                 try {
@@ -1051,7 +829,7 @@
                         if (navigator.canShare && navigator.canShare({ files: [file] })) {
                             await navigator.share({
                                 title: shareTitle,
-                                text: "Andrea - NATALE 2026",
+                                text: "Il mio primo Natale - Andrea - 2026",
                                 files: [file]
                             });
                             return;
@@ -1064,7 +842,7 @@
                 try {
                     await navigator.share({
                         title: shareTitle,
-                        text: "Andrea - NATALE 2026",
+                        text: "Il mio primo Natale - Andrea - 2026",
                         url: photoUrl
                     });
                     return;
