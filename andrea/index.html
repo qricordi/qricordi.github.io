@@ -1,1 +1,986 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="theme-color" content="#FBF9F5" id="theme-meta">
+    <title>Andrea & Alberta - Galleria Matrimonio</title>
+    <!-- Google Fonts: Alex Brush e Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Libreria Swiper per la galleria -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
+        html {
+            background-color: #FBF9F5;
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background-color: #FBF9F5;
+            color: #2C2C2C;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            position: relative;
+        }
+
+        /* --- 1. SCHERMATA CHIARA E LOGO CON ANIMAZIONE --- */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #FBF9F5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            will-change: opacity;
+            animation: splashFadeOut 1.8s cubic-bezier(0.4, 0, 0.2, 1) 5.2s forwards;
+        }
+
+        #splash-screen img {
+            max-width: 82%;
+            max-height: 245px;
+            object-fit: contain;
+            opacity: 0;
+            will-change: opacity, transform, filter;
+            animation: logoLinearZoom 6.2s linear 0.4s forwards;
+        }
+
+        @keyframes logoLinearZoom {
+            0% {
+                opacity: 0;
+                filter: blur(22px);
+                transform: scale(0.92);
+            }
+            25% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(0.97);
+            }
+            75% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1.05);
+            }
+            90% {
+                opacity: 0.35;
+                filter: blur(12px);
+                transform: scale(1.085);
+            }
+            100% {
+                opacity: 0;
+                filter: blur(24px);
+                transform: scale(1.10);
+            }
+        }
+
+        @keyframes splashFadeOut {
+            0% {
+                opacity: 1;
+                visibility: visible;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        /* --- 2. INTESTAZIONE HOME --- */
+        header {
+            text-align: center;
+            padding: 34px 6px 4px;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.8rem, 11.5vw, 4.5rem);
+            white-space: nowrap;
+            color: #3A3532;
+            font-weight: normal;
+            line-height: 1.15;
+            padding: 0 8px;
+            opacity: 0;
+            filter: blur(6px);
+            transform: translate3d(0, 12px, 0);
+            will-change: opacity, filter, transform;
+            animation: titleFluidIn 2.4s cubic-bezier(0.22, 1, 0.36, 1) 5.8s forwards;
+        }
+
+        @keyframes titleFluidIn {
+            0% { opacity: 0; filter: blur(6px); transform: translate3d(0, 12px, 0); }
+            100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0); }
+        }
+
+        header p {
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 3.5px;
+            color: #8C857B;
+            margin-top: 6px;
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+            will-change: opacity, transform;
+            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.5s forwards;
+        }
+
+        /* --- 3. GALLERIA FOTOGRAFICA PRINCIPALE --- */
+        .gallery-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 4px 0;
+            min-height: 0;
+        }
+
+        .swiper.mySwiper {
+            width: 100%;
+            height: 100%;
+            max-height: 60dvh;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .mySwiper .swiper-wrapper.ramp-up {
+            transition-timing-function: cubic-bezier(0.35, 0, 0.9, 1) !important;
+        }
+
+        .mySwiper .swiper-wrapper.steady-cruise {
+            transition-timing-function: linear !important;
+        }
+
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 12px;
+        }
+
+        .photo-card {
+            background-color: #ffffff;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 100%;
+            max-height: 100%;
+            margin: auto;
+            cursor: default;
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+            will-change: opacity, transform;
+            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 7.1s forwards;
+        }
+
+        .photo-card img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 55dvh;
+            object-fit: contain;
+            border-radius: 4px;
+            display: block;
+        }
+
+        /* --- 4. SEZIONE INFERIORE HOME --- */
+        .bottom-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 0px 12px 24px;
+            margin-top: -2px;
+            flex-shrink: 0;
+        }
+
+        .grid-btn {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid #E2DBD0;
+            color: #5C554C;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 500;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            padding: 13px 26px;
+            border-radius: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            visibility: hidden;
+            will-change: opacity, transform;
+            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 7.7s forwards;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .grid-btn:active { transform: scale(0.96); background-color: #F2EDE4; }
+        .grid-btn svg { width: 16px; height: 16px; stroke: #5C554C; }
+
+        footer {
+            text-align: center;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #7A7268;
+            letter-spacing: 2.5px;
+            margin-top: 2px;
+            opacity: 0;
+            visibility: hidden;
+            will-change: opacity, transform;
+            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 8.3s forwards;
+        }
+
+        @keyframes fluidRise {
+            0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        @keyframes fluidRiseInteractive {
+            0% { opacity: 0; visibility: visible; transform: translate3d(0, 12px, 0); pointer-events: none; }
+            100% { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); pointer-events: auto; }
+        }
+
+        /* --- 5. OVERLAY MENU MOMENTI --- */
+        #grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: #FBF9F5;
+            z-index: 50000;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            overflow: hidden;
+            transition: opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.45s;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        #grid-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-waves-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            transition: opacity 0.4s ease;
+        }
+
+        #grid-overlay.album-mode .menu-waves-bg {
+            opacity: 0;
+        }
+
+        .wave-svg {
+            position: absolute;
+            left: 0;
+            width: 220%;
+            height: 48vh;
+            will-change: transform;
+        }
+
+        .wave-svg.wave-top {
+            top: -6vh;
+            animation: waveSlideRight 16s ease-in-out infinite alternate;
+        }
+
+        .wave-svg.wave-bottom {
+            bottom: -6vh;
+            animation: waveSlideLeft 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes waveSlideRight {
+            0% { transform: translate3d(-30%, 0, 0) scale(1); }
+            100% { transform: translate3d(-5%, 4%, 0) scale(1.04); }
+        }
+
+        @keyframes waveSlideLeft {
+            0% { transform: translate3d(-5%, 0, 0) scale(1.04); }
+            100% { transform: translate3d(-30%, -4%, 0) scale(1); }
+        }
+
+        .grid-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 46px 18px 14px;
+            background-color: transparent;
+            position: relative;
+            min-height: 95px;
+            z-index: 2;
+        }
+
+        .grid-header .menu-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.8rem, 10vw, 3.8rem);
+            color: #3A3532;
+            font-weight: normal;
+            position: absolute;
+            left: 50%;
+            transform: translate3d(-50%, 18px, 0);
+            white-space: nowrap;
+            opacity: 0;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        #grid-overlay.album-mode .grid-header .menu-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 1;
+            transform: translate3d(-50%, 0, 0);
+            animation: none;
+        }
+
+        .header-back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 38px;
+            height: 38px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.92);
+            border: 1px solid #E2DCD2;
+            box-shadow: 0 2px 8px rgba(60,50,40,0.04);
+            z-index: 2;
+        }
+        .header-back-btn svg { width: 16px; height: 16px; stroke: #4A433D; }
+
+        .menu-content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            padding: 0 20px 36px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .categories-list {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            max-width: 450px;
+            margin: auto auto;
+            width: 100%;
+        }
+
+        @keyframes titleCascadeSoft {
+            0% { opacity: 0; filter: blur(6px); transform: translate3d(-50%, 22px, 0); }
+            100% { opacity: 1; filter: blur(0px); transform: translate3d(-50%, 0, 0); }
+        }
+
+        @keyframes itemCascadeSoft {
+            0% { opacity: 0; filter: blur(6px); transform: translate3d(0, 22px, 0); }
+            100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0); }
+        }
+
+        #grid-overlay.animate-cascade .menu-title {
+            animation: titleCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+        }
+        #grid-overlay.animate-cascade .category-card:nth-child(1) {
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+        }
+        #grid-overlay.animate-cascade .category-card:nth-child(2) {
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+        }
+        #grid-overlay.animate-cascade .category-card:nth-child(3) {
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+        }
+        #grid-overlay.animate-cascade .category-card:nth-child(4) {
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+        }
+        #grid-overlay.animate-cascade .category-card:nth-child(5) {
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+        }
+        #grid-overlay.animate-cascade .menu-bottom-bar {
+            animation: itemCascadeSoft 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+        }
+
+        .category-card {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(230, 222, 212, 0.85);
+            border-radius: 28px;
+            padding: 18px 32px;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(60, 50, 40, 0.04);
+            opacity: 0;
+            will-change: opacity, transform, filter;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .category-card.film-card {
+            margin-top: 15px;
+        }
+
+        .category-card:active {
+            transform: scale(0.98);
+            background-color: #F2ECE4;
+        }
+
+        .category-card h3 {
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: #3A3532;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .menu-bottom-bar {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto 8px;
+            padding-top: 16px;
+            border-top: none;
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            will-change: opacity, transform, filter;
+        }
+
+        .home-action-btn {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(220, 212, 200, 0.9);
+            color: #3A3532;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 11px 26px;
+            border-radius: 24px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(60,50,40,0.03);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .home-action-btn:active {
+            transform: scale(0.96);
+            background-color: #EFE8DE;
+        }
+
+        .ios-grid {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            align-content: start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ios-grid.active {
+            display: grid;
+        }
+
+        .ios-grid-item {
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 6px;
+            background-color: #EFECE6;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .ios-grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .ios-grid-item:active img { transform: scale(0.95); }
+
+        /* --- 6. VISTA A SCHERMO INTERO --- */
+        #fullscreen-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: #FBF9F5;
+            z-index: 60000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        #fullscreen-overlay.active { opacity: 1; visibility: visible; }
+
+        .fullscreen-top-bar {
+            position: absolute;
+            top: calc(14px + env(safe-area-inset-top));
+            left: 0;
+            right: 0;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 60010;
+        }
+
+        .fullscreen-top-right { display: flex; align-items: center; gap: 10px; }
+
+        .back-icon-btn, .share-btn {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(215, 208, 196, 0.85);
+            box-shadow: 0 3px 10px rgba(60, 50, 40, 0.05);
+            color: #4A433D;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .back-icon-btn { width: 38px; height: 38px; border-radius: 50%; }
+        .back-icon-btn svg { width: 18px; height: 18px; stroke: #4A433D; }
+
+        .share-btn { height: 36px; padding: 0 14px; font-size: 0.72rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; gap: 6px; }
+        .share-btn svg { width: 14px; height: 14px; stroke: #4A433D; }
+
+        .fullscreen-counter { color: #7A7268; font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; }
+
+        .share-toast {
+            position: fixed;
+            bottom: calc(28px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background-color: rgba(58, 53, 50, 0.92);
+            color: #FBF9F5;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 60020;
+            white-space: nowrap;
+        }
+        .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .fullscreen-swiper { width: 100vw; height: 100%; }
+        .fullscreen-swiper .swiper-slide { display: flex; justify-content: center; align-items: center; width: 100vw; padding: 54px 0 16px; }
+        .fullscreen-swiper img { width: 100vw; height: auto; max-height: 86dvh; object-fit: contain; display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- Schermata Iniziale Chiara con Logo -->
+    <div id="splash-screen">
+        <img src="logo.png" alt="Logo Studio Fotografico">
+    </div>
+
+    <!-- Intestazione Home -->
+    <header>
+        <h1>Andrea &amp; Alberta</h1>
+        <p>12 Settembre 2026</p>
+    </header>
+
+    <!-- Galleria Fotografica Principale -->
+    <div class="gallery-container">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper ramp-up" id="main-swiper-wrapper"></div>
+        </div>
+    </div>
+
+    <!-- Parte inferiore Home -->
+    <div class="bottom-area">
+        <button class="grid-btn" onclick="openMomentsMenu()" aria-label="Esplora i momenti">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Esplora i momenti
+        </button>
+        <footer>
+            QRicordi
+        </footer>
+    </div>
+
+    <!-- Overlay Sezione Momenti & Griglia -->
+    <div id="grid-overlay">
+        <!-- Onde vettoriali animate presenti SOLO nella schermata del menu -->
+        <div class="menu-waves-bg" aria-hidden="true">
+            <svg class="wave-svg wave-top" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#EFE9DF" fill-opacity="0.75" d="M0,128L80,144C160,160,320,192,480,186.7C640,181,800,139,960,133.3C1120,128,1280,160,1360,176L1440,192L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path>
+                <path fill="#E6DEC8" fill-opacity="0.45" d="M0,64L96,85.3C192,107,384,149,576,144C768,139,960,85,1152,74.7C1344,64,1440,96,1440,96L1440,0L0,0Z"></path>
+            </svg>
+            <svg class="wave-svg wave-bottom" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#EFE9DF" fill-opacity="0.8" d="M0,192L80,176C160,160,320,128,480,138.7C640,149,800,203,960,208C1120,213,1280,171,1360,149.3L1440,128L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+                <path fill="#E6DEC8" fill-opacity="0.48" d="M0,256L96,234.7C192,213,384,171,576,176C768,181,960,235,1152,245.3C1344,256,1440,224,1440,224L1440,320L0,320Z"></path>
+            </svg>
+        </div>
+
+        <div class="grid-header">
+            <button class="header-back-btn" id="header-back-btn" onclick="openMomentsMenu()" aria-label="Torna ai momenti">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <span class="menu-title" id="menu-header-title">I nostri momenti</span>
+        </div>
+        <div class="menu-content-wrapper" id="menu-content-wrapper">
+            <div class="categories-list" id="categories-list"></div>
+            <div class="menu-bottom-bar" id="menu-bottom-bar">
+                <button class="home-action-btn" id="overlay-action-btn" onclick="closeMomentsOverlay()">TORNA ALLA HOME</button>
+            </div>
+        </div>
+        <div class="ios-grid" id="ios-grid"></div>
+    </div>
+
+    <!-- Vista a Schermo Intero -->
+    <div id="fullscreen-overlay">
+        <div class="fullscreen-top-bar">
+            <button class="back-icon-btn" onclick="closeFullscreen()" aria-label="Chiudi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4A433D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="fullscreen-top-right">
+                <span class="fullscreen-counter" id="fs-counter">1 / 1</span>
+                <button class="share-btn" onclick="shareCurrentPhoto()" aria-label="Condividi foto">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                        <polyline points="16 6 12 2 8 6"></polyline>
+                        <line x1="12" y1="2" x2="12" y2="15"></line>
+                    </svg>
+                    Condividi
+                </button>
+            </div>
+        </div>
+        <div class="swiper fullscreen-swiper" id="fsSwiper">
+            <div class="swiper-wrapper" id="fs-swiper-wrapper"></div>
+        </div>
+        <div class="share-toast" id="share-toast">Link copiato</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const momentsData = [
+            {
+                title: "L'ATTESA",
+                photos: ["foto1.jpg", "foto2.jpg"]
+            },
+            {
+                title: "IL SÌ",
+                photos: ["foto3.jpg", "foto4.jpg"]
+            },
+            {
+                title: "CALICI & SORRISI",
+                photos: ["foto5.jpg"]
+            },
+            {
+                title: "IL TAGLIO DELLA TORTA",
+                photos: ["foto6.jpg"]
+            },
+            {
+                title: "IL NOSTRO FILM",
+                photos: ["foto7.jpg"],
+                isFilm: true
+            }
+        ];
+
+        const photos = momentsData.flatMap(m => m.photos);
+
+        const mainWrapper = document.getElementById("main-swiper-wrapper");
+        const fsWrapper = document.getElementById("fs-swiper-wrapper");
+        const categoriesList = document.getElementById("categories-list");
+        const iosGrid = document.getElementById("ios-grid");
+        const gridOverlay = document.getElementById("grid-overlay");
+        const menuHeaderTitle = document.getElementById("menu-header-title");
+        const menuBottomBar = document.getElementById("menu-bottom-bar");
+        const headerBackBtn = document.getElementById("header-back-btn");
+        const menuContentWrapper = document.getElementById("menu-content-wrapper");
+
+        let activeCategoryMoment = null;
+        let currentAlbumPhotos = [];
+        let hasCompletedRampUp = false;
+
+        function buildApp() {
+            photos.forEach((src, index) => {
+                const loadMode = index === 0 ? "eager" : "lazy";
+                const mainSlide = document.createElement("div");
+                mainSlide.className = "swiper-slide";
+                mainSlide.innerHTML = `
+                    <div class="photo-card">
+                        <img src="${src}" alt="Foto ${index + 1}" loading="${loadMode}" decoding="async">
+                    </div>
+                `;
+                mainWrapper.appendChild(mainSlide);
+            });
+
+            momentsData.forEach((moment) => {
+                const card = document.createElement("div");
+                card.className = moment.isFilm ? "category-card film-card" : "category-card";
+                card.onclick = () => openCategoryGrid(moment);
+                card.innerHTML = `<h3>${moment.title}</h3>`;
+                categoriesList.appendChild(card);
+            });
+        }
+
+        buildApp();
+
+        const swiper = new Swiper(".mySwiper", {
+            initialSlide: 0,
+            slidesPerView: 1,
+            spaceBetween: 0,
+            centeredSlides: false,
+            allowTouchMove: false,
+            loop: true,
+            speed: 14000,
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
+            },
+            on: {
+                init: function () {
+                    this.slideToLoop(0, 0);
+                },
+                transitionEnd: function () {
+                    if (!hasCompletedRampUp && this.realIndex === 1) {
+                        hasCompletedRampUp = true;
+                        mainWrapper.classList.remove("ramp-up");
+                        mainWrapper.classList.add("steady-cruise");
+                        this.autoplay.start();
+                    }
+                },
+                slideChange: function () {
+                    preloadPhoto(this.realIndex + 1);
+                }
+            }
+        });
+
+        swiper.autoplay.stop();
+
+        setTimeout(() => {
+            swiper.slideToLoop(1, 12500);
+        }, 8600);
+
+        const fsSwiper = new Swiper("#fsSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            centeredSlides: true,
+            observer: true,
+            observeParents: true,
+            on: {
+                slideChange: function () {
+                    updateCounter(this.activeIndex);
+                    if (currentAlbumPhotos.length > 0) {
+                        preloadPhotoUrl(currentAlbumPhotos[(this.activeIndex + 1) % currentAlbumPhotos.length]);
+                    }
+                }
+            }
+        });
+
+        function updateCounter(index) {
+            const total = currentAlbumPhotos.length > 0 ? currentAlbumPhotos.length : photos.length;
+            document.getElementById('fs-counter').textContent = (index + 1) + ' / ' + total;
+        }
+
+        function preloadPhoto(index) {
+            const targetIndex = index % photos.length;
+            const img = new Image();
+            img.decoding = "async";
+            img.src = photos[targetIndex];
+        }
+
+        function preloadPhotoUrl(url) {
+            const img = new Image();
+            img.decoding = "async";
+            img.src = url;
+        }
+
+        function triggerMenuAnimation() {
+            gridOverlay.classList.remove("album-mode");
+            gridOverlay.classList.remove("animate-cascade");
+            void gridOverlay.offsetWidth;
+            gridOverlay.classList.add("animate-cascade");
+        }
+
+        function openMomentsMenu() {
+            activeCategoryMoment = null;
+            menuHeaderTitle.textContent = "I nostri momenti";
+            headerBackBtn.style.display = "none";
+            menuContentWrapper.style.display = "flex";
+            categoriesList.style.display = "flex";
+            menuBottomBar.style.display = "flex";
+            iosGrid.classList.remove("active");
+            
+            gridOverlay.classList.add("active");
+            triggerMenuAnimation();
+        }
+
+        function openCategoryGrid(moment) {
+            activeCategoryMoment = moment;
+            currentAlbumPhotos = moment.photos;
+            gridOverlay.classList.remove("animate-cascade");
+            gridOverlay.classList.add("album-mode");
+            menuHeaderTitle.textContent = moment.title;
+            headerBackBtn.style.display = "flex";
+            menuContentWrapper.style.display = "none";
+            
+            iosGrid.innerHTML = "";
+            const fragment = document.createDocumentFragment();
+
+            moment.photos.forEach((src, idx) => {
+                const item = document.createElement("div");
+                item.className = "ios-grid-item";
+                item.onclick = () => openFullscreen(moment, idx);
+                item.innerHTML = `<img src="${src}" alt="Foto" loading="lazy" decoding="async">`;
+                fragment.appendChild(item);
+            });
+
+            iosGrid.appendChild(fragment);
+            iosGrid.classList.add("active");
+        }
+
+        function closeMomentsOverlay() {
+            gridOverlay.classList.remove("active");
+            gridOverlay.classList.remove("animate-cascade");
+        }
+
+        function openFullscreen(moment, indexWithinAlbum) {
+            currentAlbumPhotos = moment.photos;
+            
+            fsWrapper.innerHTML = "";
+            moment.photos.forEach((src, idx) => {
+                const fsSlide = document.createElement("div");
+                fsSlide.className = "swiper-slide";
+                fsSlide.innerHTML = `<img src="${src}" alt="Foto ${idx + 1}" loading="lazy" decoding="async">`;
+                fsWrapper.appendChild(fsSlide);
+            });
+
+            const overlay = document.getElementById('fullscreen-overlay');
+            overlay.classList.add('active');
+            fsSwiper.update();
+            fsSwiper.slideTo(indexWithinAlbum, 0);
+            updateCounter(indexWithinAlbum);
+        }
+
+        function closeFullscreen() {
+            document.getElementById('fullscreen-overlay').classList.remove('active');
+            if (activeCategoryMoment) {
+                openCategoryGrid(activeCategoryMoment);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('share-toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(window.shareToastTimeout);
+            window.shareToastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        async function shareCurrentPhoto() {
+            const index = fsSwiper.activeIndex || 0;
+            const fileName = currentAlbumPhotos[index] || photos[0];
+            const photoUrl = new URL(fileName, window.location.href).href;
+            const shareTitle = "Andrea & Alberta - Foto " + (index + 1);
+
+            if (navigator.share) {
+                try {
+                    const response = await fetch(photoUrl);
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const mimeType = blob.type || "image/jpeg";
+                        const file = new File([blob], fileName, { type: mimeType });
+
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                title: shareTitle,
+                                text: "Andrea & Alberta - 12 Settembre 2026",
+                                files: [file]
+                            });
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    if (err && err.name === "AbortError") return;
+                }
+
+                try {
+                    await navigator.share({
+                        title: shareTitle,
+                        text: "Andrea & Alberta - 12 Settembre 2026",
+                        url: photoUrl
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === "AbortError") return;
+                }
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(photoUrl);
+                    showToast("Link della foto copiato");
+                    return;
+                } catch (err) {}
+            }
+
+            showToast("Condivisione non supportata su questo dispositivo");
+        }
+    </script>
+</body>
+</html>
