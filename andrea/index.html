@@ -435,33 +435,36 @@
         }
         .header-back-btn svg { width: 16px; height: 16px; stroke: #4A433D; }
 
-        .ios-grid {
+        #grid-overlay .ios-grid {
             flex: 1 1 auto;
             min-height: 0;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             padding: 6px 10px 28px;
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: auto;
             gap: 8px;
             align-content: start;
             position: relative;
             z-index: 2;
         }
 
-        .ios-grid-item {
+        #grid-overlay .ios-grid-item {
             position: relative;
             width: 100%;
-            aspect-ratio: 1 / 1;
+            height: 0;
+            padding-bottom: 100%;
             overflow: hidden;
             border-radius: 10px;
             background-color: #EFECE6;
             cursor: pointer;
         }
 
-        .ios-grid-item img {
+        #grid-overlay .ios-grid-item img {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             max-width: none;
@@ -474,7 +477,7 @@
             transition: opacity 0.2s ease;
         }
 
-        .ios-grid-item:active img { opacity: 0.85; }
+        #grid-overlay .ios-grid-item:active img { opacity: 0.85; }
 
         /* --- 6. VISTA A SCHERMO INTERO + PINCH TO ZOOM --- */
         #fullscreen-overlay {
