@@ -371,6 +371,15 @@
             border-radius: 6px;
             background-color: #EFECE6;
             cursor: pointer;
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+            will-change: opacity, transform;
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #grid-overlay.active .ios-grid-item.cascade-in {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
         }
 
         #grid-overlay .ios-grid-item img {
@@ -719,6 +728,7 @@
         const gridOverlay = document.getElementById("grid-overlay");
 
         let hasCompletedRampUp = false;
+        let gridCascadeTimers = [];
 
         function buildApp() {
             photos.forEach((src, index) => {
@@ -893,13 +903,45 @@
             img.src = url;
         }
 
+        function clearGridCascade() {
+            gridCascadeTimers.forEach((timerId) => clearTimeout(timerId));
+            gridCascadeTimers = [];
+            iosGrid.querySelectorAll(".ios-grid-item").forEach((item) => {
+                item.classList.remove("cascade-in");
+            });
+        }
+
+        function triggerGridCascade() {
+            clearGridCascade();
+            const items = Array.from(iosGrid.querySelectorAll(".ios-grid-item"));
+            const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (prefersReducedMotion) {
+                items.forEach((item) => item.classList.add("cascade-in"));
+                return;
+            }
+
+            requestAnimationFrame(() => {
+                items.forEach((item, idx) => {
+                    const delay = Math.min(idx * 35, 420);
+                    const timerId = setTimeout(() => {
+                        item.classList.add("cascade-in");
+                    }, delay);
+                    gridCascadeTimers.push(timerId);
+                });
+            });
+        }
+
         function openPhotoGallery() {
+            clearGridCascade();
             gridOverlay.classList.add("active");
             iosGrid.scrollTop = 0;
+            triggerGridCascade();
         }
 
         function closePhotoGallery() {
             gridOverlay.classList.remove("active");
+            clearGridCascade();
         }
 
         function openFullscreen(index) {
