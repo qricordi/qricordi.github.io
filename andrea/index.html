@@ -42,7 +42,7 @@
             position: relative;
         }
 
-        /* --- 1. SCHERMATA CHIARA E LOGO CON ANIMAZIONE --- */
+        /* --- 1. SCHERMATA INIZIALE NATALIZIA (STELLA + ALBERO) --- */
         #splash-screen {
             position: fixed;
             inset: 0;
@@ -50,48 +50,108 @@
             height: 100vh;
             background-color: #FBF9F5;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 99999;
             will-change: opacity;
-            animation: splashFadeOut 1.8s cubic-bezier(0.4, 0, 0.2, 1) 5.2s forwards;
+            animation: splashFadeOut 1.8s cubic-bezier(0.4, 0, 0.2, 1) 6.0s forwards;
         }
 
-        #splash-screen img {
-            max-width: 82%;
-            max-height: 245px;
-            object-fit: contain;
+        .christmas-loader {
+            position: relative;
+            width: 240px;
+            height: 290px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             opacity: 0;
             will-change: opacity, transform, filter;
-            animation: logoLinearZoom 6.2s linear 0.4s forwards;
+            animation: loaderFadeInOut 6.0s ease-in-out forwards;
         }
 
-        @keyframes logoLinearZoom {
-            0% {
-                opacity: 0;
-                filter: blur(22px);
-                transform: scale(0.92);
-            }
-            25% {
-                opacity: 1;
-                filter: blur(0px);
-                transform: scale(0.97);
-            }
-            75% {
-                opacity: 1;
-                filter: blur(0px);
-                transform: scale(1.05);
-            }
-            90% {
-                opacity: 0.35;
-                filter: blur(12px);
-                transform: scale(1.085);
-            }
-            100% {
-                opacity: 0;
-                filter: blur(24px);
-                transform: scale(1.10);
-            }
+        .christmas-loader svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .tree-stroke {
+            fill: none;
+            stroke: #3D5A45;
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 900;
+            stroke-dashoffset: 900;
+            filter: drop-shadow(0 0 6px rgba(61, 90, 69, 0.15));
+            animation: drawTreePath 3.6s cubic-bezier(0.28, 0.05, 0.22, 0.98) 0.5s forwards;
+        }
+
+        .tree-accent {
+            fill: none;
+            stroke: #C69C46;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 420;
+            stroke-dashoffset: 420;
+            opacity: 0;
+            animation: drawAccentPath 1.6s ease-out 3.1s forwards;
+        }
+
+        .top-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            opacity: 0;
+            transform: scale(0.2) rotate(-25deg);
+            filter: drop-shadow(0 0 10px rgba(212, 168, 67, 0.65));
+            animation: starPopGlow 1.1s cubic-bezier(0.22, 1.35, 0.36, 1) 3.8s forwards, starPulse 2.2s ease-in-out 4.9s infinite;
+        }
+
+        .sparkle-dot {
+            fill: #D4A843;
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .sparkle-dot.s1 { animation: sparkleTwinkle 1.6s ease-in-out 1.4s infinite; }
+        .sparkle-dot.s2 { animation: sparkleTwinkle 1.8s ease-in-out 2.0s infinite; }
+        .sparkle-dot.s3 { animation: sparkleTwinkle 1.5s ease-in-out 2.6s infinite; }
+        .sparkle-dot.s4 { animation: sparkleTwinkle 1.9s ease-in-out 3.3s infinite; }
+
+        @keyframes loaderFadeInOut {
+            0% { opacity: 0; filter: blur(8px); transform: scale(0.95); }
+            12% { opacity: 1; filter: blur(0px); transform: scale(1); }
+            84% { opacity: 1; filter: blur(0px); transform: scale(1.03); }
+            100% { opacity: 0; filter: blur(10px); transform: scale(1.06); }
+        }
+
+        @keyframes drawTreePath {
+            0% { stroke-dashoffset: 900; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes drawAccentPath {
+            0% { opacity: 0; stroke-dashoffset: 420; }
+            20% { opacity: 0.9; }
+            100% { opacity: 0.9; stroke-dashoffset: 0; }
+        }
+
+        @keyframes starPopGlow {
+            0% { opacity: 0; transform: scale(0.2) rotate(-25deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(212, 168, 67, 0.55)); }
+            50% { transform: scale(1.14); filter: drop-shadow(0 0 15px rgba(212, 168, 67, 0.85)); }
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0; transform: scale(0.4); }
+            50% { opacity: 0.95; transform: scale(1.25); }
         }
 
         @keyframes splashFadeOut {
@@ -115,14 +175,14 @@
             pointer-events: none;
             z-index: 4;
             opacity: 0;
-            transition: opacity 1.5s ease;
+            transition: opacity 2.0s ease;
         }
 
         #snow-canvas.active {
             opacity: 1;
         }
 
-        /* --- 2. INTESTAZIONE HOME --- */
+        /* --- 2. INTESTAZIONE HOME (CASCATA RALLENTATA) --- */
         header {
             text-align: center;
             padding: 26px 12px 4px;
@@ -144,14 +204,14 @@
             padding: 0 8px;
             text-align: center;
             opacity: 0;
-            filter: blur(6px);
-            transform: translate3d(0, 12px, 0);
+            filter: blur(8px);
+            transform: translate3d(0, 16px, 0);
             will-change: opacity, filter, transform;
-            animation: titleFluidIn 2.4s cubic-bezier(0.22, 1, 0.36, 1) 5.8s forwards;
+            animation: titleFluidIn 3.2s cubic-bezier(0.22, 1, 0.36, 1) 6.6s forwards;
         }
 
         @keyframes titleFluidIn {
-            0% { opacity: 0; filter: blur(6px); transform: translate3d(0, 12px, 0); }
+            0% { opacity: 0; filter: blur(8px); transform: translate3d(0, 16px, 0); }
             100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0); }
         }
 
@@ -166,10 +226,10 @@
             text-align: center;
             margin-top: 2px;
             opacity: 0;
-            filter: blur(6px);
-            transform: translate3d(0, 12px, 0);
+            filter: blur(8px);
+            transform: translate3d(0, 16px, 0);
             will-change: opacity, filter, transform;
-            animation: titleFluidIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.2s forwards;
+            animation: titleFluidIn 3.2s cubic-bezier(0.22, 1, 0.36, 1) 7.4s forwards;
         }
 
         header p.hero-year {
@@ -181,9 +241,9 @@
             text-align: center;
             margin-top: 12px;
             opacity: 0;
-            transform: translate3d(0, 12px, 0);
+            transform: translate3d(0, 16px, 0);
             will-change: opacity, transform;
-            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.5s forwards;
+            animation: fluidRise 3.0s cubic-bezier(0.22, 1, 0.36, 1) 8.2s forwards;
         }
 
         /* --- 3. GALLERIA FOTOGRAFICA PRINCIPALE --- */
@@ -237,9 +297,9 @@
             margin: auto;
             cursor: default;
             opacity: 0;
-            transform: translate3d(0, 12px, 0);
+            transform: translate3d(0, 16px, 0);
             will-change: opacity, transform;
-            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 7.1s forwards;
+            animation: fluidRise 3.2s cubic-bezier(0.22, 1, 0.36, 1) 9.0s forwards;
         }
 
         .photo-card img {
@@ -284,7 +344,7 @@
             opacity: 0;
             visibility: hidden;
             will-change: opacity, transform;
-            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 7.7s forwards;
+            animation: fluidRiseInteractive 3.0s cubic-bezier(0.22, 1, 0.36, 1) 9.9s forwards;
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
@@ -301,16 +361,16 @@
             opacity: 0;
             visibility: hidden;
             will-change: opacity, transform;
-            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 8.3s forwards;
+            animation: fluidRiseInteractive 3.0s cubic-bezier(0.22, 1, 0.36, 1) 10.8s forwards;
         }
 
         @keyframes fluidRise {
-            0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+            0% { opacity: 0; transform: translate3d(0, 16px, 0); }
             100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
         @keyframes fluidRiseInteractive {
-            0% { opacity: 0; visibility: visible; transform: translate3d(0, 12px, 0); pointer-events: none; }
+            0% { opacity: 0; visibility: visible; transform: translate3d(0, 16px, 0); pointer-events: none; }
             100% { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); pointer-events: auto; }
         }
 
@@ -383,7 +443,7 @@
             padding: 12px 14px 24px;
             display: none;
             grid-template-columns: repeat(3, 1fr);
-            gap: 9px;
+            gap: 10px;
             align-content: start;
             position: relative;
             z-index: 2;
@@ -396,10 +456,8 @@
         .ios-grid-item {
             aspect-ratio: 1 / 1;
             overflow: hidden;
-            border-radius: 6px;
-            background-color: #ffffff;
-            padding: 4px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            border-radius: 10px;
+            background-color: #EFECE6;
             cursor: pointer;
             position: relative;
         }
@@ -408,7 +466,6 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 3px;
             display: block;
             transition: transform 0.25s ease;
         }
@@ -494,9 +551,61 @@
 </head>
 <body>
 
-    <!-- Schermata Iniziale Chiara con Logo -->
-    <div id="splash-screen">
-        <img src="logo.png" alt="Logo Studio Fotografico">
+    <!-- Schermata Iniziale Natalizia: Stella che disegna un Albero di Natale -->
+    <div id="splash-screen" aria-hidden="true">
+        <div class="christmas-loader">
+            <svg viewBox="0 0 240 290">
+                <!-- Scintille -->
+                <circle class="sparkle-dot s1" cx="44" cy="112" r="2.8" />
+                <circle class="sparkle-dot s2" cx="198" cy="128" r="2.5" />
+                <circle class="sparkle-dot s3" cx="56" cy="215" r="2.4" />
+                <circle class="sparkle-dot s4" cx="186" cy="205" r="2.8" />
+
+                <!-- Sagoma dell'albero di Natale e tronco -->
+                <path class="tree-stroke" d="
+                    M 120 56
+                    L 78 116
+                    L 100 116
+                    L 58 174
+                    L 86 174
+                    L 44 232
+                    L 106 232
+                    L 106 258
+                    L 134 258
+                    L 134 232
+                    L 196 232
+                    L 154 174
+                    L 182 174
+                    L 140 116
+                    L 162 116
+                    Z
+                " />
+
+                <!-- Decorazione / ghirlanda dorata interna -->
+                <path class="tree-accent" d="
+                    M 102 106
+                    Q 120 118 138 106
+                    M 84 162
+                    Q 120 180 156 162
+                    M 70 218
+                    Q 120 238 170 218
+                " />
+
+                <!-- Stella in cima all'albero -->
+                <polygon class="top-star" fill="#D4A843" points="
+                    120,24
+                    126.2,36.8
+                    140.3,38.8
+                    130.1,48.7
+                    132.5,62.8
+                    120,56.1
+                    107.5,62.8
+                    109.9,48.7
+                    99.7,38.8
+                    113.8,36.8
+                " />
+            </svg>
+        </div>
     </div>
 
     <!-- Fiocchi di Neve a Schermo Intero -->
@@ -685,7 +794,7 @@
                 setTimeout(() => {
                     canvas.classList.add("active");
                     if (!animationId) drawFrame();
-                }, 7100);
+                }, 9000);
             }
 
             window.addEventListener("resize", () => {
@@ -728,7 +837,7 @@
 
         setTimeout(() => {
             swiper.slideToLoop(1, 12500);
-        }, 8600);
+        }, 11500);
 
         const fsSwiper = new Swiper("#fsSwiper", {
             slidesPerView: 1,
