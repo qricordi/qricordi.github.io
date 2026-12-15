@@ -42,7 +42,7 @@
             position: relative;
         }
 
-        /* --- 1. SCHERMATA INIZIALE NATALIZIA (ALBERO MORBIDO ~3/4 SCHERMO) --- */
+        /* --- 1. SCHERMATA INIZIALE NATALIZIA (ALBERO GRANDE ~3/4 SCHERMO + STELLA GUIDA) --- */
         #splash-screen {
             position: fixed;
             inset: 0;
@@ -55,19 +55,19 @@
             align-items: center;
             z-index: 99999;
             will-change: opacity;
-            animation: splashFadeOut 2.2s cubic-bezier(0.37, 0, 0.2, 1) 7.4s forwards;
+            animation: splashFadeOut 1.5s cubic-bezier(0.37, 0, 0.2, 1) 6.2s forwards;
         }
 
         .christmas-loader {
             position: relative;
-            width: min(86vw, 440px);
+            width: min(90vw, 460px);
             height: 75dvh;
             display: flex;
             justify-content: center;
             align-items: center;
             opacity: 0;
             will-change: opacity, transform, filter;
-            animation: loaderFluidCycle 7.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+            animation: loaderFluidCycle 6.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
         }
 
         .christmas-loader svg {
@@ -79,34 +79,44 @@
         .tree-stroke {
             fill: none;
             stroke: #3D5A45;
-            stroke-width: 3.4;
+            stroke-width: 3.6;
             stroke-linecap: round;
             stroke-linejoin: round;
-            stroke-dasharray: 1450;
-            stroke-dashoffset: 1450;
-            filter: drop-shadow(0 0 8px rgba(61, 90, 69, 0.14));
-            animation: drawTreeFluid 5.2s cubic-bezier(0.22, 0.08, 0.25, 1) 0.5s forwards;
+            stroke-dasharray: 1650;
+            stroke-dashoffset: 1650;
+            filter: drop-shadow(0 0 8px rgba(61, 90, 69, 0.16));
+            animation: drawTreeFluid 4.6s cubic-bezier(0.22, 0.06, 0.25, 1) 0.4s forwards;
         }
 
         .tree-accent {
             fill: none;
             stroke: #C69C46;
-            stroke-width: 2.2;
+            stroke-width: 2.3;
             stroke-linecap: round;
             stroke-linejoin: round;
-            stroke-dasharray: 650;
-            stroke-dashoffset: 650;
+            stroke-dasharray: 720;
+            stroke-dashoffset: 720;
             opacity: 0;
-            animation: drawAccentFluid 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) 3.4s forwards;
+            animation: drawAccentFluid 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) 2.7s forwards;
         }
 
         .top-star {
             transform-box: fill-box;
             transform-origin: center;
             opacity: 0;
-            transform: scale(0.35) rotate(-14deg);
-            filter: drop-shadow(0 0 12px rgba(212, 168, 67, 0.6));
-            animation: starFluidAppear 1.8s cubic-bezier(0.22, 1, 0.36, 1) 4.6s forwards, starGentleBreathe 3.2s ease-in-out 6.4s infinite;
+            transform: scale(0.3) rotate(-18deg);
+            filter: drop-shadow(0 0 14px rgba(212, 168, 67, 0.75));
+            animation: starFluidAppear 1.3s cubic-bezier(0.22, 1.25, 0.36, 1) 0.3s forwards, starGentleBreathe 2.6s ease-in-out 1.6s infinite;
+        }
+
+        .guide-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px rgba(212, 168, 67, 0.85));
+            offset-path: path("M 160 88 C 138 116, 108 136, 86 154 C 75 163, 79 175, 96 175 L 116 175 C 92 200, 62 222, 42 244 C 31 256, 37 268, 56 268 L 82 268 C 56 296, 34 318, 22 336 C 15 347, 23 358, 42 358 L 138 358 L 138 388 C 138 395, 143 400, 150 400 L 170 400 C 177 400, 182 395, 182 388 L 182 358 L 278 358 C 297 358, 305 347, 298 336 C 286 318, 264 296, 238 268 L 264 268 C 283 268, 289 256, 278 244 C 258 222, 228 200, 204 175 L 224 175 C 241 175, 245 163, 234 154 C 212 136, 182 116, 160 88 Z");
+            offset-rotate: 0deg;
+            animation: guideStarTravel 4.6s cubic-bezier(0.22, 0.06, 0.25, 1) 0.4s forwards;
         }
 
         .sparkle-dot {
@@ -116,42 +126,49 @@
             transform-origin: center;
         }
 
-        .sparkle-dot.s1 { animation: sparkleSoft 2.8s ease-in-out 1.4s infinite; }
-        .sparkle-dot.s2 { animation: sparkleSoft 3.1s ease-in-out 2.2s infinite; }
-        .sparkle-dot.s3 { animation: sparkleSoft 2.6s ease-in-out 3.0s infinite; }
-        .sparkle-dot.s4 { animation: sparkleSoft 3.3s ease-in-out 3.8s infinite; }
+        .sparkle-dot.s1 { animation: sparkleSoft 2.4s ease-in-out 1.0s infinite; }
+        .sparkle-dot.s2 { animation: sparkleSoft 2.7s ease-in-out 1.7s infinite; }
+        .sparkle-dot.s3 { animation: sparkleSoft 2.3s ease-in-out 2.4s infinite; }
+        .sparkle-dot.s4 { animation: sparkleSoft 2.8s ease-in-out 3.1s infinite; }
 
         @keyframes loaderFluidCycle {
-            0% { opacity: 0; filter: blur(10px); transform: scale(0.96); }
-            14% { opacity: 1; filter: blur(0px); transform: scale(0.99); }
-            82% { opacity: 1; filter: blur(0px); transform: scale(1.02); }
-            100% { opacity: 0; filter: blur(10px); transform: scale(1.04); }
+            0% { opacity: 0; filter: blur(8px); transform: scale(0.96); }
+            12% { opacity: 1; filter: blur(0px); transform: scale(1); }
+            84% { opacity: 1; filter: blur(0px); transform: scale(1.015); }
+            100% { opacity: 0; filter: blur(8px); transform: scale(1.03); }
         }
 
         @keyframes drawTreeFluid {
-            0% { stroke-dashoffset: 1450; }
+            0% { stroke-dashoffset: 1650; }
             100% { stroke-dashoffset: 0; }
         }
 
         @keyframes drawAccentFluid {
-            0% { opacity: 0; stroke-dashoffset: 650; }
-            25% { opacity: 0.9; }
+            0% { opacity: 0; stroke-dashoffset: 720; }
+            20% { opacity: 0.9; }
             100% { opacity: 0.9; stroke-dashoffset: 0; }
         }
 
         @keyframes starFluidAppear {
-            0% { opacity: 0; transform: scale(0.35) rotate(-14deg); }
+            0% { opacity: 0; transform: scale(0.3) rotate(-18deg); }
             100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
 
         @keyframes starGentleBreathe {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 9px rgba(212, 168, 67, 0.5)); }
-            50% { transform: scale(1.1); filter: drop-shadow(0 0 16px rgba(212, 168, 67, 0.8)); }
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(212, 168, 67, 0.6)); }
+            50% { transform: scale(1.12); filter: drop-shadow(0 0 18px rgba(212, 168, 67, 0.9)); }
+        }
+
+        @keyframes guideStarTravel {
+            0% { opacity: 0.95; offset-distance: 0%; transform: scale(0.85); }
+            8% { opacity: 1; transform: scale(1.1); }
+            92% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; offset-distance: 100%; transform: scale(0.5); }
         }
 
         @keyframes sparkleSoft {
             0%, 100% { opacity: 0; transform: scale(0.5); }
-            50% { opacity: 0.9; transform: scale(1.2); }
+            50% { opacity: 0.95; transform: scale(1.25); }
         }
 
         @keyframes splashFadeOut {
@@ -182,7 +199,7 @@
             opacity: 1;
         }
 
-        /* --- 2. INTESTAZIONE HOME (CASCATA RALLENTATA) --- */
+        /* --- 2. INTESTAZIONE HOME (CASCATA RALLENTATA SENZA VUOTI) --- */
         header {
             text-align: center;
             padding: 26px 12px 4px;
@@ -207,7 +224,7 @@
             filter: blur(8px);
             transform: translate3d(0, 16px, 0);
             will-change: opacity, filter, transform;
-            animation: titleFluidIn 3.2s cubic-bezier(0.22, 1, 0.36, 1) 8.2s forwards;
+            animation: titleFluidIn 3.0s cubic-bezier(0.22, 1, 0.36, 1) 6.3s forwards;
         }
 
         @keyframes titleFluidIn {
@@ -229,7 +246,7 @@
             filter: blur(8px);
             transform: translate3d(0, 16px, 0);
             will-change: opacity, filter, transform;
-            animation: titleFluidIn 3.2s cubic-bezier(0.22, 1, 0.36, 1) 9.0s forwards;
+            animation: titleFluidIn 3.0s cubic-bezier(0.22, 1, 0.36, 1) 7.1s forwards;
         }
 
         header p.hero-year {
@@ -243,7 +260,7 @@
             opacity: 0;
             transform: translate3d(0, 16px, 0);
             will-change: opacity, transform;
-            animation: fluidRise 3.0s cubic-bezier(0.22, 1, 0.36, 1) 9.8s forwards;
+            animation: fluidRise 2.8s cubic-bezier(0.22, 1, 0.36, 1) 7.9s forwards;
         }
 
         /* --- 3. GALLERIA FOTOGRAFICA PRINCIPALE --- */
@@ -299,7 +316,7 @@
             opacity: 0;
             transform: translate3d(0, 16px, 0);
             will-change: opacity, transform;
-            animation: fluidRise 3.2s cubic-bezier(0.22, 1, 0.36, 1) 10.6s forwards;
+            animation: fluidRise 3.0s cubic-bezier(0.22, 1, 0.36, 1) 8.7s forwards;
         }
 
         .photo-card img {
@@ -344,7 +361,7 @@
             opacity: 0;
             visibility: hidden;
             will-change: opacity, transform;
-            animation: fluidRiseInteractive 3.0s cubic-bezier(0.22, 1, 0.36, 1) 11.5s forwards;
+            animation: fluidRiseInteractive 2.8s cubic-bezier(0.22, 1, 0.36, 1) 9.6s forwards;
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
@@ -361,7 +378,7 @@
             opacity: 0;
             visibility: hidden;
             will-change: opacity, transform;
-            animation: fluidRiseInteractive 3.0s cubic-bezier(0.22, 1, 0.36, 1) 12.4s forwards;
+            animation: fluidRiseInteractive 2.8s cubic-bezier(0.22, 1, 0.36, 1) 10.5s forwards;
         }
 
         @keyframes fluidRise {
@@ -374,7 +391,7 @@
             100% { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); pointer-events: auto; }
         }
 
-        /* --- 5. OVERLAY GALLERIA FOTOGRAFICA --- */
+        /* --- 5. OVERLAY GALLERIA FOTOGRAFICA (SPAZIO RIDOTTO + ANGOLI LEGGERMENTE ARROTONDATI) --- */
         #grid-overlay {
             position: fixed;
             inset: 0;
@@ -399,7 +416,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 16px 14px;
+            padding: 16px 12px 12px;
             background-color: #FBF9F5;
             flex-shrink: 0;
             z-index: 2;
@@ -440,11 +457,11 @@
             min-height: 0;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            padding: 6px 10px 28px;
+            padding: 4px 6px 24px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             grid-auto-rows: auto;
-            gap: 8px;
+            gap: 4px;
             align-content: start;
             position: relative;
             z-index: 2;
@@ -456,7 +473,7 @@
             height: 0;
             padding-bottom: 100%;
             overflow: hidden;
-            border-radius: 10px;
+            border-radius: 6px;
             background-color: #EFECE6;
             cursor: pointer;
         }
@@ -471,7 +488,7 @@
             max-height: none;
             object-fit: cover;
             object-position: center;
-            border-radius: 10px;
+            border-radius: 6px;
             transform: none;
             display: block;
             transition: opacity 0.2s ease;
@@ -559,7 +576,7 @@
 </head>
 <body>
 
-    <!-- Schermata Iniziale Natalizia: Albero Morbido e Fluido -->
+    <!-- Schermata Iniziale Natalizia: Albero Morbido ~3/4 Schermo + Stella Guida -->
     <div id="splash-screen" aria-hidden="true">
         <div class="christmas-loader">
             <svg viewBox="0 0 320 420">
@@ -633,6 +650,9 @@
                     C 154 33, 156 30, 160 30
                     Z
                 " />
+
+                <!-- Piccola stella luminosa che percorre il contorno dell'albero -->
+                <circle class="guide-star" cx="0" cy="0" r="5" fill="#E8BE5A" />
             </svg>
         </div>
     </div>
@@ -823,7 +843,7 @@
                 setTimeout(() => {
                     canvas.classList.add("active");
                     if (!animationId) drawFrame();
-                }, 10600);
+                }, 8700);
             }
 
             window.addEventListener("resize", () => {
@@ -866,14 +886,14 @@
 
         setTimeout(() => {
             swiper.slideToLoop(1, 12500);
-        }, 13400);
+        }, 11500);
 
         const fsSwiper = new Swiper("#fsSwiper", {
             slidesPerView: 1,
             spaceBetween: 0,
             centeredSlides: true,
             zoom: {
-                maxRatio: 4,
+                maxRatio: 3,
                 minRatio: 1,
                 toggle: true
             },
@@ -926,7 +946,7 @@
                 fsSlide.className = "swiper-slide";
                 fsSlide.innerHTML = `
                     <div class="swiper-zoom-container">
-                        <img src="${src}" alt="Foto ${idx + 1}" loading="lazy" decoding="async">
+                        <img src="${src}" alt="Foto ${idx + 1}" loading="eager" decoding="async">
                     </div>
                 `;
                 fsWrapper.appendChild(fsSlide);
