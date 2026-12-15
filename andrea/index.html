@@ -587,7 +587,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        /* --- STELLINE DAL CENTRO IN CERCHIO AMPIO FINO AI BORDI LATERALI + SCINTILLE --- */
+        /* --- STELLINE DAL CENTRO IN CERCHIO FINO AI BORDI LATERALI CON DISSOLVENZA PRIMA DEL BORDO --- */
         (function initCenterOutwardStars() {
             const canvas = document.getElementById("burst-canvas");
             if (!canvas) return;
@@ -615,32 +615,47 @@
                 const cy = height * 0.48;
                 const starCount = 12;
 
-                // Raggio circolare quasi fino ai bordi sinistro e destro mantenendo un cerchio uniforme
-                const maxRadius = Math.max(70, Math.min(cx, width - cx) - 10);
-                const circleRadius = maxRadius * 0.99;
+                // Raggio circolare che arriva quasi al bordo sinistro e destro
+                const edgeRadius = Math.max(60, Math.min(cx, width - cx) - 4);
 
                 stars = Array.from({ length: starCount }, (_, i) => {
-                    const angle = (Math.PI * 2 * i) / starCount + (Math.random() - 0.5) * 0.08;
+                    const angle = (Math.PI * 2 * i) / starCount + (Math.random() - 0.5) * 0.06;
                     const cosA = Math.cos(angle);
                     const sinA = Math.sin(angle);
 
-                    // Piccola variazione uniforme su tutti gli assi per preservare la forma circolare
-                    const jitter = 0.98 + Math.random() * 0.02;
-                    const targetX = cosA * circleRadius * jitter;
-                    const targetY = sinA * circleRadius * jitter;
+                    const radius = 6 + Math.random() * 4.5;
+                    const targetX = cosA * edgeRadius;
+                    const targetY = sinA * edgeRadius;
 
                     return {
                         x: cx,
                         y: cy,
+                        cx: cx,
+                        cy: cy,
                         vx: targetX / 84,
                         vy: targetY / 84,
-                        radius: 6 + Math.random() * 4.5,
+                        edgeRadius: edgeRadius,
+                        radius: radius,
                         rotation: Math.random() * Math.PI * 2,
                         rotSpeed: (Math.random() - 0.5) * 0.045,
                         alpha: 1,
                         delay: i * 55
                     };
                 });
+            }
+
+            function getEdgeFadeAlpha(st) {
+                const dx = st.x - st.cx;
+                const dy = st.y - st.cy;
+                const dist = Math.hypot(dx, dy);
+                const safeLimit = Math.max(20, st.edgeRadius - st.radius * 1.4);
+                const fadeStart = safeLimit * 0.78;
+
+                if (dist <= fadeStart) return 1;
+                if (dist >= safeLimit) return 0;
+
+                const t = (dist - fadeStart) / (safeLimit - fadeStart);
+                return Math.max(0, 1 - t * t);
             }
 
             function drawFourPointStar(x, y, r, rot, alpha) {
@@ -679,12 +694,13 @@
 
                     st.x += st.vx;
                     st.y += st.vy;
-                    st.vx *= 0.992;
-                    st.vy *= 0.992;
                     st.rotation += st.rotSpeed;
-                    st.alpha = Math.max(0, 1 - elapsed / 3600);
 
-                    if (st.alpha > 0.02 && Math.random() < 0.72) {
+                    const edgeAlpha = getEdgeFadeAlpha(st);
+                    const timeAlpha = Math.max(0, 1 - elapsed / 3800);
+                    st.alpha = Math.min(edgeAlpha, timeAlpha);
+
+                    if (st.alpha > 0.04 && Math.random() < 0.72) {
                         trailSparks.push({
                             x: st.x + (Math.random() - 0.5) * 5,
                             y: st.y + (Math.random() - 0.5) * 5,
@@ -692,7 +708,7 @@
                             vy: (Math.random() - 0.5) * 0.45 + 0.1,
                             size: 1.2 + Math.random() * 2.1,
                             alpha: st.alpha * 0.88,
-                            decay: 0.013 + Math.random() * 0.011,
+                            decay: 0.015 + Math.random() * 0.012,
                             gold: Math.random() > 0.3
                         });
                     }
@@ -904,7 +920,7 @@
 
         swiper.autoplay.stop();
 
-        // Il carosello inizia a muoversi esattamente quando compare il pulsante "Esplora le foto" (5450ms)
+        // Il carosello inizia a muoversi mezzo secondo dopo la comparsa del pulsante "Esplora le foto" (5450ms + 500ms = 5950ms)
         let carouselStarted = false;
         function startCarouselMotion() {
             if (carouselStarted) return;
@@ -914,9 +930,11 @@
 
         const exploreBtn = document.getElementById("explore-photos-btn");
         if (exploreBtn) {
-            exploreBtn.addEventListener("animationstart", startCarouselMotion, { once: true });
+            exploreBtn.addEventListener("animationstart", () => {
+                setTimeout(startCarouselMotion, 500);
+            }, { once: true });
         }
-        setTimeout(startCarouselMotion, 5450);
+        setTimeout(startCarouselMotion, 5950);
 
         const fsSwiper = new Swiper("#fsSwiper", {
             slidesPerView: 1,
