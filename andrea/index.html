@@ -297,7 +297,7 @@
             display: none;
             flex-direction: column;
             opacity: 0;
-            transition: opacity 0.45s ease;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
             padding-top: env(safe-area-inset-top);
             padding-bottom: env(safe-area-inset-bottom);
         }
@@ -372,9 +372,9 @@
             background-color: #EFECE6;
             cursor: pointer;
             opacity: 0;
-            transform: translate3d(0, 12px, 0);
+            transform: translate3d(0, 16px, 0);
             will-change: opacity, transform;
-            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1), transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         #grid-overlay.active .ios-grid-item.cascade-in {
@@ -587,7 +587,6 @@
                 const cy = height * 0.48;
                 const starCount = 12;
 
-                // Con damping 0.992 in ~150 frame la somma dei passi è ~86 * v0
                 const sideHalfSpan = Math.max(70, Math.min(cx, width - cx) - 10);
                 const circleRadius = sideHalfSpan * 0.96;
 
@@ -922,12 +921,14 @@
             }
 
             requestAnimationFrame(() => {
-                items.forEach((item, idx) => {
-                    const delay = Math.min(idx * 35, 420);
-                    const timerId = setTimeout(() => {
-                        item.classList.add("cascade-in");
-                    }, delay);
-                    gridCascadeTimers.push(timerId);
+                requestAnimationFrame(() => {
+                    items.forEach((item, idx) => {
+                        const delay = 140 + Math.min(idx * 130, 1500);
+                        const timerId = setTimeout(() => {
+                            item.classList.add("cascade-in");
+                        }, delay);
+                        gridCascadeTimers.push(timerId);
+                    });
                 });
             });
         }
