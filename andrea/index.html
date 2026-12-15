@@ -125,7 +125,7 @@
         /* --- 2. INTESTAZIONE HOME --- */
         header {
             text-align: center;
-            padding: 34px 12px 4px;
+            padding: 30px 12px 4px;
             flex-shrink: 0;
             position: relative;
             z-index: 2;
@@ -134,14 +134,19 @@
             align-items: center;
         }
 
-        header h1 {
+        header h1,
+        .hero-name {
             font-family: 'Alex Brush', cursive;
             font-size: clamp(2.6rem, 10.5vw, 4.4rem);
             white-space: nowrap;
             color: #3A3532;
             font-weight: normal;
-            line-height: 1.15;
+            line-height: 1.1;
             padding: 0 8px;
+            text-align: center;
+        }
+
+        header h1 {
             opacity: 0;
             filter: blur(6px);
             transform: translate3d(0, 12px, 0);
@@ -155,18 +160,13 @@
         }
 
         .hero-name {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 500;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #5C554C;
-            text-align: center;
-            margin-top: 6px;
+            color: #262220;
+            margin-top: 2px;
             opacity: 0;
+            filter: blur(6px);
             transform: translate3d(0, 12px, 0);
-            will-change: opacity, transform;
-            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.2s forwards;
+            will-change: opacity, filter, transform;
+            animation: titleFluidIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.2s forwards;
         }
 
         header p.hero-year {
@@ -175,7 +175,7 @@
             letter-spacing: 3.5px;
             color: #8C857B;
             text-align: center;
-            margin-top: 4px;
+            margin-top: 12px;
             opacity: 0;
             transform: translate3d(0, 12px, 0);
             will-change: opacity, transform;
@@ -199,7 +199,7 @@
         .swiper.mySwiper {
             width: 100%;
             height: 100%;
-            max-height: 60dvh;
+            max-height: 58dvh;
             padding: 0 24px;
             position: relative;
             z-index: 2;
@@ -242,7 +242,7 @@
             width: auto;
             max-width: 100%;
             height: auto;
-            max-height: 55dvh;
+            max-height: 53dvh;
             object-fit: contain;
             border-radius: 4px;
             display: block;
@@ -548,7 +548,7 @@
                 </svg>
             </button>
             <div class="fullscreen-top-right">
-                <span class="fullscreen-counter" id="fs-counter">1 / 1</span>
+                <span class="fullscreen-counter" id="fs-counter">1 / 17</span>
                 <button class="share-btn" onclick="shareCurrentPhoto()" aria-label="Condividi foto">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
@@ -567,31 +567,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        const momentsData = [
-            {
-                title: "L'ATTESA",
-                photos: ["foto1.jpg", "foto2.jpg"]
-            },
-            {
-                title: "IL SÌ",
-                photos: ["foto3.jpg", "foto4.jpg"]
-            },
-            {
-                title: "CALICI & SORRISI",
-                photos: ["foto5.jpg"]
-            },
-            {
-                title: "IL TAGLIO DELLA TORTA",
-                photos: ["foto6.jpg"]
-            },
-            {
-                title: "IL NOSTRO FILM",
-                photos: ["foto7.jpg"],
-                isFilm: true
-            }
-        ];
-
-        const photos = momentsData.flatMap(m => m.photos);
+        const photos = Array.from({ length: 17 }, (_, i) => `foto${i + 1}.jpg`);
 
         const mainWrapper = document.getElementById("main-swiper-wrapper");
         const fsWrapper = document.getElementById("fs-swiper-wrapper");
