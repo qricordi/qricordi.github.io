@@ -405,20 +405,6 @@
             z-index: 2;
         }
 
-        .grid-header-title {
-            font-family: 'Alex Brush', cursive;
-            font-size: clamp(2.1rem, 8.5vw, 2.8rem);
-            color: #3A3532;
-            font-weight: normal;
-            line-height: 1.1;
-        }
-
-        .grid-header-right {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
         .grid-badge-btn {
             background-color: #ffffff;
             border: 1px solid #E2DBD0;
@@ -464,7 +450,7 @@
         }
 
         .ios-grid-item {
-            position: relative;
+            display: block;
             width: 100%;
             aspect-ratio: 1 / 1;
             overflow: hidden;
@@ -474,16 +460,18 @@
         }
 
         .ios-grid-item img {
-            position: static;
+            display: block;
             width: 100%;
             height: 100%;
+            max-width: none;
+            max-height: none;
             object-fit: cover;
             object-position: center;
-            display: block;
-            transition: transform 0.2s ease;
+            transform: none;
+            transition: opacity 0.2s ease;
         }
 
-        .ios-grid-item:active img { transform: scale(0.96); }
+        .ios-grid-item:active img { opacity: 0.85; }
 
         /* --- 6. VISTA A SCHERMO INTERO + PINCH TO ZOOM --- */
         #fullscreen-overlay {
@@ -679,14 +667,11 @@
     <!-- Overlay Galleria Fotografica Diretta -->
     <div id="grid-overlay">
         <div class="grid-header">
-            <div class="grid-header-right">
-                <button class="header-back-btn" id="header-back-btn" onclick="closePhotoGallery()" aria-label="Torna alla home">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="15 18 9 12 15 6"></polyline>
-                    </svg>
-                </button>
-                <span class="grid-header-title">Andrea</span>
-            </div>
+            <button class="header-back-btn" id="header-back-btn" onclick="closePhotoGallery()" aria-label="Torna alla home">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
             <button class="grid-badge-btn" type="button" onclick="closePhotoGallery()">GALLERIA</button>
         </div>
         <div class="ios-grid" id="ios-grid"></div>
