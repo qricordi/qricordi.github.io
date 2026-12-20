@@ -1,56 +1,3 @@
- Gemini
-Nuova chat
-Raccolta
-Pianificato
-Personalizza
-Altro
-Nuovo notebook
-La cronologia di Gemini è disattivata
-Attivala qui
-Attività
-Mondragone, Italia Dal tuo indirizzo IP
-Conversazione con Gemini
-
-ho un repository github con questo index
-
-Apporta questa modifiche: quando si apre una foto a schermo intero sostituisci il pulsante "condividi" con "scarica tutte le foto" per salvarle nella galleria dello smartphone.
-
-Aggiungi la possibilità di effettuare un pinch to zoom mentre si visualizzano le foto a schermo intero.
-
-Fai in modo che quando si visualizza una foto a schermo intero, ruotando lo smartphone si passa alla modalità schermo intero con sfondo nero e scompaiono tutti gli elementi (si vede soltanto la fotografia a schemo intero senza distrazioni e pulsanti). Riposizionando il telefono in verticale si ritorna alla visualizzazione normale con il contatore di foto come è adesso.
-
-Ho aggiornato il file index.html con tutte le modifiche richieste:
-
-    Pulsante "Scarica tutte le foto": sostituito il pulsante Condividi nella vista a schermo intero con downloadAllPhotos(). Recupera tutte le foto (foto1.jpg – foto17.jpg) e, ove supportato dallo smartphone (iOS/Android), apre il foglio di condivisione nativo con i file (con fallback a blocchi in caso di limiti del dispositivo) per salvarle in galleria; su desktop o browser senza supporto esegue il download sequenziale.
-
-    Pinch to zoom: abilitato il modulo zoom di Swiper 11 (fino a 4x, con doppio tocco per il toggle e reset automatico al cambio slide, alla chiusura o alla rotazione) avvolgendo le immagini della vista a schermo intero in .swiper-zoom-container.
-
-    Modalità immersiva nera in orizzontale: aggiunta la gestione dell'orientamento (syncFullscreenOrientation() e classe .landscape-immersive su #fullscreen-overlay). Quando la vista a schermo intero è aperta e ruoti il telefono in orizzontale, lo sfondo diventa nero (#000000, incluso theme-color), si nascondono barra superiore, toast e nevicata mostrando solo la foto intera (object-fit: contain); riportandolo in verticale torna alla visualizzazione normale con il contatore.
-
-Icona HTML
-index
- HTML 
-
-nella modalità orizzontale a schermo intero posso effettuare lo stesso il pinch to zoom?
-
-Sì: anche nella modalità orizzontale nera puoi fare pinch to zoom (e doppio tocco per ingrandire/ridurre), perché il modulo zoom di Swiper resta attivo su .swiper-zoom-container.
-
-Per evitare che il cambio di orientamento o lo scorrimento causino problemi in orizzontale, nell'index.html aggiornato ho curato tre dettagli:
-
-    Dimensioni <img> senza forzature: in .landscape-immersive l'immagine usa width: auto; height: auto; max-width: 100vw; max-height: 100dvh; object-fit: contain;, così Swiper calcola correttamente i limiti dello zoom.
-
-    Blocco swipe durante lo zoom: l'evento zoomChange imposta swiper.allowTouchMove = scale <= 1, così quando ingrandisci una foto puoi spostarla senza cambiare slide per sbaglio.
-
-    Riallineamento alla rotazione: syncFullscreenOrientation() azzera lo zoom se era attivo, aggiorna lo slider e riattiva fsSwiper.zoom.enable().
-
-Icona HTML
-index
- HTML 
-
-
-Gemini è un'AI e può fare errori, anche in merito a persone. La tua privacy e GeminiSi apre in una nuova finestra
-Analisi in corso…
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -145,6 +92,11 @@ Analisi in corso…
 
         #snow-canvas.active {
             opacity: 1;
+        }
+
+        body.fs-landscape-active #snow-canvas {
+            opacity: 0 !important;
+            visibility: hidden;
         }
 
         /* --- 2. INTESTAZIONE HOME --- */
@@ -453,7 +405,7 @@ Analisi in corso…
 
         #grid-overlay .ios-grid-item:active img { opacity: 0.85; }
 
-        /* --- 6. VISTA A SCHERMO INTERO (STILE iOS SENZA BORDI BIANCHI LATERALI) --- */
+        /* --- 6. VISTA A SCHERMO INTERO (STILE iOS + PINCH TO ZOOM + LANDSCAPE NERO) --- */
         #fullscreen-overlay {
             position: fixed;
             inset: 0;
@@ -466,7 +418,7 @@ Analisi in corso…
             opacity: 0;
             visibility: hidden;
             filter: none;
-            transition: opacity 0.22s cubic-bezier(0.25, 0.85, 0.35, 1), visibility 0.22s cubic-bezier(0.25, 0.85, 0.35, 1);
+            transition: opacity 0.22s cubic-bezier(0.25, 0.85, 0.35, 1), visibility 0.22s cubic-bezier(0.25, 0.85, 0.35, 1), background-color 0.25s ease;
             padding-top: env(safe-area-inset-top);
             padding-bottom: env(safe-area-inset-bottom);
         }
@@ -487,11 +439,12 @@ Analisi in corso…
             justify-content: space-between;
             align-items: center;
             z-index: 60010;
+            transition: opacity 0.2s ease;
         }
 
         .fullscreen-top-right { display: flex; align-items: center; gap: 10px; }
 
-        .back-icon-btn, .share-btn {
+        .back-icon-btn, .download-all-btn {
             background-color: rgba(255, 255, 255, 0.95);
             border: 1px solid rgba(215, 208, 196, 0.85);
             box-shadow: 0 3px 10px rgba(60, 50, 40, 0.05);
@@ -501,13 +454,24 @@ Analisi in corso…
             justify-content: center;
             align-items: center;
             cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
         }
 
         .back-icon-btn { width: 38px; height: 38px; border-radius: 50%; }
         .back-icon-btn svg { width: 18px; height: 18px; stroke: #4A433D; }
 
-        .share-btn { height: 36px; padding: 0 14px; font-size: 0.72rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; gap: 6px; }
-        .share-btn svg { width: 14px; height: 14px; stroke: #4A433D; }
+        .download-all-btn {
+            height: 36px;
+            padding: 0 13px;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .download-all-btn svg { width: 14px; height: 14px; stroke: #4A433D; flex-shrink: 0; }
+        .download-all-btn:disabled { opacity: 0.65; cursor: wait; }
 
         .fullscreen-counter { color: #7A7268; font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; }
 
@@ -530,11 +494,6 @@ Analisi in corso…
         }
         .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        body.fs-landscape-active #snow-canvas {
-            opacity: 0 !important;
-            visibility: hidden;
-        }
-
         .fullscreen-swiper {
             width: 100vw;
             height: 100%;
@@ -549,19 +508,8 @@ Analisi in corso…
             align-items: center;
             width: 100vw;
             padding: 54px 0 16px;
+            overflow: hidden;
         }
-        .fullscreen-swiper img {
-            width: 100vw;
-            max-width: 100vw;
-            height: auto;
-            max-height: 86dvh;
-            object-fit: cover;
-            filter: none;
-            display: block;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-
         .fullscreen-swiper .swiper-zoom-container {
             width: 100%;
             height: 100%;
@@ -571,9 +519,20 @@ Analisi in corso…
             touch-action: none;
         }
         .fullscreen-swiper img {
+            width: 100vw;
+            max-width: 100vw;
+            height: auto;
+            max-height: 86dvh;
+            object-fit: contain;
+            filter: none;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
             transform-origin: center center;
             will-change: transform;
         }
+
+        /* Modalità immersiva nera quando il telefono è in orizzontale durante la vista a schermo intero */
         #fullscreen-overlay.landscape-immersive {
             background-color: #000000 !important;
             padding-top: 0 !important;
@@ -670,9 +629,9 @@ Analisi in corso…
                 <span class="fullscreen-counter" id="fs-counter">1 / 17</span>
                 <button class="download-all-btn" id="download-all-btn" onclick="downloadAllPhotos()" aria-label="Scarica tutte le foto">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                        <polyline points="16 6 12 2 8 6"></polyline>
-                        <line x1="12" y1="2" x2="12" y2="15"></line>
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
                     </svg>
                     Scarica tutte le foto
                 </button>
@@ -681,7 +640,7 @@ Analisi in corso…
         <div class="swiper fullscreen-swiper" id="fsSwiper">
             <div class="swiper-wrapper" id="fs-swiper-wrapper"></div>
         </div>
-        <div class="share-toast" id="share-toast">Link copiato</div>
+        <div class="share-toast" id="share-toast">Download avviato</div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -713,8 +672,6 @@ Analisi in corso…
                 const cx = width * 0.5;
                 const cy = height * 0.48;
                 const starCount = 12;
-
-                // Raggio circolare che arriva quasi al bordo sinistro e destro
                 const edgeRadius = Math.max(60, Math.min(cx, width - cx) - 4);
 
                 stars = Array.from({ length: starCount }, (_, i) => {
@@ -870,6 +827,7 @@ Analisi in corso…
         const fsWrapper = document.getElementById("fs-swiper-wrapper");
         const iosGrid = document.getElementById("ios-grid");
         const gridOverlay = document.getElementById("grid-overlay");
+        const fsOverlay = document.getElementById("fullscreen-overlay");
 
         let hasCompletedRampUp = false;
         let gridCascadeTimers = [];
@@ -898,7 +856,11 @@ Analisi in corso…
 
                 const fsSlide = document.createElement("div");
                 fsSlide.className = "swiper-slide";
-                fsSlide.innerHTML = `<div class="swiper-zoom-container"><img src="${src}" alt="Foto ${index + 1}" loading="eager" decoding="async"></div>`;
+                fsSlide.innerHTML = `
+                    <div class="swiper-zoom-container">
+                        <img src="${src}" alt="Foto ${index + 1}" loading="eager" decoding="async">
+                    </div>
+                `;
                 fsFragment.appendChild(fsSlide);
             });
 
@@ -1019,7 +981,6 @@ Analisi in corso…
 
         swiper.autoplay.stop();
 
-        // Il carosello inizia a muoversi mezzo secondo dopo la comparsa del pulsante "Esplora le foto" (5450ms + 500ms = 5950ms)
         let carouselStarted = false;
         function startCarouselMotion() {
             if (carouselStarted) return;
@@ -1070,8 +1031,7 @@ Analisi in corso…
             }
         });
 
-        const fsOverlay = document.getElementById("fullscreen-overlay");
-
+        /* --- GESTIONE ORIENTAMENTO (SCHERMO NERO SENZA DISTRAZIONI IN ORIZZONTALE) --- */
         function isLandscapeOrientation() {
             if (window.matchMedia) {
                 return window.matchMedia("(orientation: landscape)").matches && window.innerWidth > window.innerHeight;
@@ -1080,11 +1040,11 @@ Analisi in corso…
         }
 
         function syncFullscreenOrientation() {
-            const isOpen = fsOverlay && fsOverlay.classList.contains("active");
+            const isOpen = fsOverlay.classList.contains("active");
             const landscape = isOpen && isLandscapeOrientation();
             const themeMeta = document.getElementById("theme-meta");
 
-            if (fsOverlay) fsOverlay.classList.toggle("landscape-immersive", landscape);
+            fsOverlay.classList.toggle("landscape-immersive", landscape);
             document.body.classList.toggle("fs-landscape-active", landscape);
 
             if (themeMeta) {
@@ -1172,17 +1132,21 @@ Analisi in corso…
         }
 
         function openFullscreen(index) {
-            const overlay = document.getElementById('fullscreen-overlay');
+            if (fsSwiper.zoom && fsSwiper.zoom.scale > 1) {
+                fsSwiper.zoom.out();
+            }
+            fsOverlay.classList.add('active');
             fsSwiper.update();
             fsSwiper.slideTo(index, 0);
             updateCounter(index);
-            overlay.classList.add('active');
             syncFullscreenOrientation();
         }
 
         function closeFullscreen() {
-            if (fsSwiper.zoom && fsSwiper.zoom.scale > 1) fsSwiper.zoom.out();
-            document.getElementById('fullscreen-overlay').classList.remove('active');
+            if (fsSwiper.zoom && fsSwiper.zoom.scale > 1) {
+                fsSwiper.zoom.out();
+            }
+            fsOverlay.classList.remove('active');
             syncFullscreenOrientation();
         }
 
@@ -1193,13 +1157,13 @@ Analisi in corso…
             clearTimeout(window.shareToastTimeout);
             window.shareToastTimeout = setTimeout(() => {
                 toast.classList.remove('show');
-            }, 2200);
+            }, 2600);
         }
 
-        
         async function downloadAllPhotos() {
             const btn = document.getElementById('download-all-btn');
             if (!btn || btn.disabled) return;
+
             btn.disabled = true;
             showToast("Preparazione foto...");
 
@@ -1213,7 +1177,9 @@ Analisi in corso…
                     const response = await fetch(photoUrl, { cache: "no-store" });
                     if (!response.ok) continue;
                     const blob = await response.blob();
-                    files.push(new File([blob], fileName, { type: blob.type || "image/jpeg" }));
+                    const mimeType = blob.type || "image/jpeg";
+                    const file = new File([blob], fileName, { type: mimeType });
+                    files.push(file);
                     fetchedEntries.push({ fileName, blob });
                 } catch (err) {}
             }
@@ -1226,7 +1192,10 @@ Analisi in corso…
 
             if (navigator.share && navigator.canShare && navigator.canShare({ files })) {
                 try {
-                    await navigator.share({ title: "Il mio primo Natale - Andrea (2026)", files });
+                    await navigator.share({
+                        title: "Il mio primo Natale - Andrea (2026)",
+                        files
+                    });
                     btn.disabled = false;
                     showToast("Foto pronte per il salvataggio");
                     return;
@@ -1241,7 +1210,10 @@ Analisi in corso…
                         const chunk = files.slice(i, i + chunkSize);
                         if (navigator.canShare({ files: chunk })) {
                             try {
-                                await navigator.share({ title: "Il mio primo Natale - Andrea (2026)", files: chunk });
+                                await navigator.share({
+                                    title: "Il mio primo Natale - Andrea (2026)",
+                                    files: chunk
+                                });
                                 sharedAny = true;
                             } catch (chunkErr) {
                                 if (chunkErr && chunkErr.name === "AbortError") break;
@@ -1266,16 +1238,12 @@ Analisi in corso…
                 link.click();
                 document.body.removeChild(link);
                 setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-                await new Promise((r) => setTimeout(r, 180));
+                await new Promise((resolve) => setTimeout(resolve, 180));
             }
 
             btn.disabled = false;
             showToast(`Scaricate ${fetchedEntries.length} foto`);
         }
-
     </script>
 </body>
 </html>
-
-index.html
-Visualizzazione di index.html.
