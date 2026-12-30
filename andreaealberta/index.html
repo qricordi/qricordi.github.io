@@ -57,13 +57,79 @@
             animation: splashFadeOut 1.8s cubic-bezier(0.4, 0, 0.2, 1) 5.2s forwards;
         }
 
-        #splash-screen img {
+        .logo-anim-box {
+            position: relative;
             max-width: 82%;
             max-height: 245px;
-            object-fit: contain;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             opacity: 0;
             will-change: opacity, transform, filter;
             animation: logoLinearZoom 6.2s linear 0.4s forwards;
+        }
+
+        .logo-anim-box img {
+            max-width: 100%;
+            max-height: 245px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Riflesso lucido dinamico mascherato sulla sagoma del logo SVG */
+        .logo-shine-mask {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            -webkit-mask-image: url("logo.svg");
+            mask-image: url("logo.svg");
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+        }
+
+        .logo-shine-mask::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -130%;
+            width: 65%;
+            height: 180%;
+            background: linear-gradient(
+                115deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.18) 35%,
+                rgba(255, 255, 255, 0.85) 50%,
+                rgba(255, 255, 255, 0.18) 65%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-18deg);
+            opacity: 0;
+            will-change: transform, opacity;
+            animation: shineSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
+        }
+
+        @keyframes shineSweep {
+            0% {
+                left: -120%;
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                left: 170%;
+                opacity: 0;
+            }
         }
 
         @keyframes logoLinearZoom {
@@ -622,7 +688,10 @@
 
     <!-- Schermata Iniziale Chiara con Logo -->
     <div id="splash-screen">
-        <img src="logo.png" alt="Logo Studio Fotografico">
+        <div class="logo-anim-box">
+            <img src="logo.svg" alt="Logo Studio Fotografico">
+            <div class="logo-shine-mask" aria-hidden="true"></div>
+        </div>
     </div>
 
     <!-- Intestazione Home -->
