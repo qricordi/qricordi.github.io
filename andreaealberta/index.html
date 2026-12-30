@@ -51,26 +51,26 @@
             z-index: 2;
         }
         .shine-overlay::after {
-            content: ""; position: absolute; top: -65%; left: -140%; width: 78%; height: 230%;
+            content: ""; position: absolute; top: -65%; left: -120%; width: 120%; height: 230%;
             background: linear-gradient(
                 112deg,
                 rgba(255,255,255,0) 0%,
-                rgba(255,255,255,0.20) 36%,
-                rgba(255,255,255,0.82) 50%,
-                rgba(255,255,255,0.20) 64%,
+                rgba(255,255,255,0.16) 28%,
+                rgba(255,255,255,0.68) 50%,
+                rgba(255,255,255,0.16) 72%,
                 rgba(255,255,255,0) 100%
             );
             transform: skewX(-16deg); opacity: 0; will-change: transform, opacity;
             mix-blend-mode: screen;
-            /* Blur in uscita inizia a ~5.05s: parte poco prima (4.15s) e finisce proprio sull'attacco del blur */
-            animation: logoShineBeforeBlurOut 1.15s cubic-bezier(0.35, 0, 0.25, 1) 4.15s forwards;
+            /* Traversata lenta (~2.2s lineari) che si chiude poco prima del blur in uscita (~5.05s) */
+            animation: logoShineSlowGlide 2.2s linear 2.95s forwards;
         }
-        @keyframes logoShineBeforeBlurOut {
-            0% { left: -135%; opacity: 0; }
-            22% { opacity: 0.9; }
-            55% { opacity: 1; }
-            85% { opacity: 0.55; }
-            100% { left: 165%; opacity: 0; }
+        @keyframes logoShineSlowGlide {
+            0% { left: -125%; opacity: 0; }
+            12% { opacity: 0.85; }
+            50% { opacity: 0.95; }
+            88% { opacity: 0.45; }
+            100% { left: 135%; opacity: 0; }
         }
         @keyframes logoLinearZoom {
             0% { opacity: 0; filter: blur(16px); transform: scale(0.96); }
@@ -609,7 +609,6 @@
             homeCascadeStarted = true;
             requestAnimationFrame(() => {
                 document.body.classList.add("home-cascade-ready");
-                // Avvia il movimento del carosello solo dopo la cascata iniziale (2.5s + 2.0s ~ 4.5s)
                 clearTimeout(carouselMoveTimer);
                 carouselMoveTimer = setTimeout(() => {
                     const wrapper = document.getElementById("main-swiper-wrapper");
@@ -859,7 +858,6 @@
             const firstSlide = `${encodeURIComponent(SLIDESHOW_FOLDER)}/1.jpg`;
             const splashTimer = new Promise(resolve => setTimeout(resolve, SPLASH_END_MS));
 
-            // Prepara prima foto e scansione slideshow prima di far partire la cascata home
             const firstSlideReady = checkImage(firstSlide, 5000);
             const restSlidesPromise = discoverSequentialPhotos(SLIDESHOW_FOLDER, "");
 
