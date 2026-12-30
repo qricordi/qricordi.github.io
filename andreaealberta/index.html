@@ -235,6 +235,71 @@
         .fullscreen-swiper { width: 100vw; height: 100%; }
         .fullscreen-swiper .swiper-slide { display: flex; justify-content: center; align-items: center; padding: 54px 0 16px; }
         .fullscreen-swiper img { max-width: 100vw; max-height: 86dvh; object-fit: contain; }
+
+        /* --- 7. OVERLAY FILM 21:9 --- */
+        #film-overlay {
+            position: fixed; inset: 0; background: #141210; z-index: 70000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+        #film-overlay.active { opacity: 1; visibility: visible; }
+
+        .film-top-bar {
+            position: absolute; top: 14px; left: 0; right: 0; padding: 0 16px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 10;
+        }
+        .film-title {
+            color: rgba(251, 249, 245, 0.85); font-size: 0.78rem; letter-spacing: 2.5px; text-transform: uppercase;
+        }
+        .film-close-btn {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+            color: #FBF9F5; font-size: 1.2rem; cursor: pointer;
+        }
+
+        .film-rotate-gate {
+            display: none; flex-direction: column; align-items: center; gap: 18px;
+            text-align: center; padding: 24px; color: #FBF9F5; max-width: 320px;
+        }
+        .film-rotate-gate.visible { display: flex; }
+
+        .rotate-phone-icon {
+            width: 54px; height: 84px; border: 2px solid #E6DEC8; border-radius: 10px;
+            position: relative; animation: phoneRotateHint 2.2s ease-in-out infinite;
+        }
+        .rotate-phone-icon::after {
+            content: ""; position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+            width: 14px; height: 3px; border-radius: 2px; background: #E6DEC8;
+        }
+        @keyframes phoneRotateHint {
+            0%, 20% { transform: rotate(0deg); }
+            65%, 85% { transform: rotate(-90deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .film-rotate-gate p { font-size: 0.9rem; line-height: 1.5; color: #EFE9DF; }
+
+        .film-stage {
+            position: relative; width: 100%; max-width: 1200px;
+            aspect-ratio: 21 / 9; max-height: 84dvh;
+            display: none; justify-content: center; align-items: center;
+            background: #000; overflow: hidden;
+        }
+        .film-stage.visible { display: flex; }
+        .film-stage video { width: 100%; height: 100%; object-fit: contain; }
+
+        .film-loader {
+            position: absolute; inset: 0; background: rgba(20, 18, 16, 0.88);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px;
+            color: #FBF9F5; text-align: center; padding: 20px; transition: opacity 0.35s ease;
+        }
+        .film-loader.hidden { opacity: 0; pointer-events: none; }
+        .film-spinner {
+            width: 34px; height: 34px; border: 2px solid rgba(230,222,200,0.25);
+            border-top-color: #FBF9F5; border-radius: 50%; animation: spinFilm 0.9s linear infinite;
+        }
+        @keyframes spinFilm { to { transform: rotate(360deg); } }
+        .film-loader p { font-size: 0.84rem; letter-spacing: 1.2px; color: #EFE9DF; }
     </style>
 </head>
 <body>
@@ -305,8 +370,30 @@
         </div>
     </div>
 
+    <div id="film-overlay" role="dialog" aria-modal="true" aria-label="Il nostro film">
+        <div class="film-top-bar">
+            <span class="film-title">Il nostro film · 21:9</span>
+            <button class="film-close-btn" onclick="closeFilmOverlay()" aria-label="Chiudi film">✕</button>
+        </div>
+
+        <div class="film-rotate-gate" id="film-rotate-gate">
+            <div class="rotate-phone-icon" aria-hidden="true"></div>
+            <p>Ruota il telefono in orizzontale per avviare il film.</p>
+        </div>
+
+        <div class="film-stage" id="film-stage">
+            <video id="film-player" controls playsinline preload="metadata"></video>
+            <div class="film-loader" id="film-loader">
+                <div class="film-spinner" aria-hidden="true"></div>
+                <p id="film-loader-text">Ancora un istante, il ricordo si sta svelando…</p>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
+        const FILM_SRC = "video.mp4";
+
         const momentsConfig = [
             { title: "L'ATTESA", folder: "L'attesa", prefix: "foto" },
             { title: "IL SÌ", folder: "Il sì", prefix: "foto" },
@@ -427,7 +514,7 @@
                 const card = document.createElement("div");
                 card.className = moment.isFilm ? "category-card film-card" : "category-card";
                 card.innerHTML = `<h3>${moment.title}</h3>`;
-                card.onclick = () => openCategoryGrid(moment);
+                card.onclick = () => moment.isFilm ? openFilmOverlay() : openCategoryGrid(moment);
                 listEl.appendChild(card);
             });
         }
@@ -502,7 +589,7 @@
                 const slide = document.createElement("div");
                 slide.className = "swiper-slide";
                 slide.innerHTML = src.endsWith(".mp4")
-                    ? `<video src="${src}" controls playsinline style="max-width:100vw;max-height:86dvh;"></video>`
+                    ? `<video src="${src}" controls playsinline preload="metadata" style="max-width:100vw;max-height:86dvh;"></video>`
                     : `<img src="${src}" alt="Foto">`;
                 wrapper.appendChild(slide);
             });
@@ -513,7 +600,78 @@
         }
 
         function closeFullscreen() {
-            document.getElementById("fullscreen-overlay").classList.remove("active");
+            const overlay = document.getElementById("fullscreen-overlay");
+            overlay.querySelectorAll("video").forEach(v => { v.pause(); v.currentTime = 0; });
+            overlay.classList.remove("active");
+        }
+
+        function isPortraitMobile() {
+            return window.matchMedia("(max-width: 900px) and (orientation: portrait)").matches;
+        }
+
+        function openFilmOverlay() {
+            const overlay = document.getElementById("film-overlay");
+            overlay.classList.add("active");
+            syncFilmOrientation();
+            window.addEventListener("orientationchange", syncFilmOrientation);
+            window.addEventListener("resize", syncFilmOrientation);
+        }
+
+        function syncFilmOrientation() {
+            const overlay = document.getElementById("film-overlay");
+            if (!overlay.classList.contains("active")) return;
+
+            const gate = document.getElementById("film-rotate-gate");
+            const stage = document.getElementById("film-stage");
+            const player = document.getElementById("film-player");
+
+            if (isPortraitMobile()) {
+                gate.classList.add("visible");
+                stage.classList.remove("visible");
+                player.pause();
+            } else {
+                gate.classList.remove("visible");
+                stage.classList.add("visible");
+                startFilmPlayback();
+            }
+        }
+
+        function startFilmPlayback() {
+            const loader = document.getElementById("film-loader");
+            const loaderText = document.getElementById("film-loader-text");
+            const player = document.getElementById("film-player");
+
+            loaderText.textContent = "Ancora un istante, il ricordo si sta svelando…";
+            loader.classList.remove("hidden");
+
+            if (player.getAttribute("src") !== FILM_SRC) {
+                player.src = FILM_SRC;
+            }
+
+            const hideLoader = () => loader.classList.add("hidden");
+            const showLoader = () => loader.classList.remove("hidden");
+
+            player.oncanplay = hideLoader;
+            player.onplaying = hideLoader;
+            player.onwaiting = showLoader;
+            player.onerror = () => {
+                loader.classList.remove("hidden");
+                loaderText.textContent = "Impossibile avviare il video al momento. Riprova tra poco.";
+            };
+
+            player.play().catch(() => {
+                hideLoader();
+            });
+        }
+
+        function closeFilmOverlay() {
+            const overlay = document.getElementById("film-overlay");
+            const player = document.getElementById("film-player");
+            overlay.classList.remove("active");
+            player.pause();
+            player.currentTime = 0;
+            window.removeEventListener("orientationchange", syncFilmOrientation);
+            window.removeEventListener("resize", syncFilmOrientation);
         }
 
         async function initGallery() {
@@ -527,7 +685,7 @@
             momentsData = await Promise.all(
                 momentsConfig.map(async cfg => {
                     if (cfg.isFilm) {
-                        return { ...cfg, photos: ["video.mp4"] };
+                        return { ...cfg, photos: [FILM_SRC] };
                     }
                     const photos = await discoverSequentialPhotos(cfg.folder, cfg.prefix || "foto");
                     return { ...cfg, photos };
