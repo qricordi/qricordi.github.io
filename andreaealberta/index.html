@@ -51,28 +51,26 @@
             z-index: 2;
         }
         .shine-overlay::after {
-            content: ""; position: absolute; top: -65%; left: -180%; width: 110%; height: 230%;
+            content: ""; position: absolute; top: -65%; left: -140%; width: 78%; height: 230%;
             background: linear-gradient(
                 112deg,
                 rgba(255,255,255,0) 0%,
-                rgba(255,255,255,0.22) 38%,
-                rgba(255,255,255,0.78) 50%,
-                rgba(255,255,255,0.22) 62%,
+                rgba(255,255,255,0.20) 36%,
+                rgba(255,255,255,0.82) 50%,
+                rgba(255,255,255,0.20) 64%,
                 rgba(255,255,255,0) 100%
             );
             transform: skewX(-16deg); opacity: 0; will-change: transform, opacity;
             mix-blend-mode: screen;
-            /* Blur in ingresso: 0.4s + 6.2s*0.25 = 1.95s
-               Blur in uscita: 0.4s + 6.2s*0.75 = 5.05s
-               Durata finestra: 3.1s */
-            animation: logoShineSweepWindow 3.1s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+            /* Blur in uscita inizia a ~5.05s: parte poco prima (4.15s) e finisce proprio sull'attacco del blur */
+            animation: logoShineBeforeBlurOut 1.15s cubic-bezier(0.35, 0, 0.25, 1) 4.15s forwards;
         }
-        @keyframes logoShineSweepWindow {
-            0% { left: -175%; opacity: 0; }
-            14% { opacity: 0.85; }
-            50% { opacity: 1; }
-            86% { opacity: 0.75; }
-            100% { left: 205%; opacity: 0; }
+        @keyframes logoShineBeforeBlurOut {
+            0% { left: -135%; opacity: 0; }
+            22% { opacity: 0.9; }
+            55% { opacity: 1; }
+            85% { opacity: 0.55; }
+            100% { left: 165%; opacity: 0; }
         }
         @keyframes logoLinearZoom {
             0% { opacity: 0; filter: blur(16px); transform: scale(0.96); }
@@ -89,7 +87,9 @@
             font-family: 'Alex Brush', cursive; font-size: clamp(2.8rem, 11.5vw, 4.5rem);
             white-space: nowrap; color: #3A3532; font-weight: normal; line-height: 1.15; padding: 0 8px;
             opacity: 0; filter: blur(6px); transform: translate3d(0, 12px, 0); will-change: opacity, filter, transform;
-            animation: titleFluidIn 2.4s cubic-bezier(0.22, 1, 0.36, 1) 5.8s forwards;
+        }
+        body.home-cascade-ready header h1 {
+            animation: titleFluidIn 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.0s forwards;
         }
         @keyframes titleFluidIn {
             0% { opacity: 0; filter: blur(6px); transform: translate3d(0, 12px, 0); }
@@ -98,7 +98,9 @@
         header p {
             font-size: 0.88rem; text-transform: uppercase; letter-spacing: 3.5px; color: #8C857B; margin-top: 6px;
             opacity: 0; transform: translate3d(0, 12px, 0); will-change: opacity, transform;
-            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.5s forwards;
+        }
+        body.home-cascade-ready header p {
+            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
         }
 
         /* --- 3. GALLERIA FOTOGRAFICA PRINCIPALE --- */
@@ -113,7 +115,9 @@
             box-shadow: 0 10px 28px rgba(0,0,0,0.07);
             display: inline-flex; justify-content: center; align-items: center; max-width: 100%; max-height: 100%; margin: auto;
             opacity: 0; transform: translate3d(0, 12px, 0); will-change: opacity, transform;
-            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 7.1s forwards;
+        }
+        body.home-cascade-ready .photo-card {
+            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
         }
         .photo-card img { width: auto; max-width: 100%; height: auto; max-height: 55dvh; object-fit: contain; border-radius: 4px; display: block; }
 
@@ -125,8 +129,10 @@
             padding: 13px 26px; border-radius: 28px; display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             opacity: 0; visibility: hidden; will-change: opacity, transform;
-            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 7.7s forwards;
             transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        body.home-cascade-ready .grid-btn {
+            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 1.9s forwards;
         }
         .grid-btn:active { transform: scale(0.96); background-color: #F2EDE4; }
         .grid-btn svg { width: 16px; height: 16px; stroke: #5C554C; }
@@ -136,7 +142,9 @@
         }
         footer {
             opacity: 0; visibility: hidden; will-change: opacity, transform;
-            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 8.3s forwards;
+        }
+        body.home-cascade-ready footer {
+            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 2.5s forwards;
         }
 
         @keyframes fluidRise {
@@ -450,6 +458,7 @@
     <script>
         const FILM_SRC = "video.mp4";
         const FAKE_LOAD_DURATION_MS = 5000;
+        const SPLASH_END_MS = 5800;
 
         const momentsConfig = [
             { title: "L'ATTESA", folder: "L'attesa", prefix: "foto" },
@@ -468,6 +477,8 @@
         let mainSwiper = null;
         let activeCategoryMoment = null;
         let hasCompletedRampUp = false;
+        let homeCascadeStarted = false;
+        let carouselMoveTimer = null;
 
         let filmRafId = null;
         let filmStartedForCurrentSession = false;
@@ -483,11 +494,25 @@
             }
         });
 
-        function checkImage(url) {
+        function checkImage(url, timeoutMs = 4500) {
             return new Promise(resolve => {
                 const img = new Image();
-                img.onload = () => resolve(true);
-                img.onerror = () => resolve(false);
+                let done = false;
+                const finish = ok => {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    resolve(ok);
+                };
+                const timer = setTimeout(() => finish(false), timeoutMs);
+                img.onload = () => {
+                    if (typeof img.decode === "function") {
+                        img.decode().then(() => finish(true)).catch(() => finish(true));
+                    } else {
+                        finish(true);
+                    }
+                };
+                img.onerror = () => finish(false);
                 img.src = url;
             });
         }
@@ -510,7 +535,7 @@
             return found;
         }
 
-        function renderMainCarousel(list) {
+        function renderMainCarousel(list, enableMotion = false) {
             const wrapper = document.getElementById("main-swiper-wrapper");
             wrapper.innerHTML = "";
             list.forEach((src, i) => {
@@ -562,11 +587,37 @@
 
             mainSwiper.update();
             mainSwiper.autoplay.stop();
-            setTimeout(() => {
-                if (mainSwiper && wrapper.children.length > 1) {
+
+            if (enableMotion && wrapper.children.length > 1) {
+                scheduleCarouselMotion();
+            }
+        }
+
+        function scheduleCarouselMotion() {
+            clearTimeout(carouselMoveTimer);
+            const wrapper = document.getElementById("main-swiper-wrapper");
+            if (!mainSwiper || wrapper.children.length <= 1) return;
+            carouselMoveTimer = setTimeout(() => {
+                if (mainSwiper && wrapper.children.length > 1 && !hasCompletedRampUp) {
                     mainSwiper.slideToLoop(1, 12500);
                 }
-            }, 8600);
+            }, 2200);
+        }
+
+        function startHomeCascadeAndCarousel() {
+            if (homeCascadeStarted) return;
+            homeCascadeStarted = true;
+            requestAnimationFrame(() => {
+                document.body.classList.add("home-cascade-ready");
+                // Avvia il movimento del carosello solo dopo la cascata iniziale (2.5s + 2.0s ~ 4.5s)
+                clearTimeout(carouselMoveTimer);
+                carouselMoveTimer = setTimeout(() => {
+                    const wrapper = document.getElementById("main-swiper-wrapper");
+                    if (mainSwiper && wrapper.children.length > 1 && !hasCompletedRampUp) {
+                        mainSwiper.slideToLoop(1, 12500);
+                    }
+                }, 4700);
+            });
         }
 
         function renderCategoriesMenu() {
@@ -806,20 +857,26 @@
 
         async function initGallery() {
             const firstSlide = `${encodeURIComponent(SLIDESHOW_FOLDER)}/1.jpg`;
-            const hasFirstSlide = await checkImage(firstSlide);
-            if (hasFirstSlide) {
-                renderMainCarousel([firstSlide]);
+            const splashTimer = new Promise(resolve => setTimeout(resolve, SPLASH_END_MS));
+
+            // Prepara prima foto e scansione slideshow prima di far partire la cascata home
+            const firstSlideReady = checkImage(firstSlide, 5000);
+            const restSlidesPromise = discoverSequentialPhotos(SLIDESHOW_FOLDER, "");
+
+            const [hasFirstSlide] = await Promise.all([firstSlideReady, splashTimer]);
+            const discoveredSlides = await restSlidesPromise;
+
+            if (discoveredSlides.length > 0) {
+                slideshowPhotos = discoveredSlides;
+            } else if (hasFirstSlide) {
+                slideshowPhotos = [firstSlide];
             }
 
-            slideshowPhotos = await discoverSequentialPhotos(SLIDESHOW_FOLDER, "");
             if (slideshowPhotos.length > 0) {
-                const isSameFirst = slideshowPhotos[0] === firstSlide;
-                if (!isSameFirst || !mainSwiper) {
-                    renderMainCarousel(slideshowPhotos);
-                } else if (slideshowPhotos.length > 1) {
-                    renderMainCarousel(slideshowPhotos);
-                }
+                renderMainCarousel(slideshowPhotos, false);
             }
+
+            startHomeCascadeAndCarousel();
 
             momentsData = await Promise.all(
                 momentsConfig.map(async cfg => {
