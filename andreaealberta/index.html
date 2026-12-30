@@ -27,63 +27,74 @@
             position: relative;
         }
 
-        /* --- 1. SPLASH + LOGO SVG + RIFLESSO --- */
+        /* --- 1. SPLASH + LOGO SVG (COLORI REALI + RIFLESSO LUMINOSO) --- */
         #splash-screen {
             position: fixed; inset: 0; width: 100vw; height: 100vh;
             background-color: #FBF9F5; display: flex; justify-content: center; align-items: center;
             z-index: 99999; will-change: opacity;
         }
         #splash-screen.splash-play {
-            animation: splashFadeOut 1.8s cubic-bezier(0.4, 0, 0.2, 1) 5.6s forwards;
+            animation: splashFadeOut 1.6s cubic-bezier(0.4, 0, 0.2, 1) 5.6s forwards;
         }
         .logo-anim-box {
             position: relative; max-width: 90%; max-height: 290px;
             display: flex; justify-content: center; align-items: center;
-            opacity: 0; filter: blur(16px); transform: scale(0.96);
+            opacity: 0; filter: blur(10px) brightness(1); transform: scale(0.97);
             will-change: opacity, transform, filter;
         }
         #splash-screen.splash-play .logo-anim-box {
-            animation: logoLinearZoom 6.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+            animation: logoRealColorsZoom 6.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
         }
-        .logo-anim-box img { max-width: 100%; max-height: 290px; object-fit: contain; display: block; }
+        .logo-anim-box img {
+            max-width: 100%; max-height: 290px; object-fit: contain; display: block;
+            filter: none;
+        }
         .logo-shine-mask {
             position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+            mix-blend-mode: screen;
             -webkit-mask-image: url("logo.svg"); mask-image: url("logo.svg");
             -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
             -webkit-mask-position: center; mask-position: center;
             -webkit-mask-size: contain; mask-size: contain;
         }
         .logo-shine-mask::after {
-            content: ""; position: absolute; top: -55%; left: -165%; width: 92%; height: 210%;
-            background: linear-gradient(112deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 46%, rgba(255,255,255,0.78) 50%, rgba(255,255,255,0) 100%);
+            content: ""; position: absolute; top: -55%; left: -175%; width: 95%; height: 210%;
+            background: linear-gradient(
+                112deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.25) 35%,
+                rgba(255, 255, 255, 0.92) 50%,
+                rgba(255, 255, 255, 0.25) 65%,
+                rgba(255, 255, 255, 0) 100%
+            );
             transform: skewX(-16deg); opacity: 0; will-change: transform, opacity;
         }
         #splash-screen.splash-play .logo-shine-mask::after {
-            animation: shineSweep 8.8s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
+            animation: shineSweepBright 7.5s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
         }
-        @keyframes shineSweep {
-            0% { left: -165%; opacity: 0; }
-            18% { opacity: 0.72; }
-            52% { opacity: 1; }
-            86% { opacity: 0.45; }
+        @keyframes shineSweepBright {
+            0% { left: -175%; opacity: 0; }
+            20% { opacity: 0.7; }
+            50% { opacity: 1; }
+            85% { opacity: 0.4; }
             100% { left: 195%; opacity: 0; }
         }
-        @keyframes logoLinearZoom {
-            0% { opacity: 0; filter: blur(16px); transform: scale(0.96); }
-            25% { opacity: 1; filter: blur(0px); transform: scale(0.985); }
-            75% { opacity: 1; filter: blur(0px); transform: scale(1.022); }
-            90% { opacity: 0.35; filter: blur(9px); transform: scale(1.032); }
-            100% { opacity: 0; filter: blur(18px); transform: scale(1.038); }
+        @keyframes logoRealColorsZoom {
+            0% { opacity: 0; filter: blur(10px) brightness(1); transform: scale(0.97); }
+            18% { opacity: 1; filter: blur(0px) brightness(1); transform: scale(0.99); }
+            48% { opacity: 1; filter: blur(0px) brightness(1.16); transform: scale(1.012); }
+            78% { opacity: 1; filter: blur(0px) brightness(1.02); transform: scale(1.024); }
+            100% { opacity: 0; filter: blur(12px) brightness(1); transform: scale(1.035); }
         }
         @keyframes splashFadeOut { 0% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; pointer-events: none; } }
 
-        /* --- 2. INTESTAZIONE HOME (CASCATA ORIGINALE) --- */
+        /* --- 2. INTESTAZIONE HOME --- */
         header { text-align: center; padding: 34px 6px 4px; flex-shrink: 0; }
         header h1 {
             font-family: 'Alex Brush', cursive; font-size: clamp(2.8rem, 11.5vw, 4.5rem);
             white-space: nowrap; color: #3A3532; font-weight: normal; line-height: 1.15; padding: 0 8px;
             opacity: 0; filter: blur(6px); transform: translate3d(0, 12px, 0); will-change: opacity, filter, transform;
-            animation: titleFluidIn 2.4s cubic-bezier(0.22, 1, 0.36, 1) 5.8s forwards;
+            animation: titleFluidIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 5.8s forwards;
         }
         @keyframes titleFluidIn {
             0% { opacity: 0; filter: blur(6px); transform: translate3d(0, 12px, 0); }
@@ -92,22 +103,20 @@
         header p {
             font-size: 0.88rem; text-transform: uppercase; letter-spacing: 3.5px; color: #8C857B; margin-top: 6px;
             opacity: 0; transform: translate3d(0, 12px, 0); will-change: opacity, transform;
-            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 6.5s forwards;
+            animation: fluidRise 2.0s cubic-bezier(0.22, 1, 0.36, 1) 6.4s forwards;
         }
 
         /* --- 3. GALLERIA FOTOGRAFICA PRINCIPALE --- */
         .gallery-container { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 950px; margin: 0 auto; min-height: 0; padding: 4px 0; }
-        .swiper.mySwiper { width: 100%; height: 100%; max-height: 60dvh; padding: 0 24px; position: relative; }
-        .mySwiper .swiper-wrapper.ramp-up { transition-timing-function: cubic-bezier(0.35, 0, 0.9, 1) !important; }
-        .mySwiper .swiper-wrapper.steady-cruise { transition-timing-function: linear !important; }
-        .swiper-slide { display: flex; justify-content: center; align-items: center; padding: 0 12px; }
+        .swiper.mySwiper { width: 100%; height: 100%; max-height: 60dvh; padding: 0 16px; position: relative; }
+        .swiper-slide { display: flex; justify-content: center; align-items: center; }
 
         .gallery-container .photo-card {
             background: #fff; padding: 10px; border-radius: 8px;
             box-shadow: 0 10px 28px rgba(0,0,0,0.07);
             display: inline-flex; justify-content: center; align-items: center; max-width: 100%; max-height: 100%; margin: auto;
             opacity: 0; transform: translate3d(0, 12px, 0); will-change: opacity, transform;
-            animation: fluidRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) 7.1s forwards;
+            animation: fluidRise 2.0s cubic-bezier(0.22, 1, 0.36, 1) 6.9s forwards;
         }
         .photo-card img { width: auto; max-width: 100%; height: auto; max-height: 55dvh; object-fit: contain; border-radius: 4px; display: block; }
 
@@ -119,16 +128,14 @@
             padding: 13px 26px; border-radius: 28px; display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             opacity: 0; visibility: hidden; will-change: opacity, transform;
-            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 7.7s forwards;
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            animation: fluidRiseInteractive 1.9s cubic-bezier(0.22, 1, 0.36, 1) 7.4s forwards;
         }
-        .grid-btn:active { transform: scale(0.96); background-color: #F2EDE4; }
         .grid-btn svg { width: 16px; height: 16px; stroke: #5C554C; }
 
         footer {
             text-align: center; font-size: 0.92rem; font-weight: 500; color: #7A7268; letter-spacing: 2.5px; margin-top: 2px;
             opacity: 0; visibility: hidden; will-change: opacity, transform;
-            animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 8.3s forwards;
+            animation: fluidRiseInteractive 1.9s cubic-bezier(0.22, 1, 0.36, 1) 7.9s forwards;
         }
 
         @keyframes fluidRise {
@@ -277,7 +284,7 @@
 
     <div class="gallery-container">
         <div class="swiper mySwiper">
-            <div class="swiper-wrapper steady-cruise" id="main-swiper-wrapper"></div>
+            <div class="swiper-wrapper" id="main-swiper-wrapper"></div>
         </div>
     </div>
 
@@ -342,7 +349,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        // Avvia l'animazione dello splash solo dopo decodifica del logo (con fallback)
         (function initSplashTiming() {
             const splash = document.getElementById("splash-screen");
             const logoImg = document.getElementById("splash-logo-img");
@@ -360,7 +366,6 @@
             };
 
             const fallbackTimer = setTimeout(startSplash, 900);
-
             const onReady = () => {
                 clearTimeout(fallbackTimer);
                 if (logoImg && typeof logoImg.decode === "function") {
@@ -370,11 +375,8 @@
                 }
             };
 
-            if (document.readyState === "complete") {
-                onReady();
-            } else {
-                window.addEventListener("load", onReady, { once: true });
-            }
+            if (document.readyState === "complete") onReady();
+            else window.addEventListener("load", onReady, { once: true });
         })();
 
         const momentsConfig = [
@@ -461,14 +463,14 @@
                 initialSlide: 0,
                 slidesPerView: 1,
                 spaceBetween: 0,
-                centeredSlides: false,
+                centeredSlides: true,
                 allowTouchMove: false,
                 watchSlidesProgress: true,
                 observer: true,
                 observeParents: true,
                 loop: wrapper.children.length > 1,
-                speed: 2200,
-                autoplay: { delay: 3200, disableOnInteraction: false }
+                speed: 1500,
+                autoplay: { delay: 3400, disableOnInteraction: false }
             });
 
             mainSwiper.update();
