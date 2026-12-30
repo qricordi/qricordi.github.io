@@ -554,21 +554,51 @@
             display: grid;
         }
 
+        @keyframes gridCascadeIn {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 16px, 0) scale(0.97);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                filter: blur(0px);
+            }
+        }
+
         .ios-grid-item {
             aspect-ratio: 1 / 1;
             overflow: hidden;
             border-radius: 6px;
-            background-color: #EFECE6;
+            background-color: #F4EFE7;
             cursor: pointer;
             position: relative;
+            opacity: 0;
+            will-change: opacity, transform, filter;
         }
 
-        .ios-grid-item img {
+        .ios-grid-item.cascade-ready {
+            animation: gridCascadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .ios-grid-item.broken {
+            display: none;
+        }
+
+        .ios-grid-item img,
+        .ios-grid-item video {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.25s ease;
+            opacity: 0;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .ios-grid-item img.loaded,
+        .ios-grid-item video.loaded {
+            opacity: 1;
         }
 
         .ios-grid-item:active img { transform: scale(0.95); }
@@ -753,12 +783,12 @@
             return names.map(name => `${folder}/${name}.${ext}`);
         }
 
-        // Carosello principale: modifica qui l'elenco esatto delle foto in "Slideshow"
+        // Carosello principale: elenca qui tutti i file presenti in "Slideshow"
         const slideshowPhotos = photosList("Slideshow", [
             "foto1", "foto2", "foto3", "foto4", "foto5", "foto6", "foto7"
         ]);
 
-        // Categorie del menu: ognuno può avere un numero diverso di foto
+        // Categorie del menu: elenca qui i nomi esatti dei file in ciascuna cartella
         const momentsData = [
             {
                 title: "L'ATTESA",
@@ -807,39 +837,27 @@
         let currentAlbumPhotos = [];
         let hasCompletedRampUp = false;
 
-        const fallbackExts = ["jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
-
         function safeUrl(path) {
             return encodeURI(path);
         }
 
-        function handleImgError(imgEl) {
-            const raw = imgEl.dataset.rawSrc || "";
-            const step = Number(imgEl.dataset.extStep || "0");
-            const dotIdx = raw.lastIndexOf(".");
-            if (dotIdx !== -1 && step < fallbackExts.length) {
-                const base = raw.slice(0, dotIdx);
-                const nextSrc = `${base}.${fallbackExts[step]}`;
-                imgEl.dataset.extStep = String(step + 1);
-                imgEl.src = safeUrl(nextSrc);
-                return;
-            }
-            const slide = imgEl.closest(".swiper-slide");
-            const gridItem = imgEl.closest(".ios-grid-item");
-            if (slide) slide.remove();
-            if (gridItem) gridItem.remove();
-        }
-
         function buildApp() {
             slideshowPhotos.forEach((src, index) => {
-                const loadMode = index === 0 ? "eager" : "lazy";
                 const mainSlide = document.createElement("div");
                 mainSlide.className = "swiper-slide";
-                mainSlide.innerHTML = `
-                    <div class="photo-card">
-                        <img src="${safeUrl(src)}" data-raw-src="${src}" data-ext-step="0" alt="Slideshow ${index + 1}" loading="${loadMode}" decoding="async" onerror="handleImgError(this)">
-                    </div>
-                `;
+                const card = document.createElement("div");
+                card.className = "photo-card";
+                const img = document.createElement("img");
+                img.src = safeUrl(src);
+                img.alt = `Slideshow ${index + 1}`;
+                img.loading = "eager";
+                img.decoding = "sync";
+                img.onerror = () => {
+                    mainSlide.remove();
+                    if (typeof swiper !== "undefined" && swiper.update) swiper.update();
+                };
+                card.appendChild(img);
+                mainSlide.appendChild(card);
                 mainWrapper.appendChild(mainSlide);
             });
 
@@ -860,7 +878,7 @@
             spaceBetween: 0,
             centeredSlides: false,
             allowTouchMove: false,
-            loop: mainWrapper.children.length > 1,
+            loop: true,
             speed: 14000,
             autoplay: {
                 delay: 0,
@@ -887,9 +905,7 @@
         swiper.autoplay.stop();
 
         setTimeout(() => {
-            if (mainWrapper.children.length > 1) {
-                swiper.slideToLoop(1, 12500);
-            }
+            swiper.slideToLoop(1, 12500);
         }, 8600);
 
         const fsSwiper = new Swiper("#fsSwiper", {
@@ -917,14 +933,12 @@
             if (!photos.length) return;
             const targetIndex = index % photos.length;
             const img = new Image();
-            img.decoding = "async";
             img.src = safeUrl(photos[targetIndex]);
         }
 
         function preloadPhotoUrl(url) {
             if (!url || url.endsWith(".mp4")) return;
             const img = new Image();
-            img.decoding = "async";
             img.src = safeUrl(url);
         }
 
@@ -959,21 +973,44 @@
             
             iosGrid.innerHTML = "";
             const fragment = document.createDocumentFragment();
+            const items = [];
 
             moment.photos.forEach((src, idx) => {
                 const item = document.createElement("div");
                 item.className = "ios-grid-item";
+                item.style.animationDelay = `${idx * 0.065}s`;
                 item.onclick = () => openFullscreen(moment, idx);
+
                 if (src.endsWith(".mp4")) {
-                    item.innerHTML = `<video src="${safeUrl(src)}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>`;
+                    const video = document.createElement("video");
+                    video.src = safeUrl(src);
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.preload = "metadata";
+                    video.onloadeddata = () => video.classList.add("loaded");
+                    video.onerror = () => item.classList.add("broken");
+                    item.appendChild(video);
                 } else {
-                    item.innerHTML = `<img src="${safeUrl(src)}" data-raw-src="${src}" data-ext-step="0" alt="Foto ${idx + 1}" loading="lazy" decoding="async" onerror="handleImgError(this)">`;
+                    const img = document.createElement("img");
+                    img.alt = `Foto ${idx + 1}`;
+                    img.decoding = "sync";
+                    img.onload = () => img.classList.add("loaded");
+                    img.onerror = () => item.classList.add("broken");
+                    img.src = safeUrl(src);
+                    item.appendChild(img);
                 }
+
                 fragment.appendChild(item);
+                items.push(item);
             });
 
             iosGrid.appendChild(fragment);
             iosGrid.classList.add("active");
+
+            // Avvia la cascata ordinata in sequenza dopo il primo frame
+            requestAnimationFrame(() => {
+                items.forEach(item => item.classList.add("cascade-ready"));
+            });
         }
 
         function closeMomentsOverlay() {
@@ -991,7 +1028,7 @@
                 if (src.endsWith(".mp4")) {
                     fsSlide.innerHTML = `<video src="${safeUrl(src)}" controls playsinline style="width:100vw;max-height:86dvh;object-fit:contain;"></video>`;
                 } else {
-                    fsSlide.innerHTML = `<img src="${safeUrl(src)}" data-raw-src="${src}" data-ext-step="0" alt="Foto ${idx + 1}" loading="lazy" decoding="async" onerror="handleImgError(this)">`;
+                    fsSlide.innerHTML = `<img src="${safeUrl(src)}" alt="Foto ${idx + 1}" loading="eager" decoding="sync">`;
                 }
                 fsWrapper.appendChild(fsSlide);
             });
