@@ -7,7 +7,9 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="theme-color" content="#FBF9F5" id="theme-meta">
-    <title>Andrea & Alberta - Galleria Matrimonio</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Lorenzo &amp; Beatrice - Galleria Matrimonio</title>
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
@@ -41,16 +43,13 @@
             animation: logoLinearZoom 6.2s linear 0.4s forwards;
         }
         .logo-anim-box img { max-width: 100%; max-height: 290px; object-fit: contain; display: block; }
-        .logo-shine-mask {
+        .shine-overlay {
             position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-            -webkit-mask-image: url("logo.svg"); mask-image: url("logo.svg");
-            -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-            -webkit-mask-position: center; mask-position: center;
-            -webkit-mask-size: contain; mask-size: contain;
+            mix-blend-mode: screen;
         }
-        .logo-shine-mask::after {
-            content: ""; position: absolute; top: -55%; left: -165%; width: 92%; height: 210%;
-            background: linear-gradient(112deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 46%, rgba(255,255,255,0.78) 50%, rgba(255,255,255,0) 100%);
+        .shine-overlay::after {
+            content: ""; position: absolute; top: -55%; left: -165%; width: 95%; height: 210%;
+            background: linear-gradient(112deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 45%, rgba(255,255,255,0.88) 50%, rgba(255,255,255,0) 100%);
             transform: skewX(-16deg); opacity: 0; will-change: transform, opacity;
             animation: shineSweep 4.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
         }
@@ -64,7 +63,7 @@
         }
         @keyframes splashFadeOut { 0% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; pointer-events: none; } }
 
-        /* --- 2. INTESTAZIONE HOME (CASCATA ORIGINALE) --- */
+        /* --- 2. INTESTAZIONE HOME --- */
         header { text-align: center; padding: 34px 6px 4px; flex-shrink: 0; }
         header h1 {
             font-family: 'Alex Brush', cursive; font-size: clamp(2.8rem, 11.5vw, 4.5rem);
@@ -112,8 +111,10 @@
         .grid-btn:active { transform: scale(0.96); background-color: #F2EDE4; }
         .grid-btn svg { width: 16px; height: 16px; stroke: #5C554C; }
 
-        footer {
+        footer, .qricordi-label {
             text-align: center; font-size: 0.92rem; font-weight: 500; color: #7A7268; letter-spacing: 2.5px; margin-top: 2px;
+        }
+        footer {
             opacity: 0; visibility: hidden; will-change: opacity, transform;
             animation: fluidRiseInteractive 2.0s cubic-bezier(0.22, 1, 0.36, 1) 8.3s forwards;
         }
@@ -221,7 +222,7 @@
         .ios-grid-item.cascade-play { animation: gridCascadeIn 1.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
         .ios-grid-item img, .ios-grid-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        /* --- 6. FULLSCREEN --- */
+        /* --- 6. FULLSCREEN FOTO --- */
         #fullscreen-overlay { position: fixed; inset: 0; background: #FBF9F5; z-index: 60000; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
         #fullscreen-overlay.active { opacity: 1; visibility: visible; }
         .fullscreen-top-bar { position: absolute; top: 14px; left: 0; right: 0; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; z-index: 60010; }
@@ -238,7 +239,7 @@
 
         /* --- 7. OVERLAY FILM 21:9 --- */
         #film-overlay {
-            position: fixed; inset: 0; background: #141210; z-index: 70000;
+            position: fixed; inset: 0; background: #FBF9F5; z-index: 70000;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s;
             padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -246,60 +247,78 @@
         #film-overlay.active { opacity: 1; visibility: visible; }
 
         .film-top-bar {
-            position: absolute; top: 14px; left: 0; right: 0; padding: 0 16px;
-            display: flex; justify-content: space-between; align-items: center; z-index: 10;
-        }
-        .film-title {
-            color: rgba(251, 249, 245, 0.85); font-size: 0.78rem; letter-spacing: 2.5px; text-transform: uppercase;
+            position: fixed; top: calc(14px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right));
+            z-index: 70020;
         }
         .film-close-btn {
-            width: 42px; height: 42px; border-radius: 50%;
-            background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
-            color: #FBF9F5; font-size: 1.2rem; cursor: pointer;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(255,255,255,0.95); border: 1px solid #DCD4C8;
+            color: #7A7268; font-size: 1.25rem; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
 
         .film-rotate-gate {
-            display: none; flex-direction: column; align-items: center; gap: 18px;
-            text-align: center; padding: 24px; color: #FBF9F5; max-width: 320px;
+            display: none; flex-direction: column; align-items: center; gap: 20px;
+            text-align: center; padding: 24px;
         }
         .film-rotate-gate.visible { display: flex; }
 
         .rotate-phone-icon {
-            width: 54px; height: 84px; border: 2px solid #E6DEC8; border-radius: 10px;
+            width: 54px; height: 84px; border: 2px solid #7A7268; border-radius: 10px;
             position: relative; animation: phoneRotateHint 2.2s ease-in-out infinite;
         }
         .rotate-phone-icon::after {
             content: ""; position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
-            width: 14px; height: 3px; border-radius: 2px; background: #E6DEC8;
+            width: 14px; height: 3px; border-radius: 2px; background: #7A7268;
         }
         @keyframes phoneRotateHint {
             0%, 20% { transform: rotate(0deg); }
             65%, 85% { transform: rotate(-90deg); }
             100% { transform: rotate(0deg); }
         }
-        .film-rotate-gate p { font-size: 0.9rem; line-height: 1.5; color: #EFE9DF; }
+
+        .film-loading-box {
+            display: none; flex-direction: column; align-items: center; gap: 18px;
+            width: min(82vw, 440px); padding: 20px; text-align: center;
+        }
+        .film-loading-box.visible { display: flex; }
+
+        .film-shimmer-text-wrap {
+            position: relative; display: inline-block; overflow: hidden;
+        }
+        .film-shimmer-text {
+            font-size: 0.92rem; font-weight: 500; letter-spacing: 2.5px; color: #7A7268;
+            display: block;
+        }
+        .film-shimmer-text-wrap::after {
+            content: ""; position: absolute; top: -20%; left: -120%; width: 55%; height: 140%;
+            background: linear-gradient(110deg, rgba(251,249,245,0) 0%, rgba(255,255,255,0.95) 50%, rgba(251,249,245,0) 100%);
+            transform: skewX(-18deg);
+            animation: textShineSweep 2.6s ease-in-out infinite;
+        }
+        @keyframes textShineSweep {
+            0% { left: -120%; opacity: 0; }
+            25% { opacity: 1; }
+            85% { left: 160%; opacity: 1; }
+            100% { left: 160%; opacity: 0; }
+        }
+
+        .film-progress-track {
+            width: 100%; height: 6px; border-radius: 999px;
+            background: #E6DEC8; overflow: hidden;
+        }
+        .film-progress-bar {
+            width: 0%; height: 100%; border-radius: 999px;
+            background: #5C554C; transition: width 0.08s linear;
+        }
 
         .film-stage {
-            position: relative; width: 100%; max-width: 1200px;
-            aspect-ratio: 21 / 9; max-height: 84dvh;
+            position: fixed; inset: 0; width: 100dvw; height: 100dvh;
             display: none; justify-content: center; align-items: center;
-            background: #000; overflow: hidden;
+            background: #000; z-index: 70010;
         }
         .film-stage.visible { display: flex; }
         .film-stage video { width: 100%; height: 100%; object-fit: contain; }
-
-        .film-loader {
-            position: absolute; inset: 0; background: rgba(20, 18, 16, 0.88);
-            display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px;
-            color: #FBF9F5; text-align: center; padding: 20px; transition: opacity 0.35s ease;
-        }
-        .film-loader.hidden { opacity: 0; pointer-events: none; }
-        .film-spinner {
-            width: 34px; height: 34px; border: 2px solid rgba(230,222,200,0.25);
-            border-top-color: #FBF9F5; border-radius: 50%; animation: spinFilm 0.9s linear infinite;
-        }
-        @keyframes spinFilm { to { transform: rotate(360deg); } }
-        .film-loader p { font-size: 0.84rem; letter-spacing: 1.2px; color: #EFE9DF; }
     </style>
 </head>
 <body>
@@ -307,12 +326,12 @@
     <div id="splash-screen">
         <div class="logo-anim-box">
             <img src="logo.svg" alt="Logo Studio Fotografico">
-            <div class="logo-shine-mask" aria-hidden="true"></div>
+            <div class="shine-overlay" aria-hidden="true"></div>
         </div>
     </div>
 
     <header>
-        <h1>Andrea &amp; Alberta</h1>
+        <h1>Lorenzo &amp; Beatrice</h1>
         <p>12 Settembre 2026</p>
     </header>
 
@@ -372,27 +391,32 @@
 
     <div id="film-overlay" role="dialog" aria-modal="true" aria-label="Il nostro film">
         <div class="film-top-bar">
-            <span class="film-title">Il nostro film · 21:9</span>
             <button class="film-close-btn" onclick="closeFilmOverlay()" aria-label="Chiudi film">✕</button>
         </div>
 
         <div class="film-rotate-gate" id="film-rotate-gate">
             <div class="rotate-phone-icon" aria-hidden="true"></div>
-            <p>Ruota il telefono in orizzontale per avviare il film.</p>
+            <p class="qricordi-label">Ruota il telefono in orizzontale</p>
+        </div>
+
+        <div class="film-loading-box" id="film-loading-box">
+            <div class="film-shimmer-text-wrap">
+                <p class="film-shimmer-text" id="film-loader-text">Stiamo preparando il tuo ricordo</p>
+            </div>
+            <div class="film-progress-track" aria-hidden="true">
+                <div class="film-progress-bar" id="film-progress-bar"></div>
+            </div>
         </div>
 
         <div class="film-stage" id="film-stage">
-            <video id="film-player" controls playsinline preload="metadata"></video>
-            <div class="film-loader" id="film-loader">
-                <div class="film-spinner" aria-hidden="true"></div>
-                <p id="film-loader-text">Ancora un istante, il ricordo si sta svelando…</p>
-            </div>
+            <video id="film-player" controls playsinline webkit-playsinline preload="metadata"></video>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
         const FILM_SRC = "video.mp4";
+        const FAKE_LOAD_DURATION_MS = 5000;
 
         const momentsConfig = [
             { title: "L'ATTESA", folder: "L'attesa", prefix: "foto" },
@@ -411,6 +435,9 @@
         let mainSwiper = null;
         let activeCategoryMoment = null;
         let hasCompletedRampUp = false;
+
+        let filmTimerId = null;
+        let filmStartedForCurrentSession = false;
 
         const fsSwiper = new Swiper("#fsSwiper", {
             slidesPerView: 1,
@@ -611,7 +638,17 @@
 
         function openFilmOverlay() {
             const overlay = document.getElementById("film-overlay");
+            const stage = document.getElementById("film-stage");
+            const loadingBox = document.getElementById("film-loading-box");
+            const bar = document.getElementById("film-progress-bar");
+
+            clearTimeout(filmTimerId);
+            filmStartedForCurrentSession = false;
+            stage.classList.remove("visible");
+            loadingBox.classList.remove("visible");
+            bar.style.width = "0%";
             overlay.classList.add("active");
+
             syncFilmOrientation();
             window.addEventListener("orientationchange", syncFilmOrientation);
             window.addEventListener("resize", syncFilmOrientation);
@@ -622,54 +659,93 @@
             if (!overlay.classList.contains("active")) return;
 
             const gate = document.getElementById("film-rotate-gate");
+            const loadingBox = document.getElementById("film-loading-box");
             const stage = document.getElementById("film-stage");
             const player = document.getElementById("film-player");
 
             if (isPortraitMobile()) {
                 gate.classList.add("visible");
+                if (!filmStartedForCurrentSession) {
+                    loadingBox.classList.remove("visible");
+                }
                 stage.classList.remove("visible");
                 player.pause();
             } else {
                 gate.classList.remove("visible");
-                stage.classList.add("visible");
-                startFilmPlayback();
+                if (!filmStartedForCurrentSession) {
+                    beginFakeLoadAndBuffering();
+                } else {
+                    stage.classList.add("visible");
+                    player.play().catch(() => {});
+                }
             }
         }
 
-        function startFilmPlayback() {
-            const loader = document.getElementById("film-loader");
+        function beginFakeLoadAndBuffering() {
+            filmStartedForCurrentSession = true;
+            const loadingBox = document.getElementById("film-loading-box");
             const loaderText = document.getElementById("film-loader-text");
+            const bar = document.getElementById("film-progress-bar");
             const player = document.getElementById("film-player");
 
-            loaderText.textContent = "Ancora un istante, il ricordo si sta svelando…";
-            loader.classList.remove("hidden");
+            loaderText.textContent = "Stiamo preparando il tuo ricordo";
+            loadingBox.classList.add("visible");
 
+            player.preload = "auto";
             if (player.getAttribute("src") !== FILM_SRC) {
                 player.src = FILM_SRC;
             }
+            player.load();
 
-            const hideLoader = () => loader.classList.add("hidden");
-            const showLoader = () => loader.classList.remove("hidden");
+            const startTime = performance.now();
+            function tick(now) {
+                if (!document.getElementById("film-overlay").classList.contains("active")) return;
+                const progress = Math.min(100, ((now - startTime) / FAKE_LOAD_DURATION_MS) * 100);
+                bar.style.width = `${progress}%`;
 
-            player.oncanplay = hideLoader;
-            player.onplaying = hideLoader;
-            player.onwaiting = showLoader;
-            player.onerror = () => {
-                loader.classList.remove("hidden");
-                loaderText.textContent = "Impossibile avviare il video al momento. Riprova tra poco.";
-            };
+                if (progress < 100) {
+                    filmTimerId = requestAnimationFrame(tick);
+                } else {
+                    launchFilmFullscreen();
+                }
+            }
+            filmTimerId = requestAnimationFrame(tick);
+        }
 
-            player.play().catch(() => {
-                hideLoader();
-            });
+        async function launchFilmFullscreen() {
+            const loadingBox = document.getElementById("film-loading-box");
+            const stage = document.getElementById("film-stage");
+            const player = document.getElementById("film-player");
+
+            loadingBox.classList.remove("visible");
+            stage.classList.add("visible");
+
+            try {
+                await player.play();
+            } catch (_) {}
+
+            if (typeof player.webkitEnterFullscreen === "function") {
+                try { player.webkitEnterFullscreen(); } catch (_) {}
+            } else if (stage.requestFullscreen) {
+                stage.requestFullscreen().catch(() => {});
+            }
         }
 
         function closeFilmOverlay() {
             const overlay = document.getElementById("film-overlay");
             const player = document.getElementById("film-player");
-            overlay.classList.remove("active");
+
+            cancelAnimationFrame(filmTimerId);
+            clearTimeout(filmTimerId);
+            filmStartedForCurrentSession = false;
+
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+
             player.pause();
             player.currentTime = 0;
+            overlay.classList.remove("active");
             window.removeEventListener("orientationchange", syncFilmOrientation);
             window.removeEventListener("resize", syncFilmOrientation);
         }
