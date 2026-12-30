@@ -62,8 +62,8 @@
             );
             transform: skewX(-16deg); opacity: 0; will-change: transform, opacity;
             mix-blend-mode: screen;
-            /* Traversata lenta (~2.2s lineari) che si chiude poco prima del blur in uscita (~5.05s) */
-            animation: logoShineSlowGlide 2.2s linear 2.95s forwards;
+            /* Centro logoLinearZoom: 0.4s + (6.2s / 2) = 3.5s */
+            animation: logoShineSlowGlide 2.2s linear 2.4s forwards;
         }
         @keyframes logoShineSlowGlide {
             0% { left: -125%; opacity: 0; }
@@ -198,10 +198,10 @@
             letter-spacing: 3px; opacity: 1; transform: translate3d(-50%, 0, 0); animation: none;
         }
         .header-back-btn {
-            display: none; width: 44px; height: 44px; border-radius: 50%;
+            display: none; width: 44px; height: 44px; padding: 0; border-radius: 50%;
             background: rgba(255,255,255,0.92); border: 1px solid #E2DCD2;
             align-items: center; justify-content: center; cursor: pointer;
-            color: #7A7268; font-size: 1.55rem; line-height: 1; font-weight: 400; z-index: 2;
+            color: #7A7268; font-size: 1.55rem; line-height: 0; font-weight: 400; z-index: 2;
         }
 
         .menu-content-wrapper {
@@ -254,12 +254,14 @@
         #fullscreen-overlay { position: fixed; inset: 0; background: #FBF9F5; z-index: 60000; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
         #fullscreen-overlay.active { opacity: 1; visibility: visible; }
         .fullscreen-top-bar { position: absolute; top: 14px; left: 0; right: 0; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; z-index: 60010; }
+        .fullscreen-right-actions { display: inline-flex; align-items: center; gap: 10px; }
         .back-icon-btn {
-            width: 44px; height: 44px; border-radius: 50%;
+            width: 44px; height: 44px; padding: 0; border-radius: 50%;
             background: rgba(255,255,255,0.95); border: 1px solid #D7D0C4;
-            display: flex; align-items: center; justify-content: center; cursor: pointer;
-            color: #7A7268; font-size: 1.35rem; line-height: 1; font-weight: 400;
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+            color: #7A7268; font-size: 1.25rem; line-height: 0; font-weight: 400;
         }
+        .back-icon-btn svg { width: 19px; height: 19px; stroke: currentColor; display: block; }
         .fullscreen-counter { color: #7A7268; font-size: 0.85rem; letter-spacing: 2px; }
         .fullscreen-swiper { width: 100vw; height: 100%; }
         .fullscreen-swiper .swiper-slide { display: flex; justify-content: center; align-items: center; padding: 54px 0 16px; }
@@ -283,9 +285,10 @@
             z-index: 70030;
         }
         .film-close-btn {
-            width: 44px; height: 44px; border-radius: 50%;
+            width: 44px; height: 44px; padding: 0; border-radius: 50%;
             background: rgba(255,255,255,0.95); border: 1px solid #DCD4C8;
-            color: #7A7268; font-size: 1.25rem; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: #7A7268; font-size: 1.25rem; line-height: 0; cursor: pointer;
             box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
 
@@ -423,7 +426,16 @@
     <div id="fullscreen-overlay">
         <div class="fullscreen-top-bar">
             <button class="back-icon-btn" onclick="closeFullscreen()" aria-label="Chiudi">✕</button>
-            <span class="fullscreen-counter" id="fs-counter">1 / 1</span>
+            <div class="fullscreen-right-actions">
+                <span class="fullscreen-counter" id="fs-counter">1 / 1</span>
+                <button class="back-icon-btn" onclick="shareCurrentMedia()" aria-label="Condividi o salva">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 16V4"></path>
+                        <path d="M7 9l5-5 5 5"></path>
+                        <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
         <div class="swiper fullscreen-swiper" id="fsSwiper">
             <div class="swiper-wrapper" id="fs-swiper-wrapper"></div>
@@ -476,6 +488,7 @@
         let momentsData = [];
         let mainSwiper = null;
         let activeCategoryMoment = null;
+        let activeFullscreenMedia = [];
         let hasCompletedRampUp = false;
         let homeCascadeStarted = false;
         let carouselMoveTimer = null;
@@ -488,7 +501,7 @@
             centeredSlides: true,
             on: {
                 slideChange() {
-                    const total = activeCategoryMoment ? activeCategoryMoment.photos.length : slideshowPhotos.length;
+                    const total = activeFullscreenMedia.length || (activeCategoryMoment ? activeCategoryMoment.photos.length : slideshowPhotos.length);
                     document.getElementById("fs-counter").textContent = `${this.activeIndex + 1} / ${total || 1}`;
                 }
             }
@@ -695,9 +708,10 @@
         }
 
         function openFullscreen(moment, idx) {
+            activeFullscreenMedia = moment.photos.slice();
             const wrapper = document.getElementById("fs-swiper-wrapper");
             wrapper.innerHTML = "";
-            moment.photos.forEach(src => {
+            activeFullscreenMedia.forEach(src => {
                 const slide = document.createElement("div");
                 slide.className = "swiper-slide";
                 slide.innerHTML = src.endsWith(".mp4")
@@ -708,7 +722,47 @@
             document.getElementById("fullscreen-overlay").classList.add("active");
             fsSwiper.update();
             fsSwiper.slideTo(idx, 0);
-            document.getElementById("fs-counter").textContent = `${idx + 1} / ${moment.photos.length}`;
+            document.getElementById("fs-counter").textContent = `${idx + 1} / ${activeFullscreenMedia.length}`;
+        }
+
+        async function shareCurrentMedia() {
+            const currentSrc = activeFullscreenMedia[fsSwiper.activeIndex];
+            if (!currentSrc) return;
+
+            const absoluteUrl = new URL(currentSrc, window.location.href).href;
+            const fileName = currentSrc.split("/").pop() || "ricordo.jpg";
+
+            try {
+                if (navigator.share) {
+                    const response = await fetch(absoluteUrl);
+                    const blob = await response.blob();
+                    const mimeType = blob.type || (currentSrc.endsWith(".mp4") ? "video/mp4" : "image/jpeg");
+                    const file = new File([blob], fileName, { type: mimeType });
+
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            title: "Lorenzo & Beatrice",
+                            files: [file]
+                        });
+                        return;
+                    }
+
+                    await navigator.share({
+                        title: "Lorenzo & Beatrice",
+                        url: absoluteUrl
+                    });
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === "AbortError") return;
+            }
+
+            const link = document.createElement("a");
+            link.href = absoluteUrl;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
         }
 
         function closeFullscreen() {
