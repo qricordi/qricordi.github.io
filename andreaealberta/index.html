@@ -749,30 +749,40 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        function buildFolderPhotos(folder, count, ext = "jpg") {
-            return Array.from({ length: count }, (_, i) => `${folder}/foto${i + 1}.${ext}`);
+        function photosList(folder, names, ext = "jpg") {
+            return names.map(name => `${folder}/${name}.${ext}`);
         }
 
-        // Carosello principale: foto dalla cartella "Slideshow"
-        const slideshowPhotos = buildFolderPhotos("Slideshow", 7, "jpg");
+        // Carosello principale: modifica qui l'elenco esatto delle foto in "Slideshow"
+        const slideshowPhotos = photosList("Slideshow", [
+            "foto1", "foto2", "foto3", "foto4", "foto5", "foto6", "foto7"
+        ]);
 
-        // Categorie del menu "Esplora i momenti" (nomi identici alle cartelle su GitHub)
+        // Categorie del menu: ognuno può avere un numero diverso di foto
         const momentsData = [
             {
                 title: "L'ATTESA",
-                photos: buildFolderPhotos("L'attesa", 4, "jpg")
+                photos: photosList("L'attesa", [
+                    "foto1", "foto2", "foto3", "foto4", "foto5", "foto6"
+                ])
             },
             {
                 title: "IL SÌ",
-                photos: buildFolderPhotos("Il sì", 4, "jpg")
+                photos: photosList("Il sì", [
+                    "foto1", "foto2", "foto3", "foto4", "foto5", "foto6", "foto7", "foto8"
+                ])
             },
             {
                 title: "CALICI & SORRISI",
-                photos: buildFolderPhotos("Calici & sorrisi", 4, "jpg")
+                photos: photosList("Calici & sorrisi", [
+                    "foto1", "foto2", "foto3", "foto4", "foto5"
+                ])
             },
             {
                 title: "IL TAGLIO DELLA TORTA",
-                photos: buildFolderPhotos("Il taglio della torta", 4, "jpg")
+                photos: photosList("Il taglio della torta", [
+                    "foto1", "foto2", "foto3"
+                ])
             },
             {
                 title: "IL NOSTRO FILM",
@@ -797,11 +807,23 @@
         let currentAlbumPhotos = [];
         let hasCompletedRampUp = false;
 
+        const fallbackExts = ["jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
+
         function safeUrl(path) {
             return encodeURI(path);
         }
 
         function handleImgError(imgEl) {
+            const raw = imgEl.dataset.rawSrc || "";
+            const step = Number(imgEl.dataset.extStep || "0");
+            const dotIdx = raw.lastIndexOf(".");
+            if (dotIdx !== -1 && step < fallbackExts.length) {
+                const base = raw.slice(0, dotIdx);
+                const nextSrc = `${base}.${fallbackExts[step]}`;
+                imgEl.dataset.extStep = String(step + 1);
+                imgEl.src = safeUrl(nextSrc);
+                return;
+            }
             const slide = imgEl.closest(".swiper-slide");
             const gridItem = imgEl.closest(".ios-grid-item");
             if (slide) slide.remove();
@@ -815,7 +837,7 @@
                 mainSlide.className = "swiper-slide";
                 mainSlide.innerHTML = `
                     <div class="photo-card">
-                        <img src="${safeUrl(src)}" alt="Slideshow ${index + 1}" loading="${loadMode}" decoding="async" onerror="handleImgError(this)">
+                        <img src="${safeUrl(src)}" data-raw-src="${src}" data-ext-step="0" alt="Slideshow ${index + 1}" loading="${loadMode}" decoding="async" onerror="handleImgError(this)">
                     </div>
                 `;
                 mainWrapper.appendChild(mainSlide);
@@ -838,7 +860,7 @@
             spaceBetween: 0,
             centeredSlides: false,
             allowTouchMove: false,
-            loop: true,
+            loop: mainWrapper.children.length > 1,
             speed: 14000,
             autoplay: {
                 delay: 0,
@@ -865,7 +887,9 @@
         swiper.autoplay.stop();
 
         setTimeout(() => {
-            swiper.slideToLoop(1, 12500);
+            if (mainWrapper.children.length > 1) {
+                swiper.slideToLoop(1, 12500);
+            }
         }, 8600);
 
         const fsSwiper = new Swiper("#fsSwiper", {
@@ -943,7 +967,7 @@
                 if (src.endsWith(".mp4")) {
                     item.innerHTML = `<video src="${safeUrl(src)}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>`;
                 } else {
-                    item.innerHTML = `<img src="${safeUrl(src)}" alt="Foto" loading="lazy" decoding="async" onerror="handleImgError(this)">`;
+                    item.innerHTML = `<img src="${safeUrl(src)}" data-raw-src="${src}" data-ext-step="0" alt="Foto ${idx + 1}" loading="lazy" decoding="async" onerror="handleImgError(this)">`;
                 }
                 fragment.appendChild(item);
             });
@@ -967,7 +991,7 @@
                 if (src.endsWith(".mp4")) {
                     fsSlide.innerHTML = `<video src="${safeUrl(src)}" controls playsinline style="width:100vw;max-height:86dvh;object-fit:contain;"></video>`;
                 } else {
-                    fsSlide.innerHTML = `<img src="${safeUrl(src)}" alt="Foto ${idx + 1}" loading="lazy" decoding="async" onerror="handleImgError(this)">`;
+                    fsSlide.innerHTML = `<img src="${safeUrl(src)}" data-raw-src="${src}" data-ext-step="0" alt="Foto ${idx + 1}" loading="lazy" decoding="async" onerror="handleImgError(this)">`;
                 }
                 fsWrapper.appendChild(fsSlide);
             });
