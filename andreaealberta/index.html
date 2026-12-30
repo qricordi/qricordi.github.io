@@ -59,8 +59,8 @@
 
         .logo-anim-box {
             position: relative;
-            max-width: 82%;
-            max-height: 245px;
+            max-width: 90%;
+            max-height: 290px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -71,7 +71,7 @@
 
         .logo-anim-box img {
             max-width: 100%;
-            max-height: 245px;
+            max-height: 290px;
             width: auto;
             height: auto;
             object-fit: contain;
@@ -97,37 +97,42 @@
         .logo-shine-mask::after {
             content: "";
             position: absolute;
-            top: -40%;
-            left: -130%;
-            width: 65%;
-            height: 180%;
+            top: -55%;
+            left: -165%;
+            width: 92%;
+            height: 210%;
             background: linear-gradient(
-                115deg,
+                112deg,
                 rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.18) 35%,
-                rgba(255, 255, 255, 0.85) 50%,
-                rgba(255, 255, 255, 0.18) 65%,
+                rgba(255, 255, 255, 0.08) 28%,
+                rgba(255, 255, 255, 0.42) 46%,
+                rgba(255, 255, 255, 0.78) 50%,
+                rgba(255, 255, 255, 0.42) 54%,
+                rgba(255, 255, 255, 0.08) 72%,
                 rgba(255, 255, 255, 0) 100%
             );
-            transform: skewX(-18deg);
+            transform: skewX(-16deg);
             opacity: 0;
             will-change: transform, opacity;
-            animation: shineSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
+            animation: shineSweep 4.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
         }
 
         @keyframes shineSweep {
             0% {
-                left: -120%;
+                left: -155%;
                 opacity: 0;
             }
-            15% {
+            20% {
+                opacity: 0.75;
+            }
+            55% {
                 opacity: 1;
             }
-            85% {
-                opacity: 1;
+            88% {
+                opacity: 0.45;
             }
             100% {
-                left: 170%;
+                left: 195%;
                 opacity: 0;
             }
         }
@@ -135,28 +140,28 @@
         @keyframes logoLinearZoom {
             0% {
                 opacity: 0;
-                filter: blur(22px);
-                transform: scale(0.92);
+                filter: blur(16px);
+                transform: scale(0.96);
             }
             25% {
                 opacity: 1;
                 filter: blur(0px);
-                transform: scale(0.97);
+                transform: scale(0.985);
             }
             75% {
                 opacity: 1;
                 filter: blur(0px);
-                transform: scale(1.05);
+                transform: scale(1.022);
             }
             90% {
                 opacity: 0.35;
-                filter: blur(12px);
-                transform: scale(1.085);
+                filter: blur(9px);
+                transform: scale(1.032);
             }
             100% {
                 opacity: 0;
-                filter: blur(24px);
-                transform: scale(1.10);
+                filter: blur(18px);
+                transform: scale(1.038);
             }
         }
 
