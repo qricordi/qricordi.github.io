@@ -49,19 +49,26 @@
         .shine-overlay {
             position: absolute; inset: 0; pointer-events: none; overflow: hidden;
             z-index: 2;
+            -webkit-mask-image: url("logo.svg");
+            mask-image: url("logo.svg");
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            -webkit-mask-size: contain;
+            mask-size: contain;
         }
         .shine-overlay::after {
             content: ""; position: absolute; top: -65%; left: -120%; width: 120%; height: 230%;
             background: linear-gradient(
                 112deg,
                 rgba(255,255,255,0) 0%,
-                rgba(255,255,255,0.16) 28%,
-                rgba(255,255,255,0.68) 50%,
-                rgba(255,255,255,0.16) 72%,
+                rgba(255,255,255,0.18) 28%,
+                rgba(255,255,255,0.78) 50%,
+                rgba(255,255,255,0.18) 72%,
                 rgba(255,255,255,0) 100%
             );
             transform: skewX(-16deg); opacity: 0; will-change: transform, opacity;
-            mix-blend-mode: screen;
             /* Centro logoLinearZoom: 0.4s + (6.2s / 2) = 3.5s */
             animation: logoShineSlowGlide 2.2s linear 2.4s forwards;
         }
@@ -201,8 +208,9 @@
             display: none; width: 44px; height: 44px; padding: 0; border-radius: 50%;
             background: rgba(255,255,255,0.92); border: 1px solid #E2DCD2;
             align-items: center; justify-content: center; cursor: pointer;
-            color: #7A7268; font-size: 1.55rem; line-height: 0; font-weight: 400; z-index: 2;
+            color: #7A7268; z-index: 2;
         }
+        .header-back-btn svg { width: 20px; height: 20px; stroke: currentColor; display: block; }
 
         .menu-content-wrapper {
             flex: 1; display: flex; flex-direction: column; justify-content: space-between;
@@ -259,7 +267,7 @@
             width: 44px; height: 44px; padding: 0; border-radius: 50%;
             background: rgba(255,255,255,0.95); border: 1px solid #D7D0C4;
             display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-            color: #7A7268; font-size: 1.25rem; line-height: 0; font-weight: 400;
+            color: #7A7268;
         }
         .back-icon-btn svg { width: 19px; height: 19px; stroke: currentColor; display: block; }
         .fullscreen-counter { color: #7A7268; font-size: 0.85rem; letter-spacing: 2px; }
@@ -288,9 +296,10 @@
             width: 44px; height: 44px; padding: 0; border-radius: 50%;
             background: rgba(255,255,255,0.95); border: 1px solid #DCD4C8;
             display: inline-flex; align-items: center; justify-content: center;
-            color: #7A7268; font-size: 1.25rem; line-height: 0; cursor: pointer;
+            color: #7A7268; cursor: pointer;
             box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
+        .film-close-btn svg { width: 19px; height: 19px; stroke: currentColor; display: block; }
 
         .film-rotate-gate {
             display: none; flex-direction: column; align-items: center; gap: 20px;
@@ -411,7 +420,11 @@
         </div>
 
         <div class="grid-header">
-            <button class="header-back-btn" id="header-back-btn" onclick="openMomentsMenu()" aria-label="Torna ai momenti">‹</button>
+            <button class="header-back-btn" id="header-back-btn" onclick="openMomentsMenu()" aria-label="Torna ai momenti">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
             <span class="menu-title" id="menu-header-title">I nostri momenti</span>
         </div>
         <div class="menu-content-wrapper" id="menu-content-wrapper">
@@ -425,7 +438,12 @@
 
     <div id="fullscreen-overlay">
         <div class="fullscreen-top-bar">
-            <button class="back-icon-btn" onclick="closeFullscreen()" aria-label="Chiudi">✕</button>
+            <button class="back-icon-btn" onclick="closeFullscreen()" aria-label="Chiudi">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
             <div class="fullscreen-right-actions">
                 <span class="fullscreen-counter" id="fs-counter">1 / 1</span>
                 <button class="back-icon-btn" onclick="shareCurrentMedia()" aria-label="Condividi o salva">
@@ -444,7 +462,12 @@
 
     <div id="film-overlay" role="dialog" aria-modal="true" aria-label="Il nostro film">
         <div class="film-top-bar">
-            <button class="film-close-btn" onclick="closeFilmOverlay()" aria-label="Chiudi film">✕</button>
+            <button class="film-close-btn" onclick="closeFilmOverlay()" aria-label="Chiudi film">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
         </div>
 
         <div class="film-rotate-gate" id="film-rotate-gate">
